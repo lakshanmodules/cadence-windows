@@ -1,0 +1,23 @@
+<UserControl x:Class="Cadence.App.PlanSheet"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="400" d:DesignHeight="500"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <Border Background="{StaticResource ColorCard}"
+            CornerRadius="{StaticResource RadiusControl}"
+            Padding="{StaticResource ThicknessS24}">
+        <StackPanel>
+            <TextBlock Text="Plan sheet"
+                       Style="{StaticResource TypeLabel}"
+                       Foreground="{StaticResource ColorInk2}"
+                       Margin="{StaticResource ThicknessL0T0R0B8}" />
+            <TextBlock Text="Plan tasks with tick/undo."
+                       Style="{StaticResource TypeComparison}"
+                       Foreground="{StaticResource ColorInk2}" />
+        </StackPanel>
+    </Border>
+</UserControl>

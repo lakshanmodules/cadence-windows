@@ -57,6 +57,38 @@ CREATE TABLE IF NOT EXISTS ledger (
 
 CREATE INDEX IF NOT EXISTS idx_ledger_day ON ledger(day);
 CREATE INDEX IF NOT EXISTS idx_ledger_occurred_at ON ledger(occurred_at);
+
+CREATE TABLE IF NOT EXISTS plan_tasks (
+    id TEXT PRIMARY KEY,
+    day TEXT NOT NULL,
+    description TEXT NOT NULL,
+    ticket TEXT,
+    status TEXT NOT NULL DEFAULT 'open',
+    reason TEXT,
+    slip_reason TEXT,
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_plan_tasks_day ON plan_tasks(day);
+
+CREATE TABLE IF NOT EXISTS presence_spans (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    started_at INTEGER NOT NULL,
+    ended_at INTEGER NOT NULL,
+    source TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_presence_spans_day ON presence_spans(day);
+
+CREATE TABLE IF NOT EXISTS genai_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    day TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    started_at INTEGER NOT NULL,
+    ended_at INTEGER,
+    model TEXT,
+    cost_usd REAL
+);
+CREATE INDEX IF NOT EXISTS idx_genai_sessions_day ON genai_sessions(day);
 ";
         cmd.ExecuteNonQuery();
 

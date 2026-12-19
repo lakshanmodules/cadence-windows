@@ -1,0 +1,55 @@
+<UserControl x:Class="Cadence.App.InsightsSection"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="1100" d:DesignHeight="400"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <ItemsControl x:Name="InsightChapterItems">
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Border Background="{StaticResource ColorCard}"
+                        CornerRadius="{StaticResource RadiusControl}"
+                        Padding="{StaticResource ThicknessS20}"
+                        Margin="{StaticResource ThicknessL0T0R0B16}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Label}"
+                                       Style="{StaticResource TypeLabel}"
+                                       Foreground="{StaticResource ColorInk2}"
+                                       Margin="{StaticResource ThicknessL0T0R0B4}" />
+                            <TextBlock Text="{Binding Number}"
+                                       Style="{StaticResource TypeNumeral}"
+                                       Foreground="{StaticResource ColorInk}" />
+                            <TextBlock Text="{Binding Claim}"
+                                       Style="{StaticResource TypeClaim}"
+                                       Foreground="{StaticResource ColorInk}"
+                                       TextWrapping="Wrap"
+                                       Margin="{StaticResource ThicknessL0T4R0B0}" />
+                            <TextBlock Text="{Binding Comparison}"
+                                       Style="{StaticResource TypeComparison}"
+                                       Foreground="{StaticResource ColorInk2}"
+                                       TextWrapping="Wrap"
+                                       Margin="{StaticResource ThicknessL0T8R0B0}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                    Margin="{StaticResource ThicknessL24T0R0B0}">
+                            <TextBlock Text="{Binding Picture}"
+                                       Style="{StaticResource TypeInput}"
+                                       Foreground="{StaticResource ColorFamilyDelivery}" />
+                            <TextBlock Text="{Binding PictureSubtitle}"
+                                       Style="{StaticResource TypeLabel}"
+                                       Foreground="{StaticResource ColorInk2}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

@@ -1,0 +1,73 @@
+<UserControl x:Class="Cadence.App.TodayHero"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="1100" d:DesignHeight="212"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <Border x:Name="HeroBorder"
+            Padding="{StaticResource ThicknessL24T24R24B24}"
+            CornerRadius="{StaticResource RadiusControl}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="{StaticResource ThicknessL0T0R24B0}">
+                <TextBlock x:Name="KickerText"
+                           Text="Thursday 1 Oct"
+                           Style="{StaticResource TypeLabel}"
+                           Foreground="{StaticResource ColorInk}"
+                           Opacity="0.8"
+                           Margin="{StaticResource ThicknessL0T0R0B4}" />
+
+                <TextBlock x:Name="HeadlineText"
+                           Text="Right in your rhythm."
+                           Style="{StaticResource TypeSection}"
+                           Foreground="{StaticResource ColorInk}"
+                           TextWrapping="Wrap"
+                           Margin="{StaticResource ThicknessL0T0R0B4}" />
+
+                <TextBlock x:Name="SentenceText"
+                           Text="You have logged 5 items, about your usual for now."
+                           Style="{StaticResource TypeSentence}"
+                           Foreground="{StaticResource ColorInk}"
+                           TextWrapping="Wrap"
+                           MaxHeight="{StaticResource SizeControlPrimary}"
+                           Margin="{StaticResource ThicknessL0T0R0B0}" />
+
+                <TextBlock x:Name="DayStatusText" Text="Open"
+                           Style="{StaticResource TypeLabel}"
+                           Foreground="{StaticResource ColorInk}"
+                           Margin="{StaticResource ThicknessL0T8R0B0}" />
+            </StackPanel>
+
+            <Border Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Right">
+                <StackPanel>
+                    <Border CornerRadius="{StaticResource RadiusPill}"
+                            Background="{StaticResource ColorLine}"
+                            Padding="{StaticResource ThicknessS8}">
+                        <Button x:Name="BackToTodayButton" Content="Back to today"
+                                Style="{StaticResource TypeLabel}"
+                                Foreground="{StaticResource ColorInk}"
+                                Background="Transparent" BorderThickness="0"
+                                Cursor="Hand" Visibility="Collapsed" />
+                    </Border>
+                    <Border CornerRadius="{StaticResource RadiusPill}"
+                            Background="{StaticResource ColorLine}"
+                            Padding="{StaticResource ThicknessS8}"
+                            Margin="{StaticResource ThicknessL0T6R0B0}">
+                        <Button x:Name="ReopenDayButton" Content="Reopen day"
+                                Style="{StaticResource TypeLabel}"
+                                Foreground="{StaticResource ColorInk}"
+                                Background="Transparent" BorderThickness="0"
+                                Cursor="Hand" Visibility="Collapsed" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>
