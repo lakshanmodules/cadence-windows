@@ -65,18 +65,50 @@ public static class Findings
     {
         var findings = new System.Collections.Generic.List<Finding>();
 
-        // Example: if day has activity but no plan tasks, flag it
+        // missing_logout: day has activity events but no day.sealed event
         var hasActivity = events.Any(e => e.Kind == Cadence.Core.EntryKind.Activity);
-        var hasPlan = events.Any(e => e.Kind == Cadence.Core.EntryKind.PlanTask);
-
-        if (hasActivity && !hasPlan)
+        var hasSeal = events.Any(e => e.Type == "day.sealed");
+        if (hasActivity && !hasSeal)
         {
             findings.Add(new Finding
             {
                 Day = day,
-                Type = "no_plan",
+                Type = "missing_logout",
+                Severity = "warn",
+                Message = "Activity recorded but the day was never sealed",
+            });
+        }
+
+        // genai_mismatch: GenAI usage exceeds 15% of total entries
+        var totalEntries = events.Count;
+        if (totalEntries > 0)
+        {
+            var genaiEntries = events.Count(e => e.Kind == Cadence.Core.EntryKind.GenAI);
+            var genaiPct = (double)genaiEntries / totalEntries * 100;
+            if (genaiPct > 15.0)
+            {
+                findings.Add(new Finding
+                {
+                    Day = day,
+                    Type = "genai_mismatch",
+                    Severity = "warn",
+                    Message = $"GenAI usage is {genaiPct:F1}%, exceeding the 15% threshold",
+                });
+            }
+        }
+
+        // plan_overflow: more plan tasks added than resolved on a sealed day
+        var planAdded = events.Count(e => e.Type == "plan.add");
+        var planResolved = events.Count(e => e.Type == "task.resolve");
+        if (hasSeal && planAdded > planResolved && planAdded > 0)
+        {
+            var overflow = planAdded - planResolved;
+            findings.Add(new Finding
+            {
+                Day = day,
+                Type = "plan_overflow",
                 Severity = "info",
-                Message = "Activity recorded but no plan set for the day",
+                Message = $"{overflow} plan task(s) added but not resolved on a sealed day",
             });
         }
 

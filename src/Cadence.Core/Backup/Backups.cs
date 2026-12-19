@@ -279,8 +279,14 @@ public sealed class Backups
             connection.Open();
             using (var cmd = connection.CreateCommand())
             {
-                cmd.CommandText = "PRAGMA wal_checkpoint(TRUNCATE)";
-                cmd.ExecuteNonQuery();
+                // WAL checkpoint may fail on read-only copies; that's fine for verification
+                try
+                {
+                    cmd.CommandText = "PRAGMA wal_checkpoint(TRUNCATE)";
+                    cmd.ExecuteNonQuery();
+                }
+                catch { /* read-only copy, checkpoint not needed */ }
+
                 cmd.CommandText = "PRAGMA integrity_check";
                 var integrity = (string)cmd.ExecuteScalar() ?? "no result";
                 if (integrity != "ok")
