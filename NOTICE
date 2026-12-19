@@ -1,0 +1,69 @@
+NOTICE
+======
+
+Cadence for Windows — a native port of the macOS Cadence work-log application.
+
+Upstream project
+----------------
+
+The original Cadence application is developed by Ashwin Gopalsamy
+(`ashwingopalsamy/Cadence`) and is licensed under the Apache License,
+Version 2.0. This Windows port is derived from that project and is
+distributed under the same license (see LICENSE).
+
+Copyright 2026 Ashwin Gopalsamy
+
+Deviations from macOS Cadence
+-----------------------------
+
+The following deviations from the macOS application are written down here
+so that no deviation counts as silent substitution. Each deviation has a
+reason; none of them is claimed as parity.
+
+1. UI framework: WPF (.NET 9) instead of SwiftUI/AppKit.
+   Reason: Windows does not have SwiftUI or AppKit; WPF is the native
+   desktop UI framework on Windows.
+
+2. No App Sandbox, no FileVault, no macOS system entitlements.
+   Reason: These are macOS platform concepts with no Windows equivalent.
+   Data is stored at %LOCALAPPDATA%\Cadence\cadence.db instead.
+
+3. No system materials (Mica, acrylic) behind the panel.
+   Reason: WPF has no native material system; the panel uses the
+   ColorPanel brush as its Reduce Transparency fallback.
+
+4. No menu-bar item in the macOS sense.
+   Reason: Windows has no menu bar. The app uses a system tray icon
+   (NotifyIcon) instead, drawn from the same mark geometry.
+
+5. No .caf sound files.
+   Reason: .caf is a Core Audio format. The port uses .wav files played
+   through System.Media.SoundPlayer. Six cue names are preserved:
+   day.start, plan.committed, ring.closed, streak.milestone,
+   agent.logged, capture.saved.
+
+6. No launchd agent for housekeeping.
+   Reason: launchd is macOS-only. Scheduled collectors run through
+   Windows Task Scheduler (schtasks) instead.
+
+7. No global hotkey in the macOS NSEvent monitor sense.
+   Reason: The port uses Win32 RegisterHotKey (Ctrl+Shift+C) instead.
+
+8. Text rendering differs.
+   Reason: WPF uses DirectWrite instead of Core Text; glyph metrics and
+   subpixel rendering are not identical.
+
+9. Window chrome differs.
+   Reason: WPF windows use Windows DWM composition instead of
+   NSWindow titlebar traffic-light controls and vibrancy.
+
+10. No keyboard accessibility (VoiceOver) parity yet.
+    Reason: The WPF AutomationProperties tree is not yet implemented.
+
+Third-party notices
+-------------------
+
+- .NET 9 (Microsoft) — MIT and other Microsoft licenses
+- SQLite (public domain)
+- System.CommandLine (MIT)
+- GitHub CLI (gh) — used by collectors, MIT license

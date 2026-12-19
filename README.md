@@ -9,40 +9,9 @@ A native Windows port of the macOS Cadence work-log application. Built with **WP
 
 ---
 
-## Download (ready-to-run .exe)
+## Status
 
-Pre-built releases are published to GitHub Releases on every tagged release. CI builds `Cadence-Windows-x64.zip` (WPF app, `Cadence.exe`) and `cadence-cli-x64.zip` (CLI, `cadence.exe`) on windows-latest with .NET 9.
-
-**Latest:** [https://github.com/lakshanmodules/cadence-windows/releases](https://github.com/lakshanmodules/cadence-windows/releases)
-
-| Asset | Contents |
-|:---|:---|
-| `Cadence-Windows-x64.zip` | Full WPF app — unzip and run `Cadence.exe` |
-| `cadence-cli-x64.zip` | Terminal CLI — unzip and run `cadence.exe` |
-
-No installer, no admin rights required. Extract and run — data lives in `%LOCALAPPDATA%\Cadence\`.
-
----
-
-## Screenshots
-
-Below are preview mockups of the Windows UI. Replace `docs/screenshots/*.png` with real captures once the app is built and running.
-
-| Today View | Log View | Insights View |
-|:---:|:---:|:---:|
-| ![Today](docs/screenshots/today.png) | ![Log](docs/screenshots/log.png) | ![Insights](docs/screenshots/insights.png) |
-
-| Proof View | Recap View | Inbox View |
-|:---:|:---:|:---:|
-| ![Proof](docs/screenshots/proof.png) | ![Recap](docs/screenshots/recap.png) | ![Inbox](docs/screenshots/inbox.png) |
-
-| Settings View | Panel (floating) |
-|:---:|:---:|
-| ![Settings](docs/screenshots/settings.png) | ![Panel](docs/screenshots/panel.png) |
-
-> 📸 **Real screenshots needed:** The images above are placeholders. Build the app (`dotnet build -c Release`), run it, and capture each view at 100%, 125%, 150%, 175%, and 200% scaling in both light and dark themes. Save them to `docs/screenshots/` and update the links above. See **UI Parity** below for the full view inventory.
-
----
+This repository is a work in progress toward 100% parity with `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`). Progress is tracked in `UI-PARITY.csv` — 123 rows, all `not_started` until a committed screenshot comparison closes them. There are no screenshots yet (`docs/screenshots/` is empty) and no release assets yet.
 
 ## Overview
 
@@ -57,32 +26,34 @@ Cadence is a local-first work-log application originally built for macOS (Swift/
 
 | Component | Project | Target | Purpose |
 |:---|:---|:---|:---|
-| **Cadence.Core** | `src/Cadence.Core` | net9.0 | Store, ledger, journal, collectors, proof, witnesses, CLI commands |
+| **Cadence.Core** | `src/Cadence.Core` | net9.0 | Store, ledger, hashing, proof, day mechanics, witness, collectors, presence, backup, config |
 | **Cadence.Cli** | `src/Cadence.Cli` | net9.0 | `cadence.exe` — terminal command parity with macOS |
-| **Cadence.App** | `src/Cadence.App` | net9.0-windows (WPF) | Native Windows UI — Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel |
+| **Cadence.App** | `src/Cadence.App` | net9.0-windows (WPF) | Native Windows UI — views, sheets, tray item, panel |
 | **Cadence.MCP** | `src/Cadence.MCP` | net9.0 | Model Context Protocol server |
 | **Cadence.Core.Tests** | `src/Cadence.Core.Tests` | net9.0 | 34 unit tests |
 
 ## Screens
 
+All eleven screens exist as view files (Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel, Tempo, WindowRoot + sheets), but none has committed screenshot evidence yet, so none counts as done under `UI-PARITY.csv`'s own rule.
+
 | Screen | macOS Source | WPF File | Status |
 |:---|:---|:---|:---|
-| Today | `TodayView.swift` | `TodayView.xaml` | ✅ Ported |
-| Log | `LogView.swift` | `LogView.xaml` | ✅ Ported |
-| Insights | `InsightsView.swift` | `InsightsView.xaml` | ✅ Ported |
-| Proof | `ProofView.swift` | `ProofView.xaml` | ✅ Ported |
-| Recap | `RecapView.swift` | `RecapView.xaml` | ✅ Ported |
-| Inbox | `InboxView.swift` | `InboxView.xaml` | ✅ Ported |
-| Settings | `SettingsView.swift` | `SettingsView.xaml` | ✅ Ported |
-| Panel (floating) | `PanelView.swift` | `PanelWindow.xaml` | ✅ Ported |
-| Tempo | `TempoView.swift` | `TempoView.xaml` | ✅ Ported (49 poses, gesture loop) |
-| WindowRoot | `WindowRoot.swift` | `WindowRoot.xaml` | ✅ Ported |
+| Today | `TodayView.swift` | `TodayView.xaml` | not_started |
+| Log | `LogView.swift` | `LogView.xaml` | not_started |
+| Insights | `InsightsView.swift` | `InsightsView.xaml` | not_started |
+| Proof | `ProofView.swift` | `ProofView.xaml` | not_started |
+| Recap | `RecapView.swift` | `RecapView.xaml` | not_started |
+| Inbox | `InboxView.swift` | `InboxView.xaml` | not_started |
+| Settings | `SettingsView.swift` | `SettingsView.xaml` | not_started |
+| Panel (floating) | `PanelView.swift` | `PanelWindow.xaml` | not_started |
+| Tempo | `TempoView.swift` | `TempoView.xaml` | not_started (placeholder: Ellipse + dot) |
+| WindowRoot | `WindowRoot.swift` | `WindowRoot.xaml` | not_started |
 
-Full inventory with per-file status: [`UI-PARITY.csv`](UI-PARITY.csv) · Summary: [`UI-INVENTORY.md`](UI-INVENTORY.md)
+Full inventory: [`UI-PARITY.csv`](UI-PARITY.csv) · Summary: [`UI-INVENTORY.md`](UI-INVENTORY.md)
 
 ## CLI Commands
 
-The CLI (`cadence.exe`) mirrors macOS command names exactly:
+The CLI (`cadence.exe`) mirrors macOS command names:
 
 ```
 cadence demo seed        # Seed demo data into the local store
@@ -91,24 +62,19 @@ cadence backup run       # Create a backup of the SQLite database
 cadence backup list      # List available backups
 cadence backup verify    # Verify a backup
 cadence collect run      # Run collectors
+cadence doctor           # System health check
 ```
 
-See `src/Cadence.Cli/Phase1Commands.cs`, `Phase2Commands.cs`, `Phase3Commands.cs` for the full command list.
+See `src/Cadence.Cli/Program.cs`, `Phase1Commands.cs`, `Phase2Commands.cs`, `Phase3Commands.cs` for the full command list.
 
 ## Quick Start
 
 ### Prerequisites
 
 - Windows 10/11
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (LTS) — only needed if building from source
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (LTS)
 
-### Download and run (no build needed)
-
-1. Go to [GitHub Releases](https://github.com/lakshanmodules/cadence-windows/releases)
-2. Download `Cadence-Windows-x64.zip`
-3. Extract and run `Cadence.exe`
-
-### Build from source
+### Build
 
 ```bash
 # Clone the repo
@@ -129,11 +95,11 @@ dotnet run --project src/Cadence.Cli -- today
 dotnet run --project src/Cadence.App -c Release
 ```
 
-The app launches to **TodayView**. Use the sidebar to navigate between Log, Insights, Proof, Recap, Inbox, and Settings. The floating panel can be toggled with **Ctrl+Shift+C**.
+The app launches to **TodayView**. No release assets exist yet — CI must publish `Cadence-Windows-x64.zip` and `cadence-cli-x64.zip` on a tag before downloads are available.
 
 ### CI / GitHub Actions
 
-Builds and tests run automatically on every push to `main` via `.github/workflows/dotnet.yml` (windows-latest, .NET 9.x). On every published release, CI also builds and attaches `Cadence-Windows-x64.zip` and `cadence-cli-x64.zip` as release assets. No local compilation is required — CI handles all builds.
+Builds and tests run automatically on every push to `main` via `.github/workflows/dotnet.yml` (windows-latest, .NET 9.x).
 
 ## Data Location
 
@@ -145,7 +111,7 @@ All data is stored locally under:
   sounds/         # .wav sound cues
 ```
 
-Nothing is sent over the network. Backups are managed through the `backup` CLI commands.
+Nothing is sent over the network.
 
 ## Design Tokens
 
@@ -161,19 +127,20 @@ All visual values come from the macOS design system, ported to WPF resource dict
 | `CadenceSymbols.swift` | `Tokens/Symbols.xaml` |
 | `TokenSheet.swift` | `Tokens/TokenSheet.xaml` (merged) |
 
-No hard-coded colors, font sizes, or pixel values exist in any view file — everything resolves through `StaticResource` token keys.
-
-## Roadmap
+## Roadmap (eight phases)
 
 | Phase | Objective | Status |
 |:---|:---|:---|
-| Phase 0 | UI inventory from macOS file tree | ✅ Complete |
-| Phase 1 | Design tokens (Colors, Type, Space, Motion, Marks, Symbols) | ✅ Complete |
-| Phase 2 | Application shell (WindowRoot, PanelController, CaptureController, StatusItem, LoginItems, Housekeeping, Notifications) | ✅ Complete |
-| Phase 3 | Sub-components (TodayHero, TodayBandView, DayBrowser, LogSection, etc.) | ✅ Complete |
-| Phase 4 | Screens — one at a time, every state wired | ✅ Complete |
-| Phase 5 | First-run wizard, sound cues, store schema, backup CLI, xUnit tests (34+) | ✅ Complete |
-| Phase 6 | Visual verification — side-by-side screenshots at 5 scalings × 2 themes | ⚠️ Needs real screenshots |
+| Phase 1 | The gate — green CI on windows-latest | ✅ Complete (run `50549373886`) |
+| Phase 2 | Shell and platform — capture bar, Housekeeping, LoginItemController, NotificationHorizon, six real sounds, day seal/reopen, first-run wizard, `doctor` | ⚠️ In progress |
+| Phase 3 | Data and core — canonical JSON, ULIDs, schema parity, `verify_proof` in CI, backup tests, findings engine, envelope ingest | ⚠️ Planned |
+| Phase 4 | Screens — all four states per screen, components wired with callers | ⚠️ Planned |
+| Phase 5 | Charts and Tempo — 49 poses, hold-still gesture, ten chart components | ⚠️ Planned |
+| Phase 6 | Integrations — collectors, `setup claude-code`, MCP name comparison, `--json` on all verbs | ⚠️ Planned |
+| Phase 7 | Quality — 140+ tests, `verify_proof`, screenshot diff, macOS reference job | ⚠️ Planned |
+| Phase 8 | Release — signed build, installer, `v1.0` tag pinned to `ashwingopalsamy/Cadence`, `LICENSE` + `NOTICE` | ⚠️ Planned |
+
+Items 4 (screenshots at five scales × two themes) and 5 (rows moved only with captures) are not a phase — they are the evidence price of phases 2 to 5.
 
 ## Contributing
 
@@ -182,8 +149,6 @@ No hard-coded colors, font sizes, or pixel values exist in any view file — eve
 3. Build and test locally (`dotnet build -c Release && dotnet test`)
 4. Commit with a descriptive message
 5. Open a Pull Request
-
-See the [parity plan](UI-PARITY.csv) for the view porting order and per-file status.
 
 ## License
 

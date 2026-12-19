@@ -1,0 +1,48 @@
+<UserControl x:Class="Cadence.App.Housekeeping"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="340" d:DesignHeight="520"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+
+    <Border Background="{StaticResource ColorCard}"
+            CornerRadius="{StaticResource RadiusCard}"
+            Padding="{StaticResource ThicknessS24}"
+            Width="340"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+
+        <StackPanel>
+            <TextBlock Text="Housekeeping"
+                       Style="{StaticResource TypeSection}"
+                       Foreground="{StaticResource ColorInk}"
+                       Margin="{StaticResource ThicknessL0T0R0B24}" />
+
+            <TextBlock Text="Scheduled collectors run every 15 minutes."
+                       Style="{StaticResource TypeSentence}"
+                       Foreground="{StaticResource ColorInk2}"
+                       Margin="{StaticResource ThicknessL0T0R0B24}" />
+
+            <Button Content="Run collectors now"
+                    Style="{StaticResource TypeComparison}"
+                        Foreground="{StaticResource ColorAccent}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="{StaticResource ThicknessL12T6R12B6}"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left"
+                        Margin="{StaticResource ThicknessL0T0R0B16}" />
+
+            <Button Content="Close"
+                    Style="{StaticResource TypeComparison}"
+                        Foreground="{StaticResource ColorInk2}"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Padding="{StaticResource ThicknessL12T6R12B6}"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left" />
+        </StackPanel>
+    </Border>
+</UserControl>
