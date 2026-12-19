@@ -4,23 +4,250 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignWidth="44" d:DesignHeight="44"
+             d:DesignWidth="124" d:DesignHeight="154"
              Background="{StaticResource ColorCanvas}"
              FontFamily="{StaticResource TypeFamilySystem}">
-    <Viewbox>
-        <Grid Width="{StaticResource SizeMark}" Height="{StaticResource SizeMark}">
-            <!-- Water level indicator -->
-            <Ellipse x:Name="WaterEllipse"
-                     Width="{StaticResource SizeMark}" Height="{StaticResource SizeMark}"
-                     Fill="{StaticResource ColorAccent}"
-                     Opacity="0.6" />
-            <!-- Pose badge -->
-            <TextBlock x:Name="PoseBadge"
-                       Text="●"
-                       Style="{StaticResource TypeNumeralUnit}"
-                       Foreground="{StaticResource ColorInk}"
-                       VerticalAlignment="Center"
-                       HorizontalAlignment="Center" />
-        </Grid>
+
+    <UserControl.Resources>
+        <!-- Tempo colours (matches macOS CadenceTempoTokens) -->
+        <SolidColorBrush x:Key="TempoCoral" Color="#FF7A45" />
+        <SolidColorBrush x:Key="TempoShade" Color="#E2592B" />
+        <SolidColorBrush x:Key="TempoInk" Color="#2A1710" />
+        <SolidColorBrush x:Key="TempoSun" Color="#F5A524" />
+        <SolidColorBrush x:Key="TempoGlass" Color="White" Opacity="0.86" />
+        <SolidColorBrush x:Key="TempoHighlight" Color="White" />
+        <SolidColorBrush x:Key="TempoMetre" Color="#2A1710" Opacity="0.22" />
+        <SolidColorBrush x:Key="TempoGlassEdge" Color="#2A1710" Opacity="0.2" />
+        <SolidColorBrush x:Key="TempoWaterSurface" Color="#FFAF85" />
+        <SolidColorBrush x:Key="TempoBlush" Color="#FF5F6D" />
+        <SolidColorBrush x:Key="TempoTongue" Color="#FF8C9A" />
+        <SolidColorBrush x:Key="TempoShadow" Color="Black" Opacity="0.14" />
+        <SolidColorBrush x:Key="TempoBadgeShadow" Color="Black" Opacity="0.1" />
+        <SolidColorBrush x:Key="TempoAlarm" Color="#D93B30" />
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform" StretchDirection="Both">
+        <!-- Canvas: 100x124 viewBox + 24 overflow margin on each side -->
+        <Canvas x:Name="RootCanvas"
+                Width="148" Height="172"
+                ClipToBounds="False">
+
+            <!-- Shadow on the ground -->
+            <Ellipse x:Name="Shadow"
+                     Canvas.Left="32" Canvas.Top="100"
+                     Width="36" Height="3.5"
+                     Fill="{StaticResource TempoShadow}" />
+
+            <!-- Body group: body move + tilt around groundPivot (50, 100) -->
+            <Canvas x:Name="Body" Canvas.Left="0" Canvas.Top="0">
+
+                <Canvas.RenderTransform>
+                    <TransformGroup>
+                        <TranslateTransform x:Name="BodyToPivot" X="50" Y="100" />
+                        <RotateTransform x:Name="BodyRotate" Angle="0" CenterX="0" CenterY="0" />
+                        <ScaleTransform x:Name="BodyScale" ScaleX="1" ScaleY="1" CenterX="0" CenterY="0" />
+                        <TranslateTransform x:Name="BodyTranslate" X="0" Y="0" />
+                        <TranslateTransform X="-50" Y="-100" />
+                    </TransformGroup>
+                </Canvas.RenderTransform>
+
+                <!-- ===== Legs behind ===== -->
+                <Path x:Name="LegLBack"
+                      Data="M43 88 L41 98"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="7.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Path x:Name="LegLBackTint"
+                      Data="M42.4 88 L40.4 98"
+                      Stroke="{StaticResource TempoCoral}" StrokeThickness="4.4"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="FootLBack"
+                         Width="7.4" Height="4.4"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Ellipse x:Name="FootLBackTint"
+                         Width="5.8" Height="3.2"
+                         Fill="{StaticResource TempoCoral}" Visibility="Collapsed" />
+
+                <Path x:Name="LegRBack"
+                      Data="M57 88 L59 98"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="7.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Path x:Name="LegRBackTint"
+                      Data="M56.4 88 L58.4 98"
+                      Stroke="{StaticResource TempoCoral}" StrokeThickness="4.4"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="FootRBack"
+                         Width="7.4" Height="4.4"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Ellipse x:Name="FootRBackTint"
+                         Width="5.8" Height="3.2"
+                         Fill="{StaticResource TempoCoral}" Visibility="Collapsed" />
+
+                <!-- ===== Arms behind ===== -->
+                <Path x:Name="ArmLBack"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="9.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Path x:Name="ArmLBackTint"
+                      Stroke="{StaticResource TempoCoral}" StrokeThickness="6.2"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="HandLBack"
+                         Width="5.6" Height="5.6"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Ellipse x:Name="HandLBackTint"
+                         Width="4.2" Height="4.2"
+                         Fill="{StaticResource TempoCoral}" Visibility="Collapsed" />
+
+                <Path x:Name="ArmRBack"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="9.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Path x:Name="ArmRBackTint"
+                      Stroke="{StaticResource TempoCoral}" StrokeThickness="6.2"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="HandRBack"
+                         Width="5.6" Height="5.6"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Ellipse x:Name="HandRBackTint"
+                         Width="4.2" Height="4.2"
+                         Fill="{StaticResource TempoCoral}" Visibility="Collapsed" />
+
+                <!-- ===== Glass container ===== -->
+                <Canvas x:Name="GlassContainer">
+
+                    <!-- Glass outline -->
+                    <Ellipse x:Name="GlassOutline"
+                             Canvas.Left="14" Canvas.Top="22"
+                             Width="72" Height="72"
+                             Fill="{StaticResource TempoGlass}" />
+
+                    <!-- Water clip (inside rim) -->
+                    <Canvas x:Name="WaterClip"
+                            Canvas.Left="17.5" Canvas.Top="25.5"
+                            Width="65" Height="65"
+                            ClipToBounds="True">
+                        <Path x:Name="WaterFill"
+                              Data="M2 58 H98 V104 H2 Z"
+                              Fill="{StaticResource TempoCoral}" />
+                    </Canvas>
+
+                    <!-- Water surface line -->
+                    <Path x:Name="WaterSurface"
+                          Data="M2 58 q12-1.4 24 0 t24 0 t24 0 t24 0"
+                          Stroke="{StaticResource TempoWaterSurface}" StrokeThickness="3"
+                          StrokeStartLineCap="Round" />
+
+                    <!-- Metre marks -->
+                    <Path x:Name="MetreMark1" Data="M20 44 h6"
+                          Stroke="{StaticResource TempoMetre}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Path x:Name="MetreMark2" Data="M20 58 h4"
+                          Stroke="{StaticResource TempoMetre}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Path x:Name="MetreMark3" Data="M20 72 h6"
+                          Stroke="{StaticResource TempoMetre}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+
+                    <!-- Glass highlight + edge -->
+                    <Ellipse x:Name="GlassHighlight"
+                             Canvas.Left="14.8" Canvas.Top="22.8"
+                             Width="70.4" Height="70.4"
+                             Stroke="{StaticResource TempoHighlight}" StrokeThickness="3.2" />
+                    <Ellipse x:Name="GlassEdge"
+                             Canvas.Left="14" Canvas.Top="22"
+                             Width="72" Height="72"
+                             Stroke="{StaticResource TempoGlassEdge}" StrokeThickness="1.2" />
+                    <Path x:Name="GlassCurve"
+                          Data="M27.5 44 A26 26 0 0 1 43 30.5"
+                          Stroke="{StaticResource TempoHighlight}" StrokeThickness="5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Ellipse x:Name="GlassGlint"
+                             Canvas.Left="47.3" Canvas.Top="27.1"
+                             Width="2.4" Height="2.4"
+                             Fill="{StaticResource TempoHighlight}" />
+
+                    <!-- ===== Face ===== -->
+                    <Canvas x:Name="FaceCanvas">
+                        <Ellipse x:Name="CheekL"
+                                 Canvas.Left="26.5" Canvas.Top="57.7"
+                                 Width="4.5" Height="2.6"
+                                 Fill="{StaticResource TempoBlush}" Opacity="0.26" />
+                        <Ellipse x:Name="CheekR"
+                                 Canvas.Left="69" Canvas.Top="57.7"
+                                 Width="4.5" Height="2.6"
+                                 Fill="{StaticResource TempoBlush}" Opacity="0.26" />
+                        <Ellipse x:Name="EyeL"
+                                 Canvas.Left="36" Canvas.Top="51.8"
+                                 Width="3.2" Height="4.4"
+                                 Fill="{StaticResource TempoInk}" />
+                        <Ellipse x:Name="EyeR"
+                                 Canvas.Left="60.8" Canvas.Top="51.8"
+                                 Width="3.2" Height="4.4"
+                                 Fill="{StaticResource TempoInk}" />
+                        <Ellipse x:Name="EyeLGlint"
+                                 Canvas.Left="37" Canvas.Top="50.2"
+                                 Width="1.1" Height="1.1"
+                                 Fill="{StaticResource TempoHighlight}" />
+                        <Ellipse x:Name="EyeRGlint"
+                                 Canvas.Left="61.8" Canvas.Top="50.2"
+                                 Width="1.1" Height="1.1"
+                                 Fill="{StaticResource TempoHighlight}" />
+                        <Path x:Name="Mouth"
+                              Data="M45 63 q5 4.5 10 0"
+                              Stroke="{StaticResource TempoInk}" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    </Canvas>
+
+                    <!-- Head prop -->
+                    <Path x:Name="HeadProp"
+                          Data="" Fill="{StaticResource TempoInk}" />
+
+                </Canvas>
+
+                <!-- ===== Legs front (sitting) ===== -->
+                <Path x:Name="LegLFront"
+                      Data="M31 88 L31 100"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="7.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="FootLFront"
+                         Width="7.4" Height="4.4"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Path x:Name="LegRFront"
+                      Data="M69 88 L69 100"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="7.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="FootRFront"
+                         Width="7.4" Height="4.4"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+
+                <!-- ===== Front prop ===== -->
+                <Path x:Name="FrontProp"
+                      Data="" Fill="{StaticResource TempoInk}" Canvas.Left="50" Canvas.Top="84" />
+
+                <!-- ===== Arms front (over glass) ===== -->
+                <Path x:Name="ArmLFront"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="9.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="HandLFront"
+                         Width="5.6" Height="5.6"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+                <Path x:Name="ArmRFront"
+                      Stroke="{StaticResource TempoShade}" StrokeThickness="9.6"
+                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed" />
+                <Ellipse x:Name="HandRFront"
+                         Width="5.6" Height="5.6"
+                         Fill="{StaticResource TempoShade}" Visibility="Collapsed" />
+
+            </Canvas>
+
+            <!-- ===== Badge ===== -->
+            <Canvas x:Name="BadgeContainer"
+                    Canvas.Left="0" Canvas.Top="0"
+                    Visibility="Collapsed">
+                <Ellipse x:Name="BadgeShadowEl"
+                         Canvas.Left="77.5" Canvas.Top="18.5"
+                         Width="10.5" Height="10.5"
+                         Fill="{StaticResource TempoBadgeShadow}" />
+                <Ellipse x:Name="BadgeDisc"
+                         Canvas.Left="78" Canvas.Top="16"
+                         Width="10" Height="10"
+                         Fill="{StaticResource TempoHighlight}" />
+                <Path x:Name="BadgeSymbol"
+                      Data="" Fill="{StaticResource TempoInk}" />
+            </Canvas>
+
+        </Canvas>
     </Viewbox>
 </UserControl>
