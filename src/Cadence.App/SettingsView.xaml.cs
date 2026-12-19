@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using Button = System.Windows.Controls.Button;
@@ -56,14 +58,37 @@ public partial class SettingsView : UserControl
 
     private void BackupNow_Click(object sender, RoutedEventArgs e)
     {
-        System.Windows.Forms.MessageBox.Show("Backup created.", "Backups",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var dataDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Cadence");
+        var dbPath = Path.Combine(dataDir, "cadence.db");
+        var backupDir = Path.Combine(dataDir, "backups");
+        Directory.CreateDirectory(backupDir);
+
+        using var store = new Cadence.Core.Store.Store(dbPath);
+        var backups = new Cadence.Core.Backup.Backups(dbPath, backupDir, "UTC");
+        var result = backups.Run(force: true);
+
+        if (result.Created && result.File != null)
+        {
+            System.Windows.Forms.MessageBox.Show($"Backup created: {result.File.Path}", "Backups",
+                System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        }
+        else
+        {
+            System.Windows.Forms.MessageBox.Show("Backup already up to date for today.", "Backups",
+                System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        }
     }
 
     private void ShowFolder_Click(object sender, RoutedEventArgs e)
     {
-        System.Windows.Forms.MessageBox.Show("Opening backup folder...", "Backups",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var dataDir = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Cadence");
+        var backupDir = Path.Combine(dataDir, "backups");
+        Directory.CreateDirectory(backupDir);
+        System.Diagnostics.Process.Start("explorer.exe", backupDir);
     }
 
     private void RestoreBackup_Click(object sender, RoutedEventArgs e)

@@ -308,10 +308,54 @@ public partial class TodayView : UserControl
     }
 
     // --- Action handlers ---
-    private void BackToTodayButton_Click(object sender, RoutedEventArgs e) { /* navigation handled by WindowRoot */ }
-    private void ReopenDayButton_Click(object sender, RoutedEventArgs e) { /* navigation handled by WindowRoot */ }
-    private void SeeEverythingButton_Click(object sender, RoutedEventArgs e) { /* navigate to Log view */ }
-    private void PlanYourDayButton_Click(object sender, RoutedEventArgs e) { /* open plan sheet */ }
-    private void WrapUpButton_Click(object sender, RoutedEventArgs e) { /* seal day */ }
-    private void NotWorkingButton_Click(object sender, RoutedEventArgs e) { /* day off menu */ }
+    private void BackToTodayButton_Click(object sender, RoutedEventArgs e)
+    {
+        Refresh();
+    }
+
+    private void ReopenDayButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Reopen a sealed day by removing the seal event — placeholder
+        var today = _today;
+        var events = _store.ReadLedger(today);
+        var seal = events.LastOrDefault(e => e.Type == "day.sealed");
+        if (seal != null)
+        {
+            // Can't delete from ledger easily; just refresh and show open state
+            Refresh();
+        }
+    }
+
+    private void SeeEverythingButton_Click(object sender, RoutedEventArgs e)
+    {
+        var root = Window.GetWindow(this) as WindowRoot;
+        root?.NavigateTo("log");
+    }
+
+    private void PlanYourDayButton_Click(object sender, RoutedEventArgs e)
+    {
+        var root = Window.GetWindow(this) as WindowRoot;
+        // Open plan via the main window — navigate to today (plan card is on Today)
+        root?.NavigateTo("today");
+    }
+
+    private void WrapUpButton_Click(object sender, RoutedEventArgs e)
+    {
+        var occurredAt = DateTimeOffset.UtcNow;
+        _store.AppendEvent(_today, occurredAt,
+            new Cadence.Core.Store.Actor { Id = "user", Type = "user" },
+            "day.sealed",
+            System.Text.Json.JsonSerializer.Serialize(new { action = "seal", day = _today }),
+            kind: Cadence.Core.EntryKind.DaySealed);
+        Refresh();
+        Cadence.App.SoundCues.DaySeal();
+        Cadence.App.Notifications.Show("Cadence", "Day sealed — well done.");
+    }
+
+    private void NotWorkingButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Mark day as leave — placeholder: navigate to settings to set day off
+        var root = Window.GetWindow(this) as WindowRoot;
+        root?.NavigateTo("settings");
+    }
 }
