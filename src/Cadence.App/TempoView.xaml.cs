@@ -237,6 +237,8 @@ public partial class TempoView : UserControl
         { Left = left; Right = right; Feet = feet; Body = body; }
     }
 
+    private bool _specSet;
+
     public TempoView()
     {
         InitializeComponent();
@@ -249,6 +251,7 @@ public partial class TempoView : UserControl
     {
         StopGesture();
 
+        _specSet = true;
         _cycleSeconds = spec.CycleSeconds;
 
         ApplyPose(spec.Pose);
@@ -266,7 +269,14 @@ public partial class TempoView : UserControl
         if (_reduceMotion) StopGesture();
     }
 
-    private void OnLoaded(object sender, RoutedEventArgs e) { }
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        // Default to the "hello" pose if no spec was set, so Tempo is never blank.
+        if (!_specSet)
+        {
+            SetSpec(new TempoSpec("hello", level: 0.3, periodMs: 520, surface: Surface.Wave));
+        }
+    }
     private void OnUnloaded(object sender, RoutedEventArgs e) => StopGesture();
 
     // ── Pose application ──────────────────────────────────────────────────────

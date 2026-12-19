@@ -1,0 +1,38 @@
+<UserControl x:Class="Cadence.App.RhythmBand"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="60" d:DesignWidth="400"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText"
+                   Text="Rhythm"
+                   Style="{StaticResource TypeSectionHeader}"
+                   Foreground="{StaticResource ColorInk2}"
+                   Margin="0,0,0,8" />
+
+        <Canvas x:Name="BandCanvas" Grid.Row="1">
+            <!-- Usual range band -->
+            <Rectangle x:Name="UsualBand"
+                       Height="14"
+                       Fill="{StaticResource ColorTrack}"
+                       RadiusX="7" RadiusY="7" />
+            <!-- Actual marker -->
+            <Ellipse x:Name="ActualMarker"
+                     Width="10" Height="10"
+                     Fill="{StaticResource ColorBrand}" />
+            <!-- Label -->
+            <TextBlock x:Name="StatusText"
+                       Canvas.Top="20"
+                       Foreground="{StaticResource ColorInk2}"
+                       FontSize="11" />
+        </Canvas>
+    </Grid>
+</UserControl>

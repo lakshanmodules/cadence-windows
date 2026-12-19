@@ -1,0 +1,50 @@
+<UserControl x:Class="Cadence.App.StreakRoad"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="80" d:DesignWidth="400"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText"
+                   Text="Streak"
+                   Style="{StaticResource TypeSectionHeader}"
+                   Foreground="{StaticResource ColorInk2}"
+                   Margin="0,0,0,8" />
+
+        <Canvas x:Name="RoadCanvas" Grid.Row="1">
+            <!-- Road line -->
+            <Line x:Name="RoadLine"
+                  Y1="30" Y2="30"
+                  Stroke="{StaticResource ColorTrack}"
+                  StrokeThickness="3" />
+            <!-- Streak dots -->
+            <ItemsControl x:Name="StreakDots">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Ellipse Width="8" Height="8"
+                                 Fill="{Binding Color}"
+                                 Canvas.Left="{Binding X}"
+                                 Canvas.Top="26" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <!-- Current position marker -->
+            <Ellipse x:Name="CurrentMarker"
+                     Width="12" Height="12"
+                     Fill="{StaticResource ColorGood}"
+                     Canvas.Top="24" />
+        </Canvas>
+    </Grid>
+</UserControl>
