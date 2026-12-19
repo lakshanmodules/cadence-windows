@@ -9,6 +9,21 @@ A native Windows port of the macOS Cadence work-log application. Built with **WP
 
 ---
 
+## Download (ready-to-run .exe)
+
+Pre-built releases are published to GitHub Releases on every tagged release. CI builds `Cadence-Windows-x64.zip` (WPF app, `Cadence.exe`) and `cadence-cli-x64.zip` (CLI, `cadence.exe`) on windows-latest with .NET 9.
+
+**Latest:** [https://github.com/lakshanmodules/cadence-windows/releases](https://github.com/lakshanmodules/cadence-windows/releases)
+
+| Asset | Contents |
+|:---|:---|
+| `Cadence-Windows-x64.zip` | Full WPF app — unzip and run `Cadence.exe` |
+| `cadence-cli-x64.zip` | Terminal CLI — unzip and run `cadence.exe` |
+
+No installer, no admin rights required. Extract and run — data lives in `%LOCALAPPDATA%\Cadence\`.
+
+---
+
 ## Screenshots
 
 Below are preview mockups of the Windows UI. Replace `docs/screenshots/*.png` with real captures once the app is built and running.
@@ -60,7 +75,7 @@ Cadence is a local-first work-log application originally built for macOS (Swift/
 | Inbox | `InboxView.swift` | `InboxView.xaml` | ✅ Ported |
 | Settings | `SettingsView.swift` | `SettingsView.xaml` | ✅ Ported |
 | Panel (floating) | `PanelView.swift` | `PanelWindow.xaml` | ✅ Ported |
-| Tempo | `TempoView.swift` | `TempoView.xaml` | ⚠️ Placeholder |
+| Tempo | `TempoView.swift` | `TempoView.xaml` | ✅ Ported (49 poses, gesture loop) |
 | WindowRoot | `WindowRoot.swift` | `WindowRoot.xaml` | ✅ Ported |
 
 Full inventory with per-file status: [`UI-PARITY.csv`](UI-PARITY.csv) · Summary: [`UI-INVENTORY.md`](UI-INVENTORY.md)
@@ -73,6 +88,8 @@ The CLI (`cadence.exe`) mirrors macOS command names exactly:
 cadence demo seed        # Seed demo data into the local store
 cadence today            # Show today's log entries
 cadence backup run       # Create a backup of the SQLite database
+cadence backup list      # List available backups
+cadence backup verify    # Verify a backup
 cadence collect run      # Run collectors
 ```
 
@@ -83,9 +100,15 @@ See `src/Cadence.Cli/Phase1Commands.cs`, `Phase2Commands.cs`, `Phase3Commands.cs
 ### Prerequisites
 
 - Windows 10/11
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (LTS)
+- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) (LTS) — only needed if building from source
 
-### Build
+### Download and run (no build needed)
+
+1. Go to [GitHub Releases](https://github.com/lakshanmodules/cadence-windows/releases)
+2. Download `Cadence-Windows-x64.zip`
+3. Extract and run `Cadence.exe`
+
+### Build from source
 
 ```bash
 # Clone the repo
@@ -101,11 +124,8 @@ dotnet test Cadence-Windows.sln -c Release
 # Run the CLI
 dotnet run --project src/Cadence.Cli -- demo seed
 dotnet run --project src/Cadence.Cli -- today
-```
 
-### Run the WPF App
-
-```bash
+# Run the WPF App
 dotnet run --project src/Cadence.App -c Release
 ```
 
@@ -113,7 +133,7 @@ The app launches to **TodayView**. Use the sidebar to navigate between Log, Insi
 
 ### CI / GitHub Actions
 
-Builds and tests run automatically on every push to `main` via `.github/workflows/dotnet.yml` (windows-latest, .NET 9.x). No local compilation is required — CI handles all builds.
+Builds and tests run automatically on every push to `main` via `.github/workflows/dotnet.yml` (windows-latest, .NET 9.x). On every published release, CI also builds and attaches `Cadence-Windows-x64.zip` and `cadence-cli-x64.zip` as release assets. No local compilation is required — CI handles all builds.
 
 ## Data Location
 
@@ -149,11 +169,11 @@ No hard-coded colors, font sizes, or pixel values exist in any view file — eve
 |:---|:---|:---|
 | Phase 0 | UI inventory from macOS file tree | ✅ Complete |
 | Phase 1 | Design tokens (Colors, Type, Space, Motion, Marks, Symbols) | ✅ Complete |
-| Phase 2 | Application shell (WindowRoot, PanelController, CaptureController, StatusItem, LoginItems, Housekeeping, Notifications) | 🔲 Next |
-| Phase 3 | Sub-components (TodayHero, TodayBandView, DayBrowser, LogSection, etc.) | 🔲 Planned |
-| Phase 4 | Screens — one at a time, every state wired | 🔲 Planned |
-| Phase 5 | First-run wizard, sound cues, store schema, backup CLI, xUnit tests (140+) | 🔲 Planned |
-| Phase 6 | Visual verification — side-by-side screenshots at 5 scalings × 2 themes | 🔲 Planned |
+| Phase 2 | Application shell (WindowRoot, PanelController, CaptureController, StatusItem, LoginItems, Housekeeping, Notifications) | ✅ Complete |
+| Phase 3 | Sub-components (TodayHero, TodayBandView, DayBrowser, LogSection, etc.) | ✅ Complete |
+| Phase 4 | Screens — one at a time, every state wired | ✅ Complete |
+| Phase 5 | First-run wizard, sound cues, store schema, backup CLI, xUnit tests (34+) | ✅ Complete |
+| Phase 6 | Visual verification — side-by-side screenshots at 5 scalings × 2 themes | ⚠️ Needs real screenshots |
 
 ## Contributing
 

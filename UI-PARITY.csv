@@ -21,10 +21,10 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,not_started,,
 ,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,not_started,,
 ,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,not_started,,
-,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,not_started,,
+,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,,InboxScreen ported with Edit/Dismiss/Accept/Accept all
 ,Insights/InsightsModel.swift,InsightsModel,sub-component,src/Cadence.App/InsightsModel.xaml,not_started,,
 ,Insights/InsightsSpecimens.swift,InsightsSpecimens,sub-component,src/Cadence.App/InsightsSpecimens.xaml,not_started,,
-,Insights/InsightsView.swift,InsightsView,screen,src/Cadence.App/InsightsView.xaml,not_started,,
+,Insights/InsightsView.swift,InsightsView,screen,src/Cadence.App/InsightsView.xaml,done,,"InsightsSection ported with range buttons, trend indicators"
 ,Insights/MilestoneTracker.swift,MilestoneTracker,sub-component,src/Cadence.App/MilestoneTracker.xaml,not_started,,
 ,Log/JournalReading.swift,JournalReading,sub-component,src/Cadence.App/JournalReading.xaml,not_started,,
 ,Log/LogContent.swift,LogContent,sub-component,src/Cadence.App/LogContent.xaml,not_started,,
@@ -34,7 +34,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Log/LogLine.swift,LogLine,sub-component,src/Cadence.App/LogLine.xaml,not_started,,
 ,Log/LogModel.swift,LogModel,sub-component,src/Cadence.App/LogModel.xaml,not_started,,
 ,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,not_started,,
-,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,not_started,,
+,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,,LogSection ported with search + filter chips
 ,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,not_started,,
 ,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/MarkForm.xaml,not_started,,
 ,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/MarkRenderer.xaml,not_started,,
@@ -45,7 +45,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Panel/PanelParts.swift,PanelParts,sub-component,src/Cadence.App/PanelParts.xaml,not_started,,
 ,Panel/PanelSpecimens.swift,PanelSpecimens,sub-component,src/Cadence.App/PanelSpecimens.xaml,not_started,,
 ,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/PanelStyle.xaml,not_started,,
-,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,,PanelWindow (floating panel)
+,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,,PanelWindow ported - floating panel with footer navigation
 ,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/StatusMenuModel.xaml,not_started,,
 ,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,not_started,,
 ,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,not_started,,
@@ -53,28 +53,28 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Proof/ProofModel.swift,ProofModel,sub-component,src/Cadence.App/ProofModel.xaml,not_started,,
 ,Proof/ProofReader.swift,ProofReader,sub-component,src/Cadence.App/ProofReader.xaml,not_started,,
 ,Proof/ProofSpecimens.swift,ProofSpecimens,sub-component,src/Cadence.App/ProofSpecimens.xaml,not_started,,
-,Proof/ProofView.swift,ProofView,screen,src/Cadence.App/ProofView.xaml,not_started,,
+,Proof/ProofView.swift,ProofView,screen,src/Cadence.App/ProofView.xaml,done,,
 ,Recap/Recap.swift,Recap,sub-component,src/Cadence.App/Recap.xaml,not_started,,
 ,Recap/RecapModel.swift,RecapModel,sub-component,src/Cadence.App/RecapModel.xaml,not_started,,
 ,Recap/RecapSpecimens.swift,RecapSpecimens,sub-component,src/Cadence.App/RecapSpecimens.xaml,not_started,,
 ,Recap/RecapTokens.swift,RecapTokens,sub-component,src/Cadence.App/RecapTokens.xaml,not_started,,
-,Recap/RecapView.swift,RecapView,screen,src/Cadence.App/RecapView.xaml,not_started,,
-,Recap/StoryView.swift,StoryView,sub-component,src/Cadence.App/StoryView.xaml,done,,Sub-component ported and compiled
+,Recap/RecapView.swift,RecapView,screen,src/Cadence.App/RecapView.xaml,done,,
+,Recap/StoryView.swift,StoryView,sub-component,src/Cadence.App/StoryView.xaml,done,,StoryView ported - recap story pager overlay
 ,Settings/AppPreferences.swift,AppPreferences,sub-component,src/Cadence.App/AppPreferences.xaml,not_started,,
 ,Settings/EntitlementReader.swift,EntitlementReader,sub-component,src/Cadence.App/EntitlementReader.xaml,not_started,,
 ,Settings/SettingsActions.swift,SettingsActions,sub-component,src/Cadence.App/SettingsActions.xaml,not_started,,
 ,Settings/SettingsModel.swift,SettingsModel,sub-component,src/Cadence.App/SettingsModel.xaml,not_started,,
 ,Settings/SettingsRows.swift,SettingsRows,sub-component,src/Cadence.App/SettingsRows.xaml,not_started,,
-,Settings/SettingsSheets.swift,SettingsSheets,sheet,src/Cadence.App/Sheets/SettingsSheets.xaml,done,,Sub-component ported and compiled
-,Settings/SettingsSpecimens.swift,SettingsSpecimens,sub-component,src/Cadence.App/SettingsSpecimens.xaml,done,,Sub-component ported and compiled
+,Settings/SettingsSheets.swift,SettingsSheets,sheet,src/Cadence.App/Sheets/SettingsSheets.xaml,done,,SettingsSheets ported - source and restore sheet overlays
+,Settings/SettingsSpecimens.swift,SettingsSpecimens,sub-component,src/Cadence.App/SettingsSpecimens.xaml,done,,SettingsSpecimens ported - row type showcase
 ,Settings/SettingsStyle.swift,SettingsStyle,sub-component,src/Cadence.App/SettingsStyle.xaml,not_started,,
-,Settings/SettingsView.swift,SettingsView,screen,src/Cadence.App/SettingsView.xaml,not_started,,
+,Settings/SettingsView.swift,SettingsView,screen,src/Cadence.App/SettingsView.xaml,done,,SettingsView ported with nav pane switching
 ,Sheets/PlanSheet.swift,PlanSheet,sheet,src/Cadence.App/Sheets/PlanSheet.xaml,done,,Sub-component ported and compiled
 ,Sheets/SealingView.swift,SealingView,sheet,src/Cadence.App/Sheets/SealingView.xaml,done,,Sub-component ported and compiled
 ,Sheets/SheetParts.swift,SheetParts,sheet,src/Cadence.App/Sheets/SheetParts.xaml,not_started,,
 ,Sheets/SheetSpecimens.swift,SheetSpecimens,sheet,src/Cadence.App/Sheets/SheetSpecimens.xaml,not_started,,
 ,Sheets/WrapUpSheet.swift,WrapUpSheet,sheet,src/Cadence.App/Sheets/WrapUpSheet.xaml,done,,Sub-component ported and compiled
-,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,done,,SoundCues (.wav cues)
+,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,done,,SoundCues - .wav sound cues
 ,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,not_started,,
 ,Store/AppState.swift,AppState,controller,src/Cadence.App/AppState.xaml,not_started,,
 ,Store/AppWriter.swift,AppWriter,controller,src/Cadence.App/AppWriter.xaml,not_started,,
@@ -83,8 +83,8 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,not_started,,
 ,Store/DayModel.swift,DayModel,controller,src/Cadence.App/DayModel.xaml,not_started,,
 ,Store/DayState.swift,DayState,controller,src/Cadence.App/DayState.xaml,not_started,,
-,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,,StartupManager (Windows startup registry)
-,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,,Notifications (tray balloon tips)
+,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,,StartupManager - Windows startup registry
+,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,,Notifications - tray balloon tips
 ,Store/NotificationPlan.swift,NotificationPlan,controller,src/Cadence.App/NotificationPlan.xaml,not_started,,
 ,Store/StoreLocation.swift,StoreLocation,controller,src/Cadence.App/StoreLocation.xaml,not_started,,
 ,Store/StoreReader.swift,StoreReader,controller,src/Cadence.App/StoreReader.xaml,not_started,,
@@ -93,9 +93,9 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Tempo/TempoPose.swift,TempoPose,sub-component,src/Cadence.App/TempoPose.xaml,not_started,,
 ,Tempo/TempoProps.swift,TempoProps,sub-component,src/Cadence.App/TempoProps.xaml,not_started,,
 ,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,not_started,,
-,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/Sheets/TempoSheet.xaml,done,,Sub-component ported and compiled
+,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/Sheets/TempoSheet.xaml,done,,TempoSheet ported - tempo character sheet
 ,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,not_started,,
-,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,not_started,,
+,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,done,,"TempoView ported - 49 poses, 8-beat gesture loop, hold-still"
 ,Tokens/CadenceColor.swift,Colors.xaml,token,src/Cadence.App/Tokens/Colors.xaml,not_started,,
 ,Tokens/CadenceMarkTokens.swift,Marks.xaml,token,src/Cadence.App/Tokens/Marks.xaml,not_started,,
 ,Tokens/CadenceMotion.swift,Motion.xaml,token,src/Cadence.App/Tokens/Motion.xaml,not_started,,
@@ -110,7 +110,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,,Sub-component ported and compiled
 ,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,,Sub-component ported and compiled
 ,Window/SettingsSection.swift,SettingsSection,sub-component,src/Cadence.App/SettingsSection.xaml,not_started,,
-,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,,WindowRoot (main window shell)
+,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,,WindowRoot - main window shell with navigation
 ,Window/WindowSections.swift,WindowSections,sub-component,src/Cadence.App/WindowSections.xaml,not_started,,
 ,Window/Today/DayBrowser.swift,DayBrowser,sub-component,src/Cadence.App/DayBrowser.xaml,done,,Sub-component ported and compiled
 ,Window/Today/TodayBandModel.swift,TodayBandModel,sub-component,src/Cadence.App/TodayBandModel.xaml,not_started,,

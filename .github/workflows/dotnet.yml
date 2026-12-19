@@ -1,13 +1,15 @@
-name: Build and test Cadence
+name: Build, test and release Cadence
 
 on:
   push:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  release:
+    types: [ published ]
 
 jobs:
-  build:
+  build-and-test:
     runs-on: windows-latest
 
     steps:
@@ -27,3 +29,51 @@ jobs:
 
       - name: Run tests
         run: dotnet test Cadence-Windows.sln -c Release --no-restore --verbosity normal
+
+  publish:
+    needs: build-and-test
+    runs-on: windows-latest
+    if: github.event_name == 'release'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Publish Cadence.WPF (Cadence.exe)
+        run: dotnet publish src/Cadence.App/Cadence.App.csproj -c Release -r win-x64 --self-contained false --output ./publish/Cadence
+
+      - name: Publish Cadence.CLI (cadence.exe)
+        run: dotnet publish src/Cadence.Cli/Cadence.Cli.csproj -c Release -r win-x64 --self-contained false --output ./publish/cli
+
+      - name: Zip publish outputs
+        run: |
+          Compress-Archive -Path ./publish/Cadence/* -DestinationPath ./Cadence-Windows-x64.zip
+          Compress-Archive -Path ./publish/cli/* -DestinationPath ./cadence-cli-x64.zip
+
+      - name: Upload WPF app artifact
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./Cadence-Windows-x64.zip
+          asset_name: Cadence-Windows-x64.zip
+          asset_content_type: application/zip
+
+      - name: Upload CLI artifact
+        uses: actions/upload-release-asset@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          upload_url: ${{ github.event.release.upload_url }}
+          asset_path: ./cadence-cli-x64.zip
+          asset_name: cadence-cli-x64.zip
+          asset_content_type: application/zip
