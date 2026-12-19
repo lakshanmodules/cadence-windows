@@ -71,6 +71,8 @@
     <Thickness x:Key="ThicknessL0T0R12B12">0,0,12,12</Thickness>
     <Thickness x:Key="ThicknessL0T0R0B24">0,0,0,24</Thickness>
     <Thickness x:Key="ThicknessL12T8R12B8">12,8,12,8</Thickness>
+    <Thickness x:Key="ThicknessL16T12R16B12">16,12,16,12</Thickness>
+    <Thickness x:Key="ThicknessL20T20R20B16">20,20,20,16</Thickness>
 
     <!-- Corner radii -->
     <CornerRadius x:Key="RadiusCard">24</CornerRadius>
@@ -95,6 +97,31 @@
     <sys:Double x:Key="SizeMark">28</sys:Double>
     <sys:Double x:Key="SizeSearchWidth">260</sys:Double>
     <sys:Double x:Key="SizeTimeColumn">50</sys:Double>
+
+    <!-- Window sizes -->
+    <sys:Double x:Key="SizeWindowWidth">1100</sys:Double>
+    <sys:Double x:Key="SizeWindowHeight">700</sys:Double>
+    <sys:Double x:Key="SizeWindowMinWidth">900</sys:Double>
+    <sys:Double x:Key="SizeWindowMinHeight">600</sys:Double>
+    <sys:Double x:Key="SizeSettingsWidth">500</sys:Double>
+    <sys:Double x:Key="SizeSettingsHeight">400</sys:Double>
+    <sys:Double x:Key="SizeSettingsCloseButtonWidth">100</sys:Double>
+
+    <!-- Layout widths -->
+    <sys:Double x:Key="SizeSidebarWidth">240</sys:Double>
+    <sys:Double x:Key="SizePanelWidth">340</sys:Double>
+    <sys:Double x:Key="SizeSheetWidth">540</sys:Double>
+    <sys:Double x:Key="SizePanelTempo">44</sys:Double>
+    <sys:Double x:Key="SizeCompactWidth">480</sys:Double>
+    <sys:Double x:Key="SizeWindowPanelWidth">360</sys:Double>
+    <sys:Double x:Key="SizeWindowPanelHeight">520</sys:Double>
+    <sys:Double x:Key="SizeStoryWidth">600</sys:Double>
+    <sys:Double x:Key="SizeStoryHeight">400</sys:Double>
+    <sys:Double x:Key="SizeRecapCardMinWidth">300</sys:Double>
+    <sys:Double x:Key="SizeRecapCardMaxWidth">340</sys:Double>
+    <sys:Double x:Key="SizeSettingsNavWidth">220</sys:Double>
+    <sys:Double x:Key="SizeTextFieldWidth">200</sys:Double>
+    <sys:Double x:Key="SizeTextFieldWide">300</sys:Double>
 
     <!-- Card slots -->
     <sys:Double x:Key="SlotLabel">16</sys:Double>

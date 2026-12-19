@@ -7,9 +7,10 @@ using Button = System.Windows.Controls.Button;
 using UserControl = System.Windows.Controls.UserControl;
 using MessageBox = System.Windows.Forms.MessageBox;
 using Cadence.Core;
+using System.Windows.Media;
 using Cadence.Core.Day;
-using Cadence.Core.Model;
 using Cadence.Core.Store;
+using Cadence.Core.Model;
 using Cadence.Core.Time;
 using StoreDb = Cadence.Core.Store.Store;
 
@@ -24,7 +25,7 @@ public sealed class InboxEntryViewModel
     public string Title { get; set; } = string.Empty;
     public string Line { get; set; } = string.Empty;
     public string Origin { get; set; } = string.Empty;
-    public string FamilyColor { get; set; } = "#8E8E93";
+    public SolidColorBrush FamilyColor { get; set; } = TodayView.FamilyBrush("ColorInk3");
 }
 
 /// <summary>
@@ -65,17 +66,17 @@ public partial class InboxView : UserControl
         AcceptAllButton.Visibility = hasAny ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private static string FamilyColor(Cadence.Core.Family family)
+    private static SolidColorBrush FamilyColor(Cadence.Core.Family family)
     {
         return family switch
         {
-            Cadence.Core.Family.Delivery => "#22C98A",
-            Cadence.Core.Family.Review => "#5B93FF",
-            Cadence.Core.Family.Initiative => "#FF8438",
-            Cadence.Core.Family.Ownership => "#FFBE16",
-            Cadence.Core.Family.Leadership => "#FF5FA2",
-            Cadence.Core.Family.Ai => "#8A66FF",
-            _ => "#8E8E93",
+            Cadence.Core.Family.Delivery => TodayView.FamilyBrush("ColorFamilyDelivery"),
+            Cadence.Core.Family.Review => TodayView.FamilyBrush("ColorFamilyReview"),
+            Cadence.Core.Family.Initiative => TodayView.FamilyBrush("ColorFamilyInitiative"),
+            Cadence.Core.Family.Ownership => TodayView.FamilyBrush("ColorFamilyOwnership"),
+            Cadence.Core.Family.Leadership => TodayView.FamilyBrush("ColorFamilyLeadership"),
+            Cadence.Core.Family.Ai => TodayView.FamilyBrush("ColorFamilyAI"),
+            _ => TodayView.FamilyBrush("ColorInk3"),
         };
     }
 

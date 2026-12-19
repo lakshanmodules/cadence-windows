@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using Button = System.Windows.Controls.Button;
 using UserControl = System.Windows.Controls.UserControl;
 using Application = System.Windows.Application;
+using System.Windows.Media;
 using Media = System.Windows.Media;
 using Cadence.Core;
 using Cadence.Core.Day;
@@ -38,7 +39,7 @@ public sealed class LogEntryViewModel
     public string? Ticket { get; set; }
     public string Origin { get; set; } = string.Empty;
     public Cadence.Core.Family Family { get; set; } = Cadence.Core.Family.Delivery;
-    public string FamilyColor { get; set; } = "#8E8E93";
+    public SolidColorBrush FamilyColor { get; set; } = TodayView.FamilyBrush("ColorInk3");
     public bool AfterWrapUp { get; set; }
 }
 
@@ -164,17 +165,17 @@ public partial class LogView : UserControl
         return date;
     }
 
-    private static string FamilyColor(Cadence.Core.Family family)
+    private static SolidColorBrush FamilyColor(Cadence.Core.Family family)
     {
         return family switch
         {
-            Cadence.Core.Family.Delivery => "#22C98A",
-            Cadence.Core.Family.Review => "#5B93FF",
-            Cadence.Core.Family.Initiative => "#FF8438",
-            Cadence.Core.Family.Ownership => "#FFBE16",
-            Cadence.Core.Family.Leadership => "#FF5FA2",
-            Cadence.Core.Family.Ai => "#8A66FF",
-            _ => "#8E8E93",
+            Cadence.Core.Family.Delivery => TodayView.FamilyBrush("ColorFamilyDelivery"),
+            Cadence.Core.Family.Review => TodayView.FamilyBrush("ColorFamilyReview"),
+            Cadence.Core.Family.Initiative => TodayView.FamilyBrush("ColorFamilyInitiative"),
+            Cadence.Core.Family.Ownership => TodayView.FamilyBrush("ColorFamilyOwnership"),
+            Cadence.Core.Family.Leadership => TodayView.FamilyBrush("ColorFamilyLeadership"),
+            Cadence.Core.Family.Ai => TodayView.FamilyBrush("ColorFamilyAI"),
+            _ => TodayView.FamilyBrush("ColorInk3"),
         };
     }
 

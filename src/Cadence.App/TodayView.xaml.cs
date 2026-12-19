@@ -25,7 +25,7 @@ public sealed class TodayPlanTaskViewModel
     public string? Ticket { get; set; }
     public string? Reason { get; set; }
     public bool IsDone { get; set; }
-    public string PebbleColor { get; set; } = "#EEEDF3";
+    public SolidColorBrush PebbleColor { get; set; } = TodayView.PebbleBrush();
 }
 
 /// <summary>
@@ -35,7 +35,7 @@ public sealed class TodayFoundViewModel
 {
     public string Title { get; set; } = string.Empty;
     public string Origin { get; set; } = string.Empty;
-    public string FamilyColor { get; set; } = "#8E8E93";
+    public SolidColorBrush FamilyColor { get; set; } = TodayView.FamilyBrush("ColorInk3");
 }
 
 /// <summary>
@@ -44,10 +44,10 @@ public sealed class TodayFoundViewModel
 public sealed class ColorWorld
 {
     public string Name { get; }
-    public string Bg { get; }
-    public string Ink { get; }
+    public SolidColorBrush Bg { get; }
+    public SolidColorBrush Ink { get; }
 
-    public ColorWorld(string name, string bg, string ink)
+    public ColorWorld(string name, SolidColorBrush bg, SolidColorBrush ink)
     {
         Name = name;
         Bg = bg;
@@ -65,14 +65,29 @@ public partial class TodayView : UserControl
     private string _today => Cadence.Core.Time.LocalDate.TodayIn(TimeZoneInfo.Local);
 
     // Brushes bound from XAML via code-behind (set in Refresh)
-    private SolidColorBrush _worldBgBrush = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#1C1C1E"));
-    private SolidColorBrush _worldInkBrush = new SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#FFFFFF"));
+    private SolidColorBrush _worldBgBrush = WorldBrush("ColorCard");
+    private SolidColorBrush _worldInkBrush = WorldBrush("ColorInk");
 
     public TodayView(StoreDb store)
     {
         InitializeComponent();
         _store = store;
         Refresh();
+    }
+
+    internal static SolidColorBrush WorldBrush(string key)
+    {
+        return (SolidColorBrush)System.Windows.Application.Current.FindResource(key);
+    }
+
+    internal static SolidColorBrush PebbleBrush()
+    {
+        return (SolidColorBrush)System.Windows.Application.Current.FindResource("ColorTrack");
+    }
+
+    internal static SolidColorBrush FamilyBrush(string key)
+    {
+        return (SolidColorBrush)System.Windows.Application.Current.FindResource(key);
     }
 
     public void Refresh()
@@ -84,10 +99,8 @@ public partial class TodayView : UserControl
 
         // --- Hero: day color world ---
         var world = TodayWorldFor(story.State);
-        var bgColor = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(world.Bg);
-        var inkColor = (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString(world.Ink);
-        _worldBgBrush.Color = bgColor;
-        _worldInkBrush.Color = inkColor;
+        _worldBgBrush = world.Bg;
+        _worldInkBrush = world.Ink;
 
         // Kicker: date + first activity + on call
         var kickerParts = new List<string> { TodayFormatLongDate(input.Date) };
@@ -107,7 +120,7 @@ public partial class TodayView : UserControl
         var isSealed = input.SealedAt != null;
         DayStatusText.Text = isSealed ? "Sealed" : "Open";
         DayStatusText.Foreground = isSealed
-            ? new System.Windows.Media.SolidColorBrush((System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#32D74B"))
+            ? FamilyBrush("ColorGood")
             : _worldInkBrush;
 
         // Layout-based visibility (matches macOS TodayLayout, derived from DayStory state)
@@ -224,19 +237,19 @@ public partial class TodayView : UserControl
     {
         return state switch
         {
-            DayStory.DayState.FirstRun or DayStory.DayState.FirstSync or DayStory.DayState.Learning => new ColorWorld("lilac", "#D9CCFF", "#1A1033"),
-            DayStory.DayState.Morning or DayStory.DayState.Planned => new ColorWorld("butter", "#FFD95A", "#1E1600"),
-            DayStory.DayState.InRhythm or DayStory.DayState.MoreThanUsual => new ColorWorld("coral", "#FF9A6B", "#25100A"),
-            DayStory.DayState.FewerThanUsual or DayStory.DayState.Weekend => new ColorWorld("sage", "#BFE3CF", "#0B2418"),
-            DayStory.DayState.PlanSettled => new ColorWorld("mint", "#7FDDB1", "#04241A"),
-            DayStory.DayState.WrapUpDue => new ColorWorld("rose", "#FFB3A8", "#2A0D08"),
-            DayStory.DayState.Sealed or DayStory.DayState.EditedAfterWrapUp => new ColorWorld("forest", "#0F3F3A", "#FFFFFF"),
-            DayStory.DayState.YesterdayOpen or DayStory.DayState.ClosedUnsealed => new ColorWorld("plum", "#4B2A66", "#FFFFFF"),
-            DayStory.DayState.OnCall => new ColorWorld("teal", "#0F5F6B", "#FFFFFF"),
-            DayStory.DayState.Leave or DayStory.DayState.Sick or DayStory.DayState.Holiday => new ColorWorld("sky", "#A9D3F5", "#06202F"),
-            DayStory.DayState.Paused or DayStory.DayState.SourceBehind or DayStory.DayState.NothingLogged => new ColorWorld("stone", "#D6D7DE", "#16171C"),
-            DayStory.DayState.StoreProblem => new ColorWorld("ink", "#26262E", "#FFFFFF"),
-            _ => new ColorWorld("stone", "#D6D7DE", "#16171C"),
+            DayStory.DayState.FirstRun or DayStory.DayState.FirstSync or DayStory.DayState.Learning => new ColorWorld("lilac", WorldBrush("ColorWorldLilac"), WorldBrush("ColorWorldLilacInk")),
+            DayStory.DayState.Morning or DayStory.DayState.Planned => new ColorWorld("butter", WorldBrush("ColorWorldButter"), WorldBrush("ColorWorldButterInk")),
+            DayStory.DayState.InRhythm or DayStory.DayState.MoreThanUsual => new ColorWorld("coral", WorldBrush("ColorWorldCoral"), WorldBrush("ColorWorldCoralInk")),
+            DayStory.DayState.FewerThanUsual or DayStory.DayState.Weekend => new ColorWorld("sage", WorldBrush("ColorWorldSage"), WorldBrush("ColorWorldSageInk")),
+            DayStory.DayState.PlanSettled => new ColorWorld("mint", WorldBrush("ColorWorldMint"), WorldBrush("ColorWorldMintInk")),
+            DayStory.DayState.WrapUpDue => new ColorWorld("rose", WorldBrush("ColorWorldRose"), WorldBrush("ColorWorldRoseInk")),
+            DayStory.DayState.Sealed or DayStory.DayState.EditedAfterWrapUp => new ColorWorld("forest", WorldBrush("ColorWorldForest"), WorldBrush("ColorWorldForestInk")),
+            DayStory.DayState.YesterdayOpen or DayStory.DayState.ClosedUnsealed => new ColorWorld("plum", WorldBrush("ColorWorldPlum"), WorldBrush("ColorWorldPlumInk")),
+            DayStory.DayState.OnCall => new ColorWorld("teal", WorldBrush("ColorWorldTeal"), WorldBrush("ColorWorldTealInk")),
+            DayStory.DayState.Leave or DayStory.DayState.Sick or DayStory.DayState.Holiday => new ColorWorld("sky", WorldBrush("ColorWorldSky"), WorldBrush("ColorWorldSkyInk")),
+            DayStory.DayState.Paused or DayStory.DayState.SourceBehind or DayStory.DayState.NothingLogged => new ColorWorld("stone", WorldBrush("ColorWorldStone"), WorldBrush("ColorWorldStoneInk")),
+            DayStory.DayState.StoreProblem => new ColorWorld("ink", WorldBrush("ColorWorldInk"), WorldBrush("ColorWorldInkInk")),
+            _ => new ColorWorld("stone", WorldBrush("ColorWorldStone"), WorldBrush("ColorWorldStoneInk")),
         };
     }
 
@@ -262,28 +275,28 @@ public partial class TodayView : UserControl
         };
     }
 
-    private static string PebbleColorFor(string status)
+    private static SolidColorBrush PebbleColorFor(string status)
     {
         return status switch
         {
-            "done" => "#C4421B",
-            "slipped" => "transparent",
-            "dropped" => "#666470",
-            _ => "#EEEDF3",
+            "done" => FamilyBrush("ColorAccentDanger"),
+            "slipped" => System.Windows.Media.Brushes.Transparent,
+            "dropped" => FamilyBrush("ColorInk3"),
+            _ => FamilyBrush("ColorTrack"),
         };
     }
 
-    private static string FamilyColor(Family family)
+    private static SolidColorBrush FamilyColor(Family family)
     {
         return family switch
         {
-            Family.Delivery => "#22C98A",
-            Family.Review => "#5B93FF",
-            Family.Initiative => "#FF8438",
-            Family.Ownership => "#FFBE16",
-            Family.Leadership => "#FF5FA2",
-            Family.Ai => "#8A66FF",
-            _ => "#8E8E93",
+            Family.Delivery => FamilyBrush("ColorFamilyDelivery"),
+            Family.Review => FamilyBrush("ColorFamilyReview"),
+            Family.Initiative => FamilyBrush("ColorFamilyInitiative"),
+            Family.Ownership => FamilyBrush("ColorFamilyOwnership"),
+            Family.Leadership => FamilyBrush("ColorFamilyLeadership"),
+            Family.Ai => FamilyBrush("ColorFamilyAI"),
+            _ => FamilyBrush("ColorInk3"),
         };
     }
 

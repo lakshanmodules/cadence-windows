@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using UserControl = System.Windows.Controls.UserControl;
+using System.Windows.Media;
 using Cadence.Core;
 using Cadence.Core.Day;
 using Cadence.Core.Model;
@@ -18,8 +19,8 @@ namespace Cadence.App;
 /// </summary>
 public sealed class RecapCardViewModel
 {
-    public string WorldBg { get; set; } = "#4B2A66";
-    public string WorldInk { get; set; } = "#FFFFFF";
+    public SolidColorBrush WorldBg { get; set; } = TodayView.WorldBrush("ColorWorldPlum");
+    public SolidColorBrush WorldInk { get; set; } = TodayView.WorldBrush("ColorWorldPlumInk");
     public string Kicker { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string PlanPercent { get; set; } = string.Empty;
@@ -64,7 +65,7 @@ public partial class RecapView : UserControl
         {
             new()
             {
-                WorldBg = "#FFD95A", WorldInk = "#1E1600",
+                WorldBg = TodayView.WorldBrush("ColorWorldButter"), WorldInk = TodayView.WorldBrush("ColorWorldButterInk"),
                 Kicker = "Your last full week",
                 Title = "Last full week",
                 PlanPercent = planTasks.Count > 0 ? $"{pct}%" : "—",
@@ -72,7 +73,7 @@ public partial class RecapView : UserControl
             },
             new()
             {
-                WorldBg = "#0F3F3A", WorldInk = "#FFFFFF",
+                WorldBg = TodayView.WorldBrush("ColorWorldForest"), WorldInk = TodayView.WorldBrush("ColorWorldForestInk"),
                 Kicker = "This month",
                 Title = "This month",
                 PlanPercent = "—",
@@ -80,7 +81,7 @@ public partial class RecapView : UserControl
             },
             new()
             {
-                WorldBg = "#0F5F6B", WorldInk = "#FFFFFF",
+                WorldBg = TodayView.WorldBrush("ColorWorldTeal"), WorldInk = TodayView.WorldBrush("ColorWorldTealInk"),
                 Kicker = "This cycle",
                 Title = "This cycle",
                 PlanPercent = "—",

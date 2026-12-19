@@ -8,6 +8,7 @@ using System.Windows.Shapes;
 using Point = System.Windows.Point;
 using Vector = System.Windows.Vector;
 using Brush = System.Windows.Media.Brush;
+using KeySpline = System.Windows.Media.Animation.KeySpline;
 using UserControl = System.Windows.Controls.UserControl;
 
 namespace Cadence.App;
@@ -15,9 +16,14 @@ namespace Cadence.App;
 /// <summary>
 /// Tempo — the app's animated mascot (matches macOS CadenceUI/Tempo).
 ///
-/// The gesture plays for 8 beats when the spec changes: body swings, water sloshes,
-/// bubbles rise, then Tempo holds still. An idle Tempo costs no CPU.
-/// Drawn at the prototype's 100×124 viewBox with a 24-unit overflow margin, scaled by Viewbox.
+/// Drawing box: 100 × 124 viewBox units, plus an overflow margin on all four sides
+/// so poses can draw past the box. Nothing is clipped.
+///
+/// The gesture plays for 8 beats when the view appears or the spec changes, then
+/// Tempo holds still. An idle Tempo costs no CPU — there is no idle loop, no
+/// breathing timer, no blinking. Reduce Motion shows the held pose with level water.
+///
+/// Flat colours, no outlines on every prop. Drawn only from the 49 poses below.
 /// </summary>
 public partial class TempoView : UserControl
 {
@@ -37,11 +43,12 @@ public partial class TempoView : UserControl
     private bool _reduceMotion;
     private double _cycleSeconds;
 
-    // ── Pose data (subset of the macOS TempoPose catalogue) ───────────────────
+    // ── Pose data — all 49 poses from TempoPose.all, prototype order ──────────
     // Constructor order: name, left, right, legs, eyes, mouth, heldLeft, heldRight,
     //   head, front, badge, tilt, gesture, periodMs, level, surface
     private static readonly Dictionary<string, TempoPose> Poses = new(StringComparer.OrdinalIgnoreCase)
     {
+        // ── Day states (25) ──
         ["hello"]   = new("hello",   Arm(62, -112), Arm(150, 18), Legs.Stand, Eyes.Happy, TempoMouth.Grin,
                           null, null, null, null, null, 0, new Gesture(right: 16), 520, 0, null),
         ["sync"]    = new("sync",    Arm(-36, -58, true), Arm(-36, -58, true), Legs.Sit, Eyes.Open, TempoMouth.O,
@@ -68,13 +75,87 @@ public partial class TempoView : UserControl
                           null, "bell", null, null, null, 0, new Gesture(right: 14), 300, 0.6, null),
         ["sleep"]   = new("sleep",   Arm(6, 0), Arm(6, 0), Legs.Lie, Eyes.Closed, TempoMouth.Rest,
                           null, null, null, null, "z", 0, new Gesture(body: BodyMove.Breathe), 1600, 1, Surface.Still),
-        ["worry"]   = new("worried", Arm(-120, 40, true), Arm(-120, 40, true), Legs.Tiptoe, Eyes.Worried, TempoMouth.Worry,
+        ["peek"]    = new("peek",    Arm(6, 0), Arm(150, 8), Legs.Lie, Eyes.One, TempoMouth.Smile,
+                          null, "note", null, null, null, 0, new Gesture(right: 8), 900, 1, Surface.Still),
+        ["lookback"]= new("lookback", Arm(58, 30), Arm(22, 8), Legs.Stand, Eyes.Aside, TempoMouth.O,
+                          "page", null, null, null, null, -9, new Gesture(left: 6), 1100, 0, null),
+        ["headset"] = new("headset", Arm(30, 10), Arm(146, -96), Legs.Tiptoe, Eyes.Open, TempoMouth.O,
+                          null, null, "headset", null, null, 0, new Gesture(left: 10, body: BodyMove.Rock), 600, 0.5, null),
+        ["lounge"]  = new("lounge",  Arm(150, -128), Arm(10, -120, front: true), Legs.Sit, Eyes.Shades, TempoMouth.Grin,
+                          null, "drink", null, null, null, -6, new Gesture(body: BodyMove.Rock), 1500, 0, null),
+        ["sick"]    = new("sick",    Arm(-34, -50, true), Arm(-34, -50, true), Legs.Sit, Eyes.Droopy, TempoMouth.Rest,
+                          null, null, "thermometer", "scarf", null, 0, new Gesture(body: BodyMove.Breathe), 1700, 0, null),
+        ["party"]   = new("party",   Arm(156, 0), Arm(156, 0), Legs.Hop, Eyes.Happy, TempoMouth.Grin,
+                          null, null, "hat", null, "confetti", 0, new Gesture(body: BodyMove.Hop), 480, 0, null),
+        ["read"]    = new("read",    Arm(-40, -46, front: true), Arm(-40, -46, front: true), Legs.Sit, Eyes.Down, TempoMouth.Smile,
+                          null, null, null, "book", null, 0, new Gesture(body: BodyMove.Breathe), 1500, 0, null),
+        ["meditate"]= new("meditate",Arm(58, -70), Arm(58, -70), Legs.Cross, Eyes.Closed, TempoMouth.Rest,
+                          null, null, null, null, "pause", 0, new Gesture(body: BodyMove.Breathe), 1800, 0.5, Surface.Still),
+        ["lookout"] = new("lookout", Arm(24, 8), Arm(168, 62, front: true), Legs.Tiptoe, Eyes.Aside, TempoMouth.O,
+                          null, null, null, null, null, 6, new Gesture(body: BodyMove.Rock), 1000, 0.5, null),
+        ["shrug"]   = new("shrug",   Arm(104, -96), Arm(104, -96), Legs.Stand, Eyes.Down, TempoMouth.Rest,
+                          null, null, null, null, null, 0, new Gesture(left: 6, right: 6), 1200, 0, null),
+        ["scratch"] = new("scratch", Arm(24, 8), Arm(175, 40), Legs.Stand, Eyes.Calm, TempoMouth.O,
+                          null, null, null, null, null, 7, new Gesture(right: 6), 500, 0, null),
+        ["worried"] = new("worried", Arm(-120, 40, true), Arm(-120, 40, true), Legs.Tiptoe, Eyes.Worried, TempoMouth.Worry,
                           null, null, null, null, "bang", 0, null, 0, 0, Surface.Still),
+
+        // ── First run (6) ──
+        ["welcome"] = new("welcome", Arm(112, 6), Arm(112, 6), Legs.Stand, Eyes.Happy, TempoMouth.Grin,
+                          null, null, null, null, null, 0, new Gesture(left: 8, right: 8), 800, 0.2, null),
+        ["lock"]    = new("lock",    Arm(-40, -50, true), Arm(-40, -50, true), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          null, null, null, "lock", null, 0, null, 0, 0.2, null),
+        ["plug"]    = new("plug",    Arm(24, 8), Arm(96, 20), Legs.Stride, Eyes.Open, TempoMouth.Smile,
+                          null, "plug", null, null, null, 0, new Gesture(right: 6), 900, 0.2, null),
+        ["laptop"]  = new("laptop",  Arm(-44, -42, front: true), Arm(-44, -42, front: true), Legs.Sit, Eyes.Down, TempoMouth.Smile,
+                          null, null, null, "laptop", null, 0, null, 0, 0.2, null),
+        ["carry"]   = new("carry",   Arm(-26, -66, true), Arm(-26, -66, true), Legs.Stride, Eyes.Open, TempoMouth.O,
+                          null, null, null, "box", null, 0, new Gesture(feet: true), 900, 0.2, null),
+        ["raise"]   = new("raise",   Arm(-50, -60, true), Arm(172, 0), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          null, null, null, null, null, 0, null, 0, 0.2, null),
+
+        // ── Recaps (12) ──
+        ["reviewer"]= new("reviewer", Arm(-56, -40, front: true), Arm(24, 8), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          "paper", null, "glasses", null, null, 0, null, 0, 0.5, null),
+        ["tick"]    = new("tick",    Arm(-30, -62, front: true), Arm(-70, -24, front: true), Legs.Stand, Eyes.Down, TempoMouth.Smile,
+                          "clipboard", "pencil", null, null, null, 0, null, 0, 0.78, null),
+        ["parcel"]  = new("parcel",  Arm(-34, -56, front: true), Arm(-34, -56, front: true), Legs.Stride, Eyes.Happy, TempoMouth.Smile,
+                          null, null, null, "parcel", null, 0, null, 0, 0.6, null),
+        ["friend"]  = new("friend",  Arm(150, 14), Arm(150, 14), Legs.Stand, Eyes.Happy, TempoMouth.Grin,
+                          null, null, null, null, "heart", 0, new Gesture(left: 14, right: -14), 600, 0.6, null),
+        ["chat"]    = new("chat",    Arm(24, 8), Arm(76, -60), Legs.Stand, Eyes.Open, TempoMouth.O,
+                          null, null, null, null, "bubble", 0, new Gesture(right: 8), 700, 0.6, null),
+        ["scroll"]  = new("scroll",  Arm(-30, -64, front: true), Arm(24, 8), Legs.Stand, Eyes.Wide, TempoMouth.O,
+                          "scroll", null, null, null, null, 0, null, 0, 0.84, null),
+        ["stack"]   = new("stack",   Arm(-20, -74, front: true), Arm(-20, -74, front: true), Legs.Tiptoe, Eyes.Open, TempoMouth.O,
+                          null, null, null, "stack", null, 0, null, 0, 0.7, null),
+        ["calendar"]= new("calendar",Arm(24, 8), Arm(96, 4), Legs.Stand, Eyes.Happy, TempoMouth.Smile,
+                          null, null, null, "calendar", null, 0, null, 0, 0.9, null),
+        ["metronome"]= new("metronome",Arm(24, 8), Arm(24, 8), Legs.Stand, Eyes.Calm, TempoMouth.Smile,
+                          null, null, null, "metronome", null, 0, new Gesture(body: BodyMove.Rock), 700, 0.84, null),
+        ["stamp"]   = new("stamp",   Arm(24, 8), Arm(-20, -40, front: true), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          null, "stamp", null, "seal", null, 0, null, 0, 0.7, null),
+        ["twoMugs"] = new("twoMugs", Arm(20, -120, front: true), Arm(20, -120, front: true), Legs.Stand, Eyes.Happy, TempoMouth.Smile,
+                          "mug", "mug2", null, null, null, 0, null, 0, 0.5, null),
+        ["cards"]   = new("cards",   Arm(24, 8), Arm(-60, -50, front: true), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          null, "cards", null, null, null, -4, null, 0, 0.5, null),
+
+        // ── Other moments (6) ──
+        ["blanket"] = new("blanket", Arm(-44, -60, front: true), Arm(-44, -60, front: true), Legs.Sit, Eyes.Closed, TempoMouth.Smile,
+                          null, null, null, "blanket", null, 0, new Gesture(body: BodyMove.Breathe), 1600, 1, Surface.Still),
+        ["broom"]   = new("broom",   Arm(-46, -26, front: true), Arm(-22, -30, front: true), Legs.Stride, Eyes.Happy, TempoMouth.Smile,
+                          null, null, null, "broom", null, 0, new Gesture(left: 8, right: 8), 600, 0.3, null),
+        ["chart"]   = new("chart",   Arm(-30, -62, front: true), Arm(24, 8), Legs.Stand, Eyes.Wide, TempoMouth.Smile,
+                          "chart", null, null, null, null, 0, null, 0, 0.25, null),
+        ["wrench"]  = new("wrench",  Arm(24, 8), Arm(96, -40), Legs.Stand, Eyes.Open, TempoMouth.Smile,
+                          null, "wrench", null, null, null, 0, new Gesture(right: 10), 500, 0.5, null),
         ["icon"]    = new("icon",    Arm(24, 8), Arm(24, 8), Legs.Stand, Eyes.Open, TempoMouth.Smile,
                           null, null, null, null, null, 0, null, 0, 0.55, null),
+        ["conduct"] = new("conduct", Arm(60, -30), Arm(130, 26), Legs.Tiptoe, Eyes.Happy, TempoMouth.Smile,
+                          null, "baton", null, null, null, 0, new Gesture(left: -6, right: 18), 650, 0.55, null),
     };
 
-    // ── Spec ──────────────────────────────────────────────────────────────────
+    // ── Spec — matches CadenceTempoSpec ───────────────────────────────────────
     public sealed class TempoSpec
     {
         public string PoseName { get; }
@@ -500,6 +581,8 @@ public partial class TempoView : UserControl
     }
 
     // ── Gesture animation ─────────────────────────────────────────────────────
+    // The gesture plays ONCE for 8 beats, then Tempo holds still. No RepeatBehavior,
+    // no loop, no idle animation. FillBehavior.Stop leaves the end state as the held pose.
     private void StartGesture(TempoSpec spec)
     {
         var pose = spec.Pose;
@@ -507,11 +590,12 @@ public partial class TempoView : UserControl
         double beat = spec.BeatSeconds;
         double cycle = spec.CycleSeconds;
 
-        var sb = new Storyboard { RepeatBehavior = new RepeatBehavior(8) };
+        var sb = new Storyboard();
 
         // Body move
         if (gesture.Body == BodyMove.Breathe)
         {
+            // scale: 1 → 1.025 (x), 1 → 0.975 (y), → 1 ; per cycle, 8 cycles
             AddKeyFrame(sb, BodyScale, ScaleTransform.ScaleXProperty,
                 new[] { 0d, 0.5d, 1d }, new[] { 1d, 1.025d, 1d }, cycle);
             AddKeyFrame(sb, BodyScale, ScaleTransform.ScaleYProperty,
@@ -519,12 +603,14 @@ public partial class TempoView : UserControl
         }
         else if (gesture.Body == BodyMove.Rock)
         {
+            // rotate: 0 → +4 → 0 → -4 → 0 (degrees) per cycle
             AddKeyFrame(sb, BodyRotate, RotateTransform.AngleProperty,
                 new[] { 0d, 0.25d, 0.5d, 0.75d, 1d },
                 new[] { 0d, 4d, 0d, -4d, 0d }, cycle);
         }
         else if (gesture.Body == BodyMove.Hop)
         {
+            // translate Y: 0 → -7 → 0 → 0 per cycle
             AddKeyFrame(sb, BodyTranslate, TranslateTransform.YProperty,
                 new[] { 0d, 0.3d, 0.6d, 1d },
                 new[] { 0d, -7d, 0d, 0d }, cycle);
@@ -559,7 +645,10 @@ public partial class TempoView : UserControl
                 new[] { 0d, slosh, 0d, -slosh, 0d }, cycle);
         }
 
-        sb.Completed += (_, _) => { /* hold pose — transforms stay at last keyframe value which is 0 */ };
+        // Duration = 8 cycles; animation runs once, then stops
+        sb.Duration = TimeSpan.FromSeconds(cycle * 8);
+        sb.FillBehavior = FillBehavior.Stop;
+        sb.Completed += (_, _) => { /* hold pose — transforms stay at final keyframe values */ };
         sb.Begin(this, isControllable: true);
         _gestureStoryboard = sb;
     }
@@ -593,10 +682,10 @@ public partial class TempoView : UserControl
         double[] keyTimes, double[] keyValues, double cycleSeconds)
     {
         if (keyTimes.Length == 0) return;
+        var ease = new KeySpline(0.22, 0.61, 0.36, 1);
         var anim = new DoubleAnimationUsingKeyFrames
         {
             Duration = TimeSpan.FromSeconds(cycleSeconds),
-            RepeatBehavior = new RepeatBehavior(8),
             FillBehavior = FillBehavior.Stop
         };
         for (int i = 0; i < keyTimes.Length; i++)
@@ -604,7 +693,8 @@ public partial class TempoView : UserControl
             anim.KeyFrames.Add(new SplineDoubleKeyFrame
             {
                 KeyTime = KeyTime.FromTimeSpan(TimeSpan.FromSeconds(keyTimes[i] * cycleSeconds)),
-                Value = keyValues[i]
+                Value = keyValues[i],
+                KeySpline = ease
             });
         }
         Storyboard.SetTarget(anim, target);

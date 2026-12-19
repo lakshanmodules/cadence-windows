@@ -74,8 +74,7 @@ public partial class ProofView : UserControl
         OutcomeBlock.Visibility = Visibility.Visible;
         OutcomeHead.Text = "Proof exported";
         OutcomeBody.Text = "Your proof has been exported and verified. The chain is complete and in order, and every item, seal and witness matches it.";
-        OutcomeBlock.Background = new System.Windows.Media.SolidColorBrush(
-            (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#22C98A"));
+        OutcomeBlock.Background = TodayView.FamilyBrush("ColorFamilyDelivery");
     }
 
     private void SeeSources_Click(object sender, RoutedEventArgs e)
