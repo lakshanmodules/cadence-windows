@@ -66,19 +66,16 @@ public sealed record LedgerEvent
 
 /// <summary>
 /// Canonical JSON representation for hashing and proof export.
+/// Uses RFC 8785 / JCS canonical form: sorted keys, no whitespace, minimal numbers.
 /// </summary>
-public sealed class CanonicalJson
+public static class CanonicalJson
 {
-    private static readonly JsonSerializerOptions Options = new()
-    {
-        DefaultIgnoreCondition = JsonIgnoreCondition.Never,
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        WriteIndented = false,
-    };
+    public static string Serialize(object? value) =>
+        CanonicalJsonWriter.Serialize(value);
 
-    public static string Serialize(object value) =>
-        JsonSerializer.Serialize(value, Options);
+    public static byte[] SerializeBytes(object? value) =>
+        CanonicalJsonWriter.SerializeBytes(value);
 
     public static T? Deserialize<T>(string json) =>
-        JsonSerializer.Deserialize<T>(json, Options);
+        System.Text.Json.JsonSerializer.Deserialize<T>(json);
 }

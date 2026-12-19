@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 namespace Cadence.Core.Ledger;
 
 /// <summary>
@@ -44,8 +42,8 @@ public static class EventPayload
         public string Reason { get; set; } = string.Empty;
     }
 
-    public static string Serialize<T>(T payload) => JsonSerializer.Serialize(payload);
-    public static T? Deserialize<T>(string json) => JsonSerializer.Deserialize<T>(json);
+    public static string Serialize<T>(T payload) => CanonicalJson.Serialize(payload);
+    public static T? Deserialize<T>(string json) => CanonicalJson.Deserialize<T>(json);
 }
 
 /// <summary>
