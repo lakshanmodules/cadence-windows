@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Verify a cadence.proof/1 file. Python 3.8+, standard library only.
-Usage: python3 verify.py proof.json"""
+Usage: python3 verify.py proof.json [--help]
+"""
+import argparse
 import hashlib, json, re, sys
 from datetime import datetime
 
@@ -144,4 +146,10 @@ def main(path):
     return 1 if fails else 0
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    parser = argparse.ArgumentParser(description="Verify a cadence.proof/1 file.")
+    parser.add_argument("proof", nargs="?", help="Path to the proof JSON file")
+    args = parser.parse_args()
+    if args.proof is None:
+        parser.print_help()
+        sys.exit(0)
+    sys.exit(main(args.proof))
