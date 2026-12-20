@@ -24,15 +24,27 @@ See [`UI-PARITY.csv`](UI-PARITY.csv) for the complete item-by-item breakdown.
 
 ## Download
 
-### Portable Version (Ready to Use)
+### Option 1: Build Portable Version (Recommended)
 
-**[⬇️ Download Cadence-Portable-1.0.0.zip](https://github.com/lakshanmodules/cadence-windows/releases/download/v1.0.0/Cadence-Portable-1.0.0.zip)** (15 MB)
+Build the portable version from source:
 
-No installation required. Extract and run:
+```cmd
+# Clone the repository
+git clone https://github.com/lakshanmodules/cadence-windows.git
+cd cadence-windows
+
+# Build portable package
+cd installer
+build-portable.bat
+```
+
+Output: `installer/Output/Cadence-Portable-1.0.0.zip` (15 MB)
+
+Extract and run:
 - `Cadence.exe` — Main WPF application
 - `cadence.exe` — CLI tool (27 commands)
 
-### Windows Installer (For Distribution)
+### Option 2: Build Windows Installer
 
 Build the installer with Inno Setup:
 
@@ -47,10 +59,12 @@ build-installer.bat
 
 Output: `installer/Output/Cadence-Setup-1.0.0.exe`
 
-### GitHub Release
+### Option 3: GitHub Release (Coming Soon)
 
-Once the release is created, download both packages from:
+Pre-built packages will be available at:
 **[Releases](https://github.com/lakshanmodules/cadence-windows/releases)**
+
+*Release v1.0.0 is being prepared. Check back soon for downloadable packages.*
 
 ---
 
@@ -163,14 +177,21 @@ See [`src/Cadence.Cli/`](src/Cadence.Cli/) for the full command list.
 
 ## Quick Start
 
-### Option 1: Download Portable Version (Recommended)
+### Option 1: Build Portable Version (Recommended)
 
-Download [`Cadence-Portable-1.0.0.zip`](https://github.com/lakshanmodules/cadence-windows/releases/download/v1.0.0/Cadence-Portable-1.0.0.zip) (15 MB), extract, and run:
+Build from source (requires .NET 9 SDK):
 
+```cmd
+git clone https://github.com/lakshanmodules/cadence-windows.git
+cd cadence-windows\installer
+build-portable.bat
+```
+
+Extract `installer/Output/Cadence-Portable-1.0.0.zip` and run:
 - `Cadence.exe` — Main WPF application
 - `cadence.exe` — CLI tool
 
-No installation or .NET SDK required.
+No installation required after extraction.
 
 ### Option 2: Build from Source
 
