@@ -26,6 +26,7 @@ public class Program
         Phase1Commands.Add(rootCommand);
         Phase2Commands.Add(rootCommand);
         Phase3Commands.Add(rootCommand);
+        Phase9Commands.Add(rootCommand);
 
         // Global --json option
         var jsonOption = new Option<bool>("--json", "Print JSON output instead of text");
