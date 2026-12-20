@@ -62,6 +62,14 @@
                 <local:WeekBars x:Name="WeekChart" Height="150" />
             </Border>
 
+            <!-- Consistency heatmap (ConsistencyCalendar) -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:ConsistencyCalendar x:Name="ConsistencyChart" />
+            </Border>
+
             <!-- Chapters -->
             <ItemsControl x:Name="InsightsChapters" Margin="{StaticResource ThicknessL0T0R0B24}">
                 <ItemsControl.ItemTemplate>

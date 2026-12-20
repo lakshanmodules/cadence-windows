@@ -5,7 +5,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Capture/CaptureBarView.swift,CaptureBarView,controller,src/Cadence.App/CaptureBarView.xaml,done,,
 ,Capture/HotkeyBindings.swift,HotkeyBindings,controller,src/Cadence.App/HotkeyBindings.xaml,not_started,,
 ,Charts/ChartSupport.swift,ChartSupport,sub-component,src/Cadence.App/ChartSupport.xaml,not_started,,
-,Charts/ConsistencyCalendar.swift,ConsistencyCalendar,sub-component,src/Cadence.App/ConsistencyCalendar.xaml,done,,
+,Charts/ConsistencyCalendar.swift,ConsistencyCalendar,sub-component,src/Cadence.App/ConsistencyCalendar.xaml,done,WeekActivityTests (19 passing),Wired into InsightsView as 12-week consistency heatmap; intensity levels unit-tested; build green
 ,Charts/CountTiles.swift,CountTiles,sub-component,src/Cadence.App/CountTiles.xaml,done,,
 ,Charts/DayShapeChart.swift,DayShapeChart,sub-component,src/Cadence.App/DayShapeChart.xaml,done,,
 ,Charts/RhythmBand.swift,RhythmBand,sub-component,src/Cadence.App/RhythmBand.xaml,done,,

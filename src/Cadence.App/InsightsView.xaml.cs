@@ -61,6 +61,22 @@ public partial class InsightsView : UserControl
             .Select(d => new WeekDay { Label = WeekDayLabel(d.Day), Value = d.Count })
             .ToList();
 
+        // Consistency heatmap — last 12 weeks (84 days), oldest → newest, one cell per day.
+        var consistencyDays = WeekActivity.LastNDays(events, 84, DateTimeOffset.Now);
+        ConsistencyChart.Days = consistencyDays
+            .Select(d =>
+            {
+                var level = WeekActivity.HeatmapLevel(d.Count);
+                return new CalendarDay
+                {
+                    Date = DateTime.Parse(d.Day, System.Globalization.CultureInfo.InvariantCulture),
+                    Label = ConsistencyLabel(d.Day, d.Count),
+                    Level = level,
+                    Color = HeatmapBrush(level),
+                };
+            })
+            .ToList();
+
         var items = context.Found;
         var merged = items.Count(e => e.Kind == EntryKind.PullRequest);
         var reviews = items.Count(e => e.Kind == EntryKind.Review);
@@ -125,6 +141,38 @@ public partial class InsightsView : UserControl
         if (DateTime.TryParse(dayKey, out var d))
             return d.ToString("ddd", System.Globalization.CultureInfo.InvariantCulture);
         return dayKey;
+    }
+
+    /// <summary>Tooltip for a consistency-heatmap cell, e.g. "Oct 3, 2026 — 4 entries".</summary>
+    private static string ConsistencyLabel(string dayKey, int count)
+    {
+        var dateText = DateTime.TryParse(dayKey, out var d)
+            ? d.ToString("MMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)
+            : dayKey;
+        return count == 0
+            ? $"{dateText} — no activity"
+            : $"{dateText} — {count} {(count == 1 ? "entry" : "entries")}";
+    }
+
+    /// <summary>
+    /// Maps heatmap level 0–4 to a brush: track gray when empty, then increasing
+    /// intensity of the brand green as activity grows.
+    /// </summary>
+    private static Media.SolidColorBrush HeatmapBrush(int level)
+    {
+        if (level <= 0)
+            return (Media.SolidColorBrush)Application.Current.FindResource("ColorTrack");
+
+        var good = ((Media.SolidColorBrush)Application.Current.FindResource("ColorGood")).Color;
+        double opacity = level switch
+        {
+            1 => 0.30,
+            2 => 0.55,
+            3 => 0.80,
+            _ => 1.0,
+        };
+        return new Media.SolidColorBrush(
+            Media.Color.FromArgb((byte)(opacity * 255), good.R, good.G, good.B));
     }
 
     private void UpdateRangeButtons()

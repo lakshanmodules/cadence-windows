@@ -48,4 +48,21 @@ public static class WeekActivity
 
         return result;
     }
+
+    /// <summary>
+    /// Maps an activity count to a 0–4 intensity level for heatmap rendering
+    /// (ConsistencyCalendar). 0 means no activity; higher means busier. Thresholds are
+    /// fixed so the scale is stable and comparable day to day.
+    /// </summary>
+    public static int HeatmapLevel(int count)
+    {
+        return count switch
+        {
+            <= 0 => 0,
+            <= 2 => 1,
+            <= 5 => 2,
+            <= 9 => 3,
+            _ => 4,
+        };
+    }
 }

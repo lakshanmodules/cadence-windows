@@ -109,4 +109,34 @@ public class WeekActivityTests
         Assert.Throws<ArgumentNullException>(() =>
             WeekActivity.LastNDays(null!, 7, Now));
     }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(-5, 0)]      // negative / no activity clamps to 0
+    [InlineData(1, 1)]
+    [InlineData(2, 1)]
+    [InlineData(3, 2)]
+    [InlineData(5, 2)]
+    [InlineData(6, 3)]
+    [InlineData(9, 3)]
+    [InlineData(10, 4)]
+    [InlineData(250, 4)]     // very busy clamps to max
+    public void HeatmapLevel_MapsCountToStableIntensity(int count, int expected)
+    {
+        Assert.Equal(expected, WeekActivity.HeatmapLevel(count));
+    }
+
+    [Fact]
+    public void HeatmapLevel_IsMonotonicAndBounded()
+    {
+        // Level never decreases as count grows, and stays within 0–4.
+        int prev = -1;
+        for (int count = 0; count <= 50; count++)
+        {
+            int level = WeekActivity.HeatmapLevel(count);
+            Assert.InRange(level, 0, 4);
+            Assert.True(level >= prev, $"level decreased at count {count}");
+            prev = level;
+        }
+    }
 }
