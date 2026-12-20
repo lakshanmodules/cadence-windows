@@ -143,4 +143,174 @@ public class MainScreenLoadTests
             WithStore(store => Assert.NotNull(new InboxView(store)));
         });
     }
+
+    [Fact]
+    public void CaptureBarView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CaptureBarView());
+        });
+    }
+
+    [Fact]
+    public void RhythmBand_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new RhythmBand());
+        });
+    }
+
+    [Fact]
+    public void Housekeeping_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Housekeeping());
+        });
+    }
+
+    [Fact]
+    public void PanelWindow_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelWindow());
+        });
+    }
+
+    [Fact]
+    public void SettingsSheets_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsSheets());
+        });
+    }
+
+    [Fact]
+    public void SettingsSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsSpecimens());
+        });
+    }
+
+    [Fact]
+    public void PlanSheet_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PlanSheet());
+        });
+    }
+
+    [Fact]
+    public void WrapUpSheet_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new WrapUpSheet());
+        });
+    }
+
+    [Fact]
+    public void LoginItemController_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LoginItemController());
+        });
+    }
+
+    [Fact]
+    public void NotificationHorizon_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new NotificationHorizon());
+        });
+    }
+
+    [Fact]
+    public void TempoView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoView());
+        });
+    }
+
+    [Fact]
+    public void InsightsSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InsightsSection());
+        });
+    }
+
+    [Fact]
+    public void LogSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogSection());
+        });
+    }
+
+    [Fact]
+    public void ProofSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ProofSection());
+        });
+    }
+
+    [Fact]
+    public void RecapSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new RecapSection());
+        });
+    }
+
+    [Fact]
+    public void TodayBandView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayBandView());
+        });
+    }
+
+    [Fact]
+    public void TodayHero_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayHero());
+        });
+    }
 }

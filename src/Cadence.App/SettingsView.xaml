@@ -88,14 +88,11 @@
                     <!-- Profile pane (default) -->
                     <StackPanel x:Name="PaneProfile" Margin="{StaticResource ThicknessL0T0R0B24}">
                         <TextBlock Text="Profile"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Sample Person"
-                                   Style="{StaticResource TypeSection}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock Text="Software Engineer"
-                                   Style="{StaticResource TypeInput}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
                         <Border BorderBrush="{StaticResource ColorLine}"
@@ -103,13 +100,11 @@
                                 Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <StackPanel>
                             <TextBlock Text="Notifications"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T16R0B4}" />
                             <CheckBox Content="Notifications" IsChecked="True"
                                       Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock Text="Ticket pattern"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T16R0B4}" />
                             <TextBox Text="ACME-\d{6}"
@@ -125,11 +120,9 @@
                     <StackPanel x:Name="PaneReminders" Visibility="Collapsed"
                                 Margin="{StaticResource ThicknessL0T0R0B24}">
                         <TextBlock Text="Reminders"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Wrap-up reminders"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T16R0B4}" />
                         <StackPanel Orientation="Horizontal">
@@ -167,11 +160,9 @@
                     <StackPanel x:Name="PaneBackups" Visibility="Collapsed"
                                 Margin="{StaticResource ThicknessL0T0R0B24}">
                         <TextBlock Text="Backups"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Your work log is backed up automatically. You can also create a manual backup or restore from one."
-                                   Style="{StaticResource TypeInput}"
                                    Foreground="{StaticResource ColorInk2}"
                                    TextWrapping="Wrap"
                                    Margin="{StaticResource ThicknessL0T0R0B16}" />
@@ -204,25 +195,20 @@
                     <StackPanel x:Name="PaneAbout" Visibility="Collapsed"
                                 Margin="{StaticResource ThicknessL0T0R0B24}">
                         <TextBlock Text="About"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Cadence"
-                                   Style="{StaticResource TypeSection}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock Text="Version 1.0.0"
-                                   Style="{StaticResource TypeInput}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
                         <TextBlock Text="Local-only work log"
-                                   Style="{StaticResource TypeInput}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <Border BorderBrush="{StaticResource ColorLine}"
                                 BorderThickness="0,1,0,0"
                                 Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <TextBlock Text="Data location"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T16R0B4}" />
                         <TextBox Text="%LOCALAPPDATA%\Cadence\cadence.db"

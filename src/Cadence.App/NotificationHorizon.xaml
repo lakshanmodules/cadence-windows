@@ -27,13 +27,10 @@
 
             <StackPanel>
                 <RadioButton Content="16:00" GroupName="Reminder"
-                             Style="{StaticResource TypeInput}"
                              Margin="{StaticResource ThicknessL0T0R0B4}" />
                 <RadioButton Content="17:30 (default)" GroupName="Reminder" IsChecked="True"
-                             Style="{StaticResource TypeInput}"
                              Margin="{StaticResource ThicknessL0T0R0B4}" />
                 <RadioButton Content="18:00" GroupName="Reminder"
-                             Style="{StaticResource TypeInput}"
                              Margin="{StaticResource ThicknessL0T0R0B24}" />
             </StackPanel>
 

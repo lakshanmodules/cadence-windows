@@ -2,13 +2,13 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,CadenceUI.swift,CadenceUI,controller,src/Cadence.App/CadenceUI.xaml,not_started,,
 ,Capture/CaptureAdapter.swift,CaptureAdapter,controller,src/Cadence.App/CaptureAdapter.xaml,not_started,,
 ,Capture/CaptureBarModel.swift,CaptureBarModel,controller,src/Cadence.App/CaptureBarModel.xaml,not_started,,
-,Capture/CaptureBarView.swift,CaptureBarView,controller,src/Cadence.App/CaptureBarView.xaml,done,,
+,Capture/CaptureBarView.swift,CaptureBarView,controller,src/Cadence.App/CaptureBarView.xaml,done,CaptureBarView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Capture/HotkeyBindings.swift,HotkeyBindings,controller,src/Cadence.App/HotkeyBindings.xaml,not_started,,
 ,Charts/ChartSupport.swift,ChartSupport,sub-component,src/Cadence.App/ChartSupport.xaml,not_started,,
 ,Charts/ConsistencyCalendar.swift,ConsistencyCalendar,sub-component,src/Cadence.App/ConsistencyCalendar.xaml,done,WeekActivityTests (19 passing),Wired into InsightsView as 12-week consistency heatmap; intensity levels unit-tested; build green
 ,Charts/CountTiles.swift,CountTiles,sub-component,src/Cadence.App/CountTiles.xaml,done,InsightsView wiring (GenAI kind),Wired into InsightsView with real ledger data; build green
 ,Charts/DayShapeChart.swift,DayShapeChart,sub-component,src/Cadence.App/DayShapeChart.xaml,done,ChartFiguresTests.ActivityByHour,Wired into InsightsView with real ledger data; build green
-,Charts/RhythmBand.swift,RhythmBand,sub-component,src/Cadence.App/RhythmBand.xaml,done,,
+,Charts/RhythmBand.swift,RhythmBand,sub-component,src/Cadence.App/RhythmBand.xaml,done,RhythmBand_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Charts/SlipReasons.swift,SlipReasons,sub-component,src/Cadence.App/SlipReasons.xaml,done,ChartFiguresTests.SlipReasonCounts,Wired into InsightsView with real ledger data; build green
 ,Charts/SplitBar.swift,SplitBar,sub-component,src/Cadence.App/SplitBar.xaml,done,ChartFiguresTests.PlanTaskSplit,Wired into InsightsView with real ledger data; build green
 ,Charts/Strata.swift,Strata,sub-component,src/Cadence.App/Strata.xaml,done,ChartFiguresTests.BeyondPlanByDay,Wired into InsightsView with real ledger data; build green
@@ -17,7 +17,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,FirstRun/FirstRunModel.swift,FirstRunModel,sub-component,src/Cadence.App/FirstRunModel.xaml,not_started,,
 ,FirstRun/FirstRunSpecimens.swift,FirstRunSpecimens,sub-component,src/Cadence.App/FirstRunSpecimens.xaml,not_started,,
 ,FirstRun/FirstRunView.swift,FirstRunView,screen,src/Cadence.App/FirstRunView.xaml,done,FirstRunView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Housekeeping/Housekeeping.swift,Housekeeping,controller,src/Cadence.App/Housekeeping.xaml,done,,
+,Housekeeping/Housekeeping.swift,Housekeeping,controller,src/Cadence.App/Housekeeping.xaml,done,Housekeeping_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,not_started,,
 ,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,not_started,,
 ,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,not_started,,
@@ -45,7 +45,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Panel/PanelParts.swift,PanelParts,sub-component,src/Cadence.App/PanelParts.xaml,not_started,,
 ,Panel/PanelSpecimens.swift,PanelSpecimens,sub-component,src/Cadence.App/PanelSpecimens.xaml,not_started,,
 ,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/PanelStyle.xaml,not_started,,
-,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,,
+,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,PanelWindow_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/StatusMenuModel.xaml,not_started,,
 ,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,not_started,,
 ,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,not_started,,
@@ -65,15 +65,15 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Settings/SettingsActions.swift,SettingsActions,sub-component,src/Cadence.App/SettingsActions.xaml,not_started,,
 ,Settings/SettingsModel.swift,SettingsModel,sub-component,src/Cadence.App/SettingsModel.xaml,not_started,,
 ,Settings/SettingsRows.swift,SettingsRows,sub-component,src/Cadence.App/SettingsRows.xaml,not_started,,
-,Settings/SettingsSheets.swift,SettingsSheets,sheet,src/Cadence.App/SettingsSheets.xaml,done,,
-,Settings/SettingsSpecimens.swift,SettingsSpecimens,sub-component,src/Cadence.App/SettingsSpecimens.xaml,done,,
+,Settings/SettingsSheets.swift,SettingsSheets,sheet,src/Cadence.App/SettingsSheets.xaml,done,SettingsSheets_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Settings/SettingsSpecimens.swift,SettingsSpecimens,sub-component,src/Cadence.App/SettingsSpecimens.xaml,done,SettingsSpecimens_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Settings/SettingsStyle.swift,SettingsStyle,sub-component,src/Cadence.App/SettingsStyle.xaml,not_started,,
 ,Settings/SettingsView.swift,SettingsView,screen,src/Cadence.App/SettingsView.xaml,done,SettingsView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Sheets/PlanSheet.swift,PlanSheet,sheet,src/Cadence.App/PlanSheet.xaml,done,,
+,Sheets/PlanSheet.swift,PlanSheet,sheet,src/Cadence.App/PlanSheet.xaml,done,PlanSheet_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sheets/SealingView.swift,SealingView,sheet,src/Cadence.App/SealingView.xaml,done,SealingView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sheets/SheetParts.swift,SheetParts,sheet,src/Cadence.App/Sheets/SheetParts.xaml,not_started,,
 ,Sheets/SheetSpecimens.swift,SheetSpecimens,sheet,src/Cadence.App/Sheets/SheetSpecimens.xaml,not_started,,
-,Sheets/WrapUpSheet.swift,WrapUpSheet,sheet,src/Cadence.App/WrapUpSheet.xaml,done,,
+,Sheets/WrapUpSheet.swift,WrapUpSheet,sheet,src/Cadence.App/WrapUpSheet.xaml,done,WrapUpSheet_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,not_started,,
 ,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,not_started,,
 ,Store/AppState.swift,AppState,controller,src/Cadence.App/AppState.xaml,not_started,,
@@ -83,8 +83,8 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,not_started,,
 ,Store/DayModel.swift,DayModel,controller,src/Cadence.App/DayModel.xaml,not_started,,
 ,Store/DayState.swift,DayState,controller,src/Cadence.App/DayState.xaml,not_started,,
-,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,,
-,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,,
+,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,LoginItemController_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,NotificationHorizon_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Store/NotificationPlan.swift,NotificationPlan,controller,src/Cadence.App/NotificationPlan.xaml,not_started,,
 ,Store/StoreLocation.swift,StoreLocation,controller,src/Cadence.App/StoreLocation.xaml,not_started,,
 ,Store/StoreReader.swift,StoreReader,controller,src/Cadence.App/StoreReader.xaml,not_started,,
@@ -95,7 +95,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,done,,
 ,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/TempoSheet.xaml,done,,
 ,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,done,,
-,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,done,,
+,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,done,TempoView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Tokens/CadenceColor.swift,Colors.xaml,token,src/Cadence.App/Tokens/Colors.xaml,done,,
 ,Tokens/CadenceMarkTokens.swift,Marks.xaml,token,src/Cadence.App/Tokens/Marks.xaml,done,,
 ,Tokens/CadenceMotion.swift,Motion.xaml,token,src/Cadence.App/Tokens/Motion.xaml,done,,
@@ -104,21 +104,21 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Tokens/CadenceType.swift,Typography.xaml,token,src/Cadence.App/Tokens/Typography.xaml,done,,
 ,Tokens/TokenSheet.swift,TokenSheet,token,src/Cadence.App/Tokens/TokenSheet.xaml,done,,
 ,Window/InboxSection.swift,InboxSection,sub-component,src/Cadence.App/InboxSection.xaml,not_started,,
-,Window/InsightsSection.swift,InsightsSection,sub-component,src/Cadence.App/InsightsSection.xaml,done,,
+,Window/InsightsSection.swift,InsightsSection,sub-component,src/Cadence.App/InsightsSection.xaml,done,InsightsSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/IssueBanner.swift,IssueBanner,sub-component,src/Cadence.App/IssueBanner.xaml,not_started,,
-,Window/LogSection.swift,LogSection,sub-component,src/Cadence.App/LogSection.xaml,done,,
-,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,,
-,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,,
+,Window/LogSection.swift,LogSection,sub-component,src/Cadence.App/LogSection.xaml,done,LogSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,ProofSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,RecapSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/SettingsSection.swift,SettingsSection,sub-component,src/Cadence.App/SettingsSection.xaml,not_started,,
 ,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,,
 ,Window/WindowSections.swift,WindowSections,sub-component,src/Cadence.App/WindowSections.xaml,not_started,,
 ,Window/Today/DayBrowser.swift,DayBrowser,sub-component,src/Cadence.App/DayBrowser.xaml,done,DayBrowser_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayBandModel.swift,TodayBandModel,sub-component,src/Cadence.App/TodayBandModel.xaml,not_started,,
-,Window/Today/TodayBandView.swift,TodayBandView,sub-component,src/Cadence.App/TodayBandView.xaml,done,,
+,Window/Today/TodayBandView.swift,TodayBandView,sub-component,src/Cadence.App/TodayBandView.xaml,done,TodayBandView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayCards.swift,TodayCards,sub-component,src/Cadence.App/TodayCards.xaml,not_started,,
 ,Window/Today/TodayControls.swift,TodayControls,sub-component,src/Cadence.App/TodayControls.xaml,not_started,,
 ,Window/Today/TodayGeometry.swift,TodayGeometry,sub-component,src/Cadence.App/TodayGeometry.xaml,not_started,,
-,Window/Today/TodayHero.swift,TodayHero,sub-component,src/Cadence.App/TodayHero.xaml,done,,
+,Window/Today/TodayHero.swift,TodayHero,sub-component,src/Cadence.App/TodayHero.xaml,done,TodayHero_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayInput.swift,TodayInput,sub-component,src/Cadence.App/TodayInput.xaml,not_started,,
 ,Window/Today/TodaySpecimen.swift,TodaySpecimen,sub-component,src/Cadence.App/TodaySpecimen.xaml,not_started,,
 ,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,TodayView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve

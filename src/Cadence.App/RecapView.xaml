@@ -85,7 +85,6 @@
                         Margin="{StaticResource ThicknessL0T0R0B16}">
                     <StackPanel>
                         <TextBlock Text="Since your last 1:1"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <Border Background="{StaticResource ColorLine}"
@@ -98,7 +97,6 @@
                                      Tag="Date of your last 1:1" />
                         </Border>
                         <TextBlock x:Name="OneOnOneNote"
-                                   Style="{StaticResource TypeInput}"
                                    Foreground="{StaticResource ColorInk}"
                                    Opacity="0.8"
                                    TextWrapping="Wrap"
@@ -120,7 +118,6 @@
                         Margin="{StaticResource ThicknessL0T0R0B16}">
                     <StackPanel>
                         <TextBlock Text="Earlier"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <ItemsControl x:Name="EarlierRecaps">
@@ -136,10 +133,8 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="{Binding Name}"
-                                                       Style="{StaticResource TypeInput}"
                                                        Foreground="{StaticResource ColorInk}" />
                                             <TextBlock Grid.Column="1" Text="{Binding Span}"
-                                                       Style="{StaticResource TypeComparison}"
                                                        Foreground="{StaticResource ColorInk3}" />
                                         </Grid>
                                     </Border>
@@ -164,14 +159,11 @@
                     HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel>
                     <TextBlock Text="Recap story"
-                               Style="{StaticResource TypeLabel}"
                                Foreground="{StaticResource ColorInk2}"
                                Margin="{StaticResource ThicknessL0T0R0B8}" />
                     <TextBlock x:Name="StoryTitle"
-                               Style="{StaticResource TypeSection}"
                                Foreground="{StaticResource ColorInk}" />
                     <TextBlock x:Name="StoryBody"
-                               Style="{StaticResource TypeBody}"
                                Foreground="{StaticResource ColorInk}"
                                TextWrapping="Wrap"
                                Margin="{StaticResource ThicknessL0T12R0B0}" />

@@ -114,11 +114,9 @@
                             <StackPanel>
                                 <!-- Day header -->
                                 <TextBlock Text="{Binding Day}"
-                                           Style="{StaticResource TypeInput}"
                                            Foreground="{StaticResource ColorInk}"
                                            Margin="{StaticResource ThicknessL0T0R0B8}" />
                                 <TextBlock Text="{Binding History}"
-                                           Style="{StaticResource TypeComparison}"
                                            Foreground="{StaticResource ColorInk3}"
                                            Margin="{StaticResource ThicknessL0T0R0B8}" />
                                 <!-- Entries -->
@@ -138,7 +136,6 @@
                                                         <ColumnDefinition Width="Auto" />
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Grid.Column="0" Text="{Binding Time}"
-                                                               Style="{StaticResource TypeFigure}"
                                                                Foreground="{StaticResource ColorInk3}"
                                                                Width="50" />
                                                     <Ellipse Grid.Column="1" Width="8" Height="8"
@@ -146,15 +143,12 @@
                                                              Margin="{StaticResource ThicknessL0T0R10B0}"
                                                              VerticalAlignment="Center" />
                                                     <TextBlock Grid.Column="2" Text="{Binding Title}"
-                                                               Style="{StaticResource TypeInput}"
                                                                Foreground="{StaticResource ColorInk}"
                                                                Margin="{StaticResource ThicknessL0T0R8B0}" />
                                                     <TextBlock Grid.Column="3" Text="{Binding Ticket}"
-                                                               Style="{StaticResource TypeFigure}"
                                                                Foreground="{StaticResource ColorInk3}"
                                                                Margin="{StaticResource ThicknessL0T0R8B0}" />
                                                     <TextBlock Grid.Column="4" Text="{Binding Origin}"
-                                                               Style="{StaticResource TypeFigure}"
                                                                Foreground="{StaticResource ColorInk3}" />
                                                 </Grid>
                                             </Border>
@@ -171,7 +165,6 @@
         <!-- Empty states -->
         <TextBlock x:Name="EmptyNothingLogged"
                    Text="Nothing logged yet. Merges, reviews and sessions appear here on their own."
-                   Style="{StaticResource TypeInput}"
                    Foreground="{StaticResource ColorInk2}"
                    Visibility="Collapsed"
                    VerticalAlignment="Center"
@@ -179,7 +172,6 @@
                    Margin="{StaticResource ThicknessS24}" />
         <TextBlock x:Name="EmptyNothingMatches"
                    Text="Nothing matches your search or filters."
-                   Style="{StaticResource TypeInput}"
                    Foreground="{StaticResource ColorInk2}"
                    Visibility="Collapsed"
                    VerticalAlignment="Center"

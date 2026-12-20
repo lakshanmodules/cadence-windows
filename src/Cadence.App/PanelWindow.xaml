@@ -61,7 +61,6 @@
                           Margin="{StaticResource ThicknessL16T12R16B12}">
                 <StackPanel>
                     <TextBlock Text="TODAY'S PLAN"
-                               Style="{StaticResource TypeLabel}"
                                Foreground="{StaticResource ColorInk2}"
                                Margin="{StaticResource ThicknessL0T0R0B8}" />
 
@@ -81,13 +80,11 @@
 
                                         <CheckBox Grid.Column="0"
                                                   IsChecked="{Binding Done}"
-                                                  Style="{StaticResource TypeBody}"
                                                   Foreground="{StaticResource ColorInk}"
                                                   Margin="{StaticResource ThicknessL0T0R8B0}" />
 
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding Description}"
-                                                   Style="{StaticResource TypeBody}"
                                                    Foreground="{StaticResource ColorInk}"
                                                    Margin="{StaticResource ThicknessL10T0R0B0}"
                                                    VerticalAlignment="Center"
@@ -95,7 +92,6 @@
 
                                         <TextBlock Grid.Column="2"
                                                    Text="{Binding Ticket}"
-                                                   Style="{StaticResource TypeFigure}"
                                                    Foreground="{StaticResource ColorAccent}"
                                                    VerticalAlignment="Center" />
                                     </Grid>
@@ -105,7 +101,6 @@
                     </ItemsControl>
 
                     <TextBlock Text="ENTRIES"
-                               Style="{StaticResource TypeLabel}"
                                Foreground="{StaticResource ColorInk2}"
                                Margin="{StaticResource ThicknessL0T16R0B8}" />
 
@@ -124,13 +119,11 @@
 
                                         <TextBlock Grid.Column="0"
                                                    Text="{Binding Time}"
-                                                   Style="{StaticResource TypeFigure}"
                                                    Foreground="{StaticResource ColorInk3}"
                                                    VerticalAlignment="Center" />
 
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding Description}"
-                                                   Style="{StaticResource TypeBody}"
                                                    Foreground="{StaticResource ColorInk}"
                                                    Margin="{StaticResource ThicknessL10T0R0B0}"
                                                    VerticalAlignment="Center"
@@ -177,7 +170,6 @@
                                 Foreground="{StaticResource ColorInk}"
                                 Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}" />
                         <TextBlock Text="Ctrl+Shift+C to log from anywhere"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk3}"
                                    VerticalAlignment="Center"
                                    Margin="{StaticResource ThicknessL16T0R0B0}" />
@@ -208,7 +200,6 @@
                                     Margin="{StaticResource ThicknessL0T0R16B0}" Cursor="Hand"
                                     Click="OpenRecap_Click" />
                             <TextBlock Text="|"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk3}"
                                        VerticalAlignment="Center"
                                        Margin="{StaticResource ThicknessL0T0R8B0}" />

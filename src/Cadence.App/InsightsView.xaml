@@ -90,7 +90,6 @@
                     Margin="{StaticResource ThicknessL0T0R0B16}">
                 <StackPanel>
                     <TextBlock Text="AI"
-                               Style="{StaticResource TypeSectionHeader}"
                                Foreground="{StaticResource ColorInk2}"
                                Margin="0,0,0,8" />
                     <local:CountTiles x:Name="AiTilesView" />
@@ -136,25 +135,20 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0">
                                     <TextBlock Text="{Binding Label}"
-                                               Style="{StaticResource TypeLabel}"
                                                Foreground="{StaticResource ColorInk2}"
                                                Margin="{StaticResource ThicknessL0T0R0B4}" />
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Number}"
-                                                   Style="{StaticResource TypeNumeral}"
                                                    Foreground="{StaticResource ColorInk}" />
                                         <TextBlock Text="{Binding Unit}"
-                                                   Style="{StaticResource TypeInput}"
                                                    Foreground="{StaticResource ColorInk}"
                                                    Margin="{StaticResource ThicknessL4T0R4B4}" />
                                     </StackPanel>
                                     <TextBlock Text="{Binding Claim}"
-                                               Style="{StaticResource TypeSentence}"
                                                Foreground="{StaticResource ColorInk}"
                                                TextWrapping="Wrap"
                                                Margin="{StaticResource ThicknessL0T4R0B0}" />
                                     <TextBlock Text="{Binding Comparison}"
-                                               Style="{StaticResource TypeComparison}"
                                                Foreground="{StaticResource ColorInk2}"
                                                TextWrapping="Wrap"
                                                Margin="{StaticResource ThicknessL0T8R0B0}" />
@@ -162,10 +156,8 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center"
                                             Margin="{StaticResource ThicknessL24T0R0B0}">
                                     <TextBlock Text="{Binding Picture}"
-                                               Style="{StaticResource TypeInput}"
                                                Foreground="{StaticResource ColorFamilyDelivery}" />
                                     <TextBlock Text="{Binding PictureSubtitle}"
-                                               Style="{StaticResource TypeLabel}"
                                                Foreground="{StaticResource ColorInk2}" />
                                 </StackPanel>
                             </Grid>
@@ -177,7 +169,6 @@
             <!-- Empty state -->
             <TextBlock x:Name="EmptyState"
                        Text="No insights yet. Log some work to see your patterns."
-                       Style="{StaticResource TypeInput}"
                        Foreground="{StaticResource ColorInk2}"
                        Visibility="Collapsed"
                        VerticalAlignment="Center"

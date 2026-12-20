@@ -32,7 +32,6 @@
                             Cursor="Hand" Click="CheckFile_Click" />
                 </Grid>
                 <TextBlock Text="Export and verify a signed record of your week"
-                           Style="{StaticResource TypeSection}"
                            Foreground="{StaticResource ColorInk}"
                            Margin="{StaticResource ThicknessL0T4R0B0}" />
             </StackPanel>
@@ -58,22 +57,17 @@
                         Margin="{StaticResource ThicknessL0T0R12B12}">
                     <StackPanel>
                         <TextBlock Text="Coverage"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Sealed workdays"
-                                   Style="{StaticResource TypeSentence}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <TextBlock x:Name="CoverageValue" Text="—"
-                                   Style="{StaticResource TypeNumeral}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock x:Name="CoverageSentence"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <TextBlock x:Name="CoverageComparison"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource ThicknessL0T12R0B0}">
@@ -109,18 +103,14 @@
                         Margin="{StaticResource ThicknessL12T0R0B12}">
                     <StackPanel>
                         <TextBlock Text="What your manager sees"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Plan done"
-                                   Style="{StaticResource TypeSentence}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <TextBlock x:Name="ManagerValue" Text="—"
-                                   Style="{StaticResource TypeNumeral}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock x:Name="ManagerComparison"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <Border CornerRadius="{StaticResource RadiusPill}"
@@ -136,7 +126,6 @@
                                     Click="ExportButton_Click" />
                         </Border>
                         <TextBlock x:Name="ExportLimits"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk3}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}"
                                    TextWrapping="Wrap" />
@@ -151,18 +140,14 @@
                         Margin="{StaticResource ThicknessL0T0R12B0}">
                     <StackPanel>
                         <TextBlock Text="Codes you copied"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="Witness codes"
-                                   Style="{StaticResource TypeSentence}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <TextBlock x:Name="CodesValue" Text="—"
-                                   Style="{StaticResource TypeNumeral}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock x:Name="CodesSentence"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                     </StackPanel>
@@ -176,18 +161,14 @@
                         Margin="{StaticResource ThicknessL12T0R0B0}">
                     <StackPanel>
                         <TextBlock Text="What leaves this Mac"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="No network, local only"
-                                   Style="{StaticResource TypeSentence}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <TextBlock x:Name="LeavesValue" Text="—"
-                                   Style="{StaticResource TypeNumeral}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock Text="Nothing is exported unless you choose to"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <Button Content="See approved sources"
@@ -212,10 +193,8 @@
                 Visibility="Collapsed">
             <StackPanel>
                 <TextBlock x:Name="OutcomeHead"
-                           Style="{StaticResource TypeInput}"
                            FontWeight="Bold" />
                 <TextBlock x:Name="OutcomeBody"
-                           Style="{StaticResource TypeInput}"
                            TextWrapping="Wrap"
                            Margin="{StaticResource ThicknessL0T4R0B0}" />
             </StackPanel>

@@ -21,7 +21,6 @@
                        Margin="{StaticResource ThicknessL0T0R0B24}" />
 
             <CheckBox Content="Launch Cadence when Windows starts"
-                      Style="{StaticResource TypeInput}"
                       Margin="{StaticResource ThicknessL0T0R0B24}" />
 
             <Button Content="Close"

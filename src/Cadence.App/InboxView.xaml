@@ -91,7 +91,6 @@
         <!-- Empty state -->
         <TextBlock x:Name="EmptyInbox"
                    Text="Your inbox is empty. Proposed entries will appear here."
-                   Style="{StaticResource TypeInput}"
                    Foreground="{StaticResource ColorInk2}"
                    Visibility="Collapsed"
                    VerticalAlignment="Center"

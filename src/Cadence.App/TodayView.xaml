@@ -104,10 +104,8 @@
                         Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock x:Name="YesterdayTitle" Text="Wednesday is still open."
-                                   Style="{StaticResource TypeSection}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock x:Name="YesterdaySummary"
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    TextWrapping="Wrap"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
@@ -129,10 +127,8 @@
                         Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock Text="Setup"
-                                   Style="{StaticResource TypeSection}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock Text="Cadence could not start setup. Quit Cadence and open it again to try once more."
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    TextWrapping="Wrap"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
@@ -148,15 +144,12 @@
                         Visibility="Collapsed">
                     <StackPanel>
                         <TextBlock x:Name="FailureLabel" Text="Store problem"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorWarn}"
                                    Margin="{StaticResource ThicknessL0T0R0B4}" />
                         <TextBlock x:Name="FailureTitle" Text="I cannot read your log."
-                                   Style="{StaticResource TypeSection}"
                                    Foreground="{StaticResource ColorInk}" />
                         <TextBlock x:Name="FailureBody"
                                    Text="Your data is still on disk and nothing has been changed."
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    TextWrapping="Wrap"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
@@ -178,14 +171,11 @@
                             Margin="{StaticResource ThicknessL0T0R12B0}">
                         <StackPanel>
                             <TextBlock Text="Your plan"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="PlanCountText" Text="—"
-                                       Style="{StaticResource TypeNumeral}"
                                        Foreground="{StaticResource ColorInk}" />
                             <TextBlock x:Name="PlanDetailText"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}" />
                             <ItemsControl x:Name="PlanItems" Margin="{StaticResource ThicknessL0T12R0B0}">
                                 <ItemsControl.ItemsPanel>
@@ -204,15 +194,12 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <CheckBox Grid.Column="0" Content="{Binding Title}"
-                                                          Style="{StaticResource TypeBody}"
                                                           Foreground="{StaticResource ColorInk}"
                                                           IsChecked="{Binding IsDone}"
                                                           Margin="{StaticResource ThicknessL0T0R8B0}" />
                                                 <TextBlock Grid.Column="1" Text="{Binding Ticket}"
-                                                           Style="{StaticResource TypeFigure}"
                                                            Foreground="{StaticResource ColorInk3}" />
                                                 <TextBlock Grid.Column="2" Text="{Binding Reason}"
-                                                           Style="{StaticResource TypeComparison}"
                                                            Foreground="{StaticResource ColorInk3}" />
                                                 <Ellipse Grid.Column="3" Width="10" Height="10"
                                                          Fill="{Binding PebbleColor}" Margin="{StaticResource ThicknessL8T0R0B0}" />
@@ -231,14 +218,11 @@
                             Padding="{StaticResource ThicknessS20}">
                         <StackPanel>
                             <TextBlock Text="Done"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="DoneCountText" Text="—"
-                                       Style="{StaticResource TypeNumeral}"
                                        Foreground="{StaticResource ColorFamilyDelivery}" />
                             <TextBlock x:Name="DoneDetailText"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}" />
                         </StackPanel>
                     </Border>
@@ -258,14 +242,11 @@
                             Margin="{StaticResource ThicknessL0T0R12B0}">
                         <StackPanel>
                             <TextBlock Text="Delivery"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="DeliveryValue" Text="—"
-                                       Style="{StaticResource TypeClaim}"
                                        Foreground="{StaticResource ColorInk}" />
                             <TextBlock x:Name="DeliverySentence"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap" MaxHeight="32" />
                         </StackPanel>
@@ -277,14 +258,11 @@
                             Padding="{StaticResource ThicknessS16}">
                         <StackPanel>
                             <TextBlock Text="Reviews"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="ReviewsValue" Text="—"
-                                       Style="{StaticResource TypeClaim}"
                                        Foreground="{StaticResource ColorInk}" />
                             <TextBlock x:Name="ReviewsSentence"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
                                        MaxHeight="32" />
@@ -306,14 +284,11 @@
                             Margin="{StaticResource ThicknessL0T0R12B0}">
                         <StackPanel>
                             <TextBlock Text="Day length"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="DayLengthValue" Text="—"
-                                       Style="{StaticResource TypeClaim}"
                                        Foreground="{StaticResource ColorInk}" />
                             <TextBlock x:Name="DayLengthSentence"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
                                        MaxHeight="32" />
@@ -326,14 +301,11 @@
                             Padding="{StaticResource ThicknessS16}">
                         <StackPanel>
                             <TextBlock Text="Beyond the plan"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T0R0B8}" />
                             <TextBlock x:Name="BeyondValue" Text="—"
-                                       Style="{StaticResource TypeClaim}"
                                        Foreground="{StaticResource ColorInk}" />
                             <TextBlock x:Name="BeyondSentence"
-                                       Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
                                        MaxHeight="32" />
@@ -353,7 +325,6 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Found today"
-                                       Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}" />
                             <Button Grid.Column="1" Content="See everything"
                                     Foreground="{StaticResource ColorAccent}"
@@ -375,11 +346,9 @@
                                                      Fill="{Binding FamilyColor}"
                                                      Margin="{StaticResource ThicknessL0T4R8B0}" />
                                             <TextBlock Grid.Column="1" Text="{Binding Title}"
-                                                       Style="{StaticResource TypeBody}"
                                                        Foreground="{StaticResource ColorInk}"
                                                        Margin="{StaticResource ThicknessL0T0R8B0}" />
                                             <TextBlock Grid.Column="2" Text="{Binding Origin}"
-                                                       Style="{StaticResource TypeFigure}"
                                                        Foreground="{StaticResource ColorInk3}" />
                                         </Grid>
                                     </Border>
@@ -388,7 +357,6 @@
                         </ItemsControl>
                         <TextBlock x:Name="NoFoundText"
                                    Text="Nothing yet. Merges, reviews and sessions appear here on their own."
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T12R0B0}"
                                    Visibility="Collapsed" />
@@ -423,11 +391,9 @@
                         Padding="{StaticResource ThicknessS20}">
                     <StackPanel>
                         <TextBlock Text="Log something"
-                                   Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T0R0B8}" />
                         <TextBlock Text="One line is enough."
-                                   Style="{StaticResource TypeSentence}"
                                    Foreground="{StaticResource ColorInk}"
                                    Margin="{StaticResource ThicknessL0T0R0B12}" />
                         <Border Background="{StaticResource ColorLine}"
@@ -442,7 +408,6 @@
                                      Tag="Merged ACME-4821 retry fix" />
                         </Border>
                         <TextBlock Text="From anywhere: press Ctrl+Shift+C."
-                                   Style="{StaticResource TypeComparison}"
                                    Foreground="{StaticResource ColorInk3}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                     </StackPanel>

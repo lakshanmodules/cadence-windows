@@ -23,15 +23,12 @@
                        Margin="{StaticResource ThicknessL0T0R0B24}" />
             <StackPanel>
                 <RadioButton Content="Off" GroupName="sound" IsChecked="True"
-                             Style="{StaticResource TypeComparison}"
                              Foreground="{StaticResource ColorInk}"
                              Margin="{StaticResource ThicknessL0T0R16B0}" />
                 <RadioButton Content="Subtle" GroupName="sound"
-                             Style="{StaticResource TypeComparison}"
                              Foreground="{StaticResource ColorInk}"
                              Margin="{StaticResource ThicknessL0T0R16B0}" />
                 <RadioButton Content="Full" GroupName="sound"
-                             Style="{StaticResource TypeComparison}"
                              Foreground="{StaticResource ColorInk}" />
             </StackPanel>
             <Button Content="Next →"
