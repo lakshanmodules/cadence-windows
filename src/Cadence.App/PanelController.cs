@@ -1,5 +1,6 @@
 using System;
 using System.Windows;
+using Cadence.App.State;
 
 namespace Cadence.App;
 
@@ -12,12 +13,14 @@ public sealed class PanelController : IDisposable
 {
     private PanelWindow? _panel;
     private readonly Window? _owner;
+    private readonly AppState _state;
 
     public event Action? PanelOpened;
     public event Action? PanelClosed;
 
-    public PanelController(Window? owner = null)
+    public PanelController(AppState state, Window? owner = null)
     {
+        _state = state;
         _owner = owner;
     }
 
@@ -28,7 +31,7 @@ public sealed class PanelController : IDisposable
     {
         if (_panel == null || !_panel.IsLoaded)
         {
-            _panel = new PanelWindow();
+            _panel = new PanelWindow(_state);
             _panel.Closed += (s, e) =>
             {
                 _panel = null;

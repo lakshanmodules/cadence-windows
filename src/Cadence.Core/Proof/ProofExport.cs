@@ -18,6 +18,8 @@ public sealed class ProofExport
         public string Day { get; set; } = string.Empty;
         public string Origin { get; set; } = string.Empty; // observed, collected, agent, self
         public string Kind { get; set; } = string.Empty;
+        public string Prev { get; set; } = string.Empty; // previous event hash (chain linkage)
+        public string Hash { get; set; } = string.Empty; // this event's hash
         public string? Ticket { get; set; }
         public string? Time { get; set; }
         public string? Duration { get; set; }
@@ -27,6 +29,9 @@ public sealed class ProofExport
 
     public sealed class ProofFile
     {
+        public string Format { get; set; } = "cadence.proof/1";
+        public string? RangeFrom { get; set; }
+        public string? RangeTo { get; set; }
         public string GenesisHash { get; set; } = string.Empty;
         public string ChainHash { get; set; } = string.Empty;
         public int EntryCount { get; set; }
@@ -38,6 +43,8 @@ public sealed class ProofExport
     {
         var proof = new ProofFile
         {
+            RangeFrom = from,
+            RangeTo = to,
             GenesisHash = events.Count > 0
                 ? events[0].Prev
                 : "0000000000000000",
@@ -52,6 +59,8 @@ public sealed class ProofExport
                 Day = evt.Day,
                 Origin = evt.Origin.ToString().ToLowerInvariant(),
                 Kind = evt.Kind.ToString().ToLowerInvariant(),
+                Prev = evt.Prev,
+                Hash = evt.Hash,
                 Payload = payload.GetRawText(),
             });
 
@@ -67,7 +76,6 @@ public sealed class ProofExport
 
     public bool Verify(string proofJson)
     {
-        // Basic verification: chain hash matches last entry, genesis matches first
         try
         {
             var proof = JsonSerializer.Deserialize<ProofFile>(proofJson,
@@ -83,19 +91,79 @@ public sealed class ProofExport
             if (proof.Entries.Count == 0)
                 return true;
 
-            // Recompute chain hash
-            ulong hash = 0;
-            foreach (var entry in proof.Entries)
+            // Genesis hash must match first entry's prev hash
+            if (proof.GenesisHash != proof.Entries[0].Prev)
+                return false;
+
+            // Chain hash must match last entry's hash
+            if (proof.ChainHash != proof.Entries[^1].Hash)
+                return false;
+
+            // Each entry's prev must link to previous entry's hash
+            for (int i = 1; i < proof.Entries.Count; i++)
             {
-                // Simplified: verify entry count and hashes are present
-                hash = (hash * 31) ^ (ulong)entry.Day.GetHashCode();
+                if (proof.Entries[i].Prev != proof.Entries[i - 1].Hash)
+                    return false;
             }
 
-            return proof.EntryCount == proof.Entries.Count;
+            return true;
         }
         catch
         {
             return false;
         }
+    }
+
+    /// <summary>
+    /// Full verification with detailed reasons, used by ProofVerifier.
+    /// Returns a list of failure reasons, or empty if valid.
+    /// </summary>
+    public List<string> VerifyDetailed(string proofJson)
+    {
+        var reasons = new List<string>();
+
+        try
+        {
+            var proof = JsonSerializer.Deserialize<ProofFile>(proofJson,
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            if (proof == null)
+            {
+                reasons.Add("unreadable file");
+                return reasons;
+            }
+
+            // Format check
+            if (proof.Format != "cadence.proof/1")
+                reasons.Add($"unknown format: {proof.Format ?? "missing"}");
+
+            // Entry count check
+            if (proof.EntryCount != proof.Entries.Count)
+                reasons.Add($"entry count mismatch: header says {proof.EntryCount}, body has {proof.Entries.Count}");
+
+            // Empty proof is valid
+            if (proof.Entries.Count == 0)
+                return reasons;
+
+            // Genesis hash check
+            if (proof.GenesisHash != proof.Entries[0].Prev)
+                reasons.Add("genesis hash does not match first event's prev hash");
+
+            // Chain hash check
+            if (proof.ChainHash != proof.Entries[^1].Hash)
+                reasons.Add("chain hash does not match last event's hash");
+
+            // Linkage check
+            for (int i = 1; i < proof.Entries.Count; i++)
+            {
+                if (proof.Entries[i].Prev != proof.Entries[i - 1].Hash)
+                    reasons.Add($"link broken at entry {i}: prev_hash does not match previous event hash");
+            }
+        }
+        catch (Exception ex)
+        {
+            reasons.Add($"cannot be read: {ex.Message}");
+        }
+
+        return reasons;
     }
 }

@@ -21,7 +21,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,not_started,,
 ,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,not_started,,
 ,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,not_started,,
-,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,AppWriterTests,Accept/Edit/Dismiss through AppWriter (single write path); real ledger reads via DayContextReader; 233 tests passing
+,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,AppWriterTests,Accept/Edit/Dismiss through AppWriter (single write path); real ledger reads via DayContextReader; 246 tests passing
 ,Insights/InsightsModel.swift,InsightsModel,sub-component,src/Cadence.App/InsightsModel.xaml,not_started,,
 ,Insights/InsightsSpecimens.swift,InsightsSpecimens,sub-component,src/Cadence.App/InsightsSpecimens.xaml,not_started,,
 ,Insights/InsightsView.swift,InsightsView,screen,src/Cadence.App/InsightsView.xaml,done,InsightsView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
@@ -34,7 +34,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Log/LogLine.swift,LogLine,sub-component,src/Cadence.App/LogLine.xaml,not_started,,
 ,Log/LogModel.swift,LogModel,sub-component,src/Cadence.App/LogModel.xaml,not_started,,
 ,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,not_started,,
-,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,AppWriterTests,Real ledger reads via DayContextReader; search and filter chips working; 233 tests passing
+,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,AppWriterTests,Real ledger reads via DayContextReader; search and filter chips working; single write path via AppState; 246 tests passing
 ,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,not_started,,
 ,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/MarkForm.xaml,not_started,,
 ,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/MarkRenderer.xaml,not_started,,
@@ -45,7 +45,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Panel/PanelParts.swift,PanelParts,sub-component,src/Cadence.App/PanelParts.xaml,not_started,,
 ,Panel/PanelSpecimens.swift,PanelSpecimens,sub-component,src/Cadence.App/PanelSpecimens.xaml,not_started,,
 ,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/PanelStyle.xaml,not_started,,
-,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,PanelWindow_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,AppWriterTests+MainScreenLoadTests,Panel plan list with six-task cap via PanelContent, capture through AppWriter.log, seal/reopen via AppWriter; 246 tests passing
 ,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/StatusMenuModel.xaml,not_started,,
 ,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,not_started,,
 ,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,not_started,,
@@ -53,7 +53,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Proof/ProofModel.swift,ProofModel,sub-component,src/Cadence.App/ProofModel.xaml,not_started,,
 ,Proof/ProofReader.swift,ProofReader,sub-component,src/Cadence.App/ProofReader.xaml,not_started,,
 ,Proof/ProofSpecimens.swift,ProofSpecimens,sub-component,src/Cadence.App/ProofSpecimens.xaml,not_started,,
-,Proof/ProofView.swift,ProofView,screen,src/Cadence.App/ProofView.xaml,done,ProofView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Proof/ProofView.swift,ProofView,screen,src/Cadence.App/ProofView.xaml,done,ProofVerificationTests+AppWriterTests,Proof export via ProofExport, verify via ProofVerifier, witness codes, 25 fixture-style tests (2 valid, 23 tampered); 202 Core tests passing
 ,Recap/Recap.swift,Recap,sub-component,src/Cadence.App/Recap.xaml,not_started,,
 ,Recap/RecapModel.swift,RecapModel,sub-component,src/Cadence.App/RecapModel.xaml,not_started,,
 ,Recap/RecapSpecimens.swift,RecapSpecimens,sub-component,src/Cadence.App/RecapSpecimens.xaml,not_started,,
@@ -121,4 +121,4 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Window/Today/TodayHero.swift,TodayHero,sub-component,src/Cadence.App/TodayHero.xaml,done,TodayHero_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayInput.swift,TodayInput,sub-component,src/Cadence.App/TodayInput.xaml,not_started,,
 ,Window/Today/TodaySpecimen.swift,TodaySpecimen,sub-component,src/Cadence.App/TodaySpecimen.xaml,not_started,,
-,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,AppWriterTests+Phase2Tests,Seal through AppWriter produces witness.checkpoint; metrics from real ledger events; 233 tests passing
+,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,AppWriterTests+Phase2Tests,Seal through AppWriter produces witness.checkpoint; metrics from real ledger events; single write path via AppState; 246 tests passing

@@ -26,15 +26,12 @@ public partial class WindowRoot : Window
     private readonly AppWriter _writer;
     private UserControl? _currentView;
 
-    public WindowRoot()
+    public WindowRoot(AppState state)
     {
         InitializeComponent();
 
-        var dataDir = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Cadence");
-        _store = new StoreDb(System.IO.Path.Combine(dataDir, "cadence.db"));
-        _writer = new AppWriter(_store, "app");
+        _store = state.Store;
+        _writer = state.Writer;
 
         // Default to Today view
         NavigateTo("today");

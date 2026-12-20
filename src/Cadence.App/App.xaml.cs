@@ -8,6 +8,7 @@ using Application = System.Windows.Application;
 using Cadence.Core;
 using Cadence.Core.Store;
 using Cadence.Core.Time;
+using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
 
 namespace Cadence.App;
@@ -27,6 +28,7 @@ public partial class App : Application
     private StatusItemController? _statusItem;
     private CaptureController? _captureController;
     private PanelController? _panelController;
+    private AppState? _appState;
 
     public App()
     {
@@ -58,6 +60,11 @@ public partial class App : Application
         Directory.CreateDirectory(dataDir);
 
         // Compose shell controllers
+        var dbPath = Path.Combine(dataDir, "cadence.db");
+        var store = new StoreDb(dbPath);
+        var writer = new AppWriter(store, "app");
+        _appState = new AppState(store, writer);
+
         _statusItem = new StatusItemController();
         _statusItem.OpenMainWindowRequested += OnOpenMainWindow;
         _statusItem.OpenSettingsRequested += OnOpenSettings;
@@ -67,7 +74,7 @@ public partial class App : Application
         _captureController = new CaptureController(IntPtr.Zero);
         _captureController.HotkeyPressed += OnCaptureHotkey;
 
-        _panelController = new PanelController();
+        _panelController = new PanelController(_appState);
         _panelController.PanelOpened += () => _statusItem?.ShowBalloonTip("Cadence", "Panel opened");
 
         // Register for startup
@@ -77,7 +84,7 @@ public partial class App : Application
         TaskSchedulerAgent.EnsureScheduled();
 
         // Create main window (hidden initially, shown by tray)
-        _mainWindow = new WindowRoot();
+        _mainWindow = new WindowRoot(_appState);
         _mainWindow.Closed += (s, e) =>
         {
             // Closing the main window hides it rather than exiting — the tray keeps running.
@@ -124,13 +131,13 @@ public partial class App : Application
     {
         if (_mainWindow == null)
         {
-            _mainWindow = new WindowRoot();
-                _mainWindow.Closed += (s, e) =>
-                {
-                    if (e is System.ComponentModel.CancelEventArgs ce)
-                        ce.Cancel = true;
-                    _mainWindow?.Hide();
-                };
+            _mainWindow = new WindowRoot(_appState!);
+            _mainWindow.Closed += (s, e) =>
+            {
+                if (e is System.ComponentModel.CancelEventArgs ce)
+                    ce.Cancel = true;
+                _mainWindow?.Hide();
+            };
         }
 
         _mainWindow.Show();
