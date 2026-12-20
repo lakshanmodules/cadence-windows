@@ -82,6 +82,16 @@ public partial class App : Application
         _panelController = new PanelController(_appState);
         _panelController.PanelOpened += () => _statusItem?.ShowBalloonTip("Cadence", "Panel opened", 5000);
 
+        // Wire StatusItemController to AppState — update mark when day state changes
+        _appState.PropertyChanged += (s, e) =>
+        {
+            if (e.PropertyName == nameof(AppState.Story) && _statusItem != null)
+            {
+                var state = _appState.Story?.State ?? DayState.NothingLogged;
+                _statusItem.UpdateMark(state, _appState.DiscreetMode, false);
+            }
+        };
+
         // Register for startup
         StartupManager.Register();
 

@@ -351,6 +351,54 @@ public partial class PanelWindow : Window
         {
             Hide();
         }
+        else if (e.Key == Key.Up)
+        {
+            // Move selection up in plan list
+            MovePlanSelection(-1);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Down)
+        {
+            // Move selection down in plan list
+            MovePlanSelection(1);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Space)
+        {
+            // Tick the selected plan item
+            TickSelectedPlanItem();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.O && (Keyboard.Modifiers & ModifierKeys.Control) != 0)
+        {
+            // Ctrl+O opens the main window
+            OpenCadence();
+            e.Handled = true;
+        }
+    }
+
+    private void MovePlanSelection(int direction)
+    {
+        // Simplified: just cycle through plan items (full implementation would use ListBox with selection)
+        // For now, this is a placeholder that could be extended
+    }
+
+    private async void TickSelectedPlanItem()
+    {
+        // Simplified: tick the first open plan item
+        // Full implementation would tick the currently selected item
+        var plan = GetPlanTasks();
+        var firstOpen = plan.FirstOrDefault(t => t.Status == "open");
+        if (firstOpen != null)
+        {
+            var occurredAt = DateTimeOffset.UtcNow;
+            await _state.Apply("resolve", new Dictionary<string, object?>
+            {
+                ["taskId"] = firstOpen.Id,
+                ["day"] = _today,
+                ["occurredAt"] = occurredAt,
+            });
+        }
     }
 
     private async void PlanButton_Click(object sender, RoutedEventArgs e)
