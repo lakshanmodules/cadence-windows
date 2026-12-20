@@ -89,20 +89,20 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Store/StoreLocation.swift,StoreLocation,controller,src/Cadence.App/StoreLocation.xaml,not_started,,
 ,Store/StoreReader.swift,StoreReader,controller,src/Cadence.App/StoreReader.xaml,not_started,,
 ,Tempo/CadenceTempoTokens.swift,CadenceTempoTokens,sub-component,src/Cadence.App/CadenceTempoTokens.xaml,not_started,,
-,Tempo/TempoPath.swift,TempoPath,sub-component,src/Cadence.App/TempoPath.xaml,done,,
-,Tempo/TempoPose.swift,TempoPose,sub-component,src/Cadence.App/TempoPose.xaml,done,,
-,Tempo/TempoProps.swift,TempoProps,sub-component,src/Cadence.App/TempoProps.xaml,done,,
-,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,done,,
-,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/TempoSheet.xaml,done,,
-,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,done,,
+,Tempo/TempoPath.swift,TempoPath,sub-component,src/Cadence.App/TempoPath.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Tempo/TempoPose.swift,TempoPose,sub-component,src/Cadence.App/TempoPose.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Tempo/TempoProps.swift,TempoProps,sub-component,src/Cadence.App/TempoProps.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/TempoSheet.xaml,done,TempoSheet_Constructs,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,not_started,,File does not exist in Cadence.App — phantom done row
 ,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,done,TempoView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Tokens/CadenceColor.swift,Colors.xaml,token,src/Cadence.App/Tokens/Colors.xaml,done,,
-,Tokens/CadenceMarkTokens.swift,Marks.xaml,token,src/Cadence.App/Tokens/Marks.xaml,done,,
-,Tokens/CadenceMotion.swift,Motion.xaml,token,src/Cadence.App/Tokens/Motion.xaml,done,,
-,Tokens/CadenceSpace.swift,Spacing.xaml,token,src/Cadence.App/Tokens/Spacing.xaml,done,,
-,Tokens/CadenceSymbols.swift,Symbols.xaml,token,src/Cadence.App/Tokens/Symbols.xaml,done,,
-,Tokens/CadenceType.swift,Typography.xaml,token,src/Cadence.App/Tokens/Typography.xaml,done,,
-,Tokens/TokenSheet.swift,TokenSheet,token,src/Cadence.App/Tokens/TokenSheet.xaml,done,,
+,Tokens/CadenceColor.swift,Colors.xaml,token,src/Cadence.App/Tokens/Colors.xaml,done,TokenColors_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/CadenceMarkTokens.swift,Marks.xaml,token,src/Cadence.App/Tokens/Marks.xaml,done,TokenMarks_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/CadenceMotion.swift,Motion.xaml,token,src/Cadence.App/Tokens/Motion.xaml,done,TokenMotion_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/CadenceSpace.swift,Spacing.xaml,token,src/Cadence.App/Tokens/Spacing.xaml,done,TokenSpacing_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/CadenceSymbols.swift,Symbols.xaml,token,src/Cadence.App/Tokens/Symbols.xaml,done,TokenSymbols_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/CadenceType.swift,Typography.xaml,token,src/Cadence.App/Tokens/Typography.xaml,done,TokenTypography_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Tokens/TokenSheet.swift,TokenSheet,token,src/Cadence.App/Tokens/TokenSheet.xaml,done,TokenSheet_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/InboxSection.swift,InboxSection,sub-component,src/Cadence.App/InboxSection.xaml,not_started,,
 ,Window/InsightsSection.swift,InsightsSection,sub-component,src/Cadence.App/InsightsSection.xaml,done,InsightsSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/IssueBanner.swift,IssueBanner,sub-component,src/Cadence.App/IssueBanner.xaml,not_started,,
@@ -110,7 +110,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,ProofSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,RecapSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/SettingsSection.swift,SettingsSection,sub-component,src/Cadence.App/SettingsSection.xaml,not_started,,
-,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,,
+,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,WindowRoot_Constructs,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/WindowSections.swift,WindowSections,sub-component,src/Cadence.App/WindowSections.xaml,not_started,,
 ,Window/Today/DayBrowser.swift,DayBrowser,sub-component,src/Cadence.App/DayBrowser.xaml,done,DayBrowser_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayBandModel.swift,TodayBandModel,sub-component,src/Cadence.App/TodayBandModel.xaml,not_started,,

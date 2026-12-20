@@ -2,6 +2,7 @@ namespace Cadence.App.Tests;
 
 using Cadence.Core.Store;
 using StoreDb = Cadence.Core.Store.Store;
+using System.Windows;
 
 /// <summary>
 /// Proves the parameterless main WPF screens construct: their XAML loads,
@@ -313,4 +314,59 @@ public class MainScreenLoadTests
             Assert.NotNull(new TodayHero());
         });
     }
+
+    [Fact]
+    public void TempoSheet_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoSheet());
+        });
+    }
+
+    [Fact]
+    public void WindowRoot_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new WindowRoot());
+        });
+    }
+
+    /// <summary>
+    /// Proves each design-token resource dictionary loads without duplicate keys,
+    /// missing references, or malformed XAML — caught at app startup otherwise.
+    /// </summary>
+    private static void LoadTokenDictionary(string relativePath)
+    {
+        WpfSta.Run(() =>
+        {
+            var uri = new Uri($"pack://application:,,,/Cadence;component/Tokens/{relativePath}", UriKind.Absolute);
+            var dict = new ResourceDictionary { Source = uri };
+            Assert.NotNull(dict);
+        });
+    }
+
+    [Fact]
+    public void TokenColors_Load() => LoadTokenDictionary("Colors.xaml");
+
+    [Fact]
+    public void TokenMarks_Load() => LoadTokenDictionary("Marks.xaml");
+
+    [Fact]
+    public void TokenMotion_Load() => LoadTokenDictionary("Motion.xaml");
+
+    [Fact]
+    public void TokenSpacing_Load() => LoadTokenDictionary("Spacing.xaml");
+
+    [Fact]
+    public void TokenSymbols_Load() => LoadTokenDictionary("Symbols.xaml");
+
+    [Fact]
+    public void TokenTypography_Load() => LoadTokenDictionary("Typography.xaml");
+
+    [Fact]
+    public void TokenSheet_Load() => LoadTokenDictionary("TokenSheet.xaml");
 }
