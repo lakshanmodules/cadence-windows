@@ -11,6 +11,7 @@ using Cadence.Core.Day;
 using Cadence.Core.Model;
 using Cadence.Core.Store;
 using Cadence.Core.Time;
+using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
 
 namespace Cadence.App;
@@ -62,16 +63,18 @@ public sealed class ColorWorld
 public partial class TodayView : UserControl
 {
     private readonly StoreDb _store;
+    private readonly AppWriter _writer;
     private string _today => Cadence.Core.Time.LocalDate.TodayIn(TimeZoneInfo.Local);
 
     // Brushes bound from XAML via code-behind (set in Refresh)
     private SolidColorBrush _worldBgBrush = WorldBrush("ColorCard");
     private SolidColorBrush _worldInkBrush = WorldBrush("ColorInk");
 
-    public TodayView(StoreDb store)
+    public TodayView(StoreDb store, AppWriter writer)
     {
         InitializeComponent();
         _store = store;
+        _writer = writer;
         Refresh();
     }
 
@@ -339,14 +342,15 @@ public partial class TodayView : UserControl
         root?.NavigateTo("today");
     }
 
-    private void WrapUpButton_Click(object sender, RoutedEventArgs e)
+    private async void WrapUpButton_Click(object sender, RoutedEventArgs e)
     {
         var occurredAt = DateTimeOffset.UtcNow;
-        _store.AppendEvent(_today, occurredAt,
-            new Cadence.Core.Store.Actor { Id = "user", Type = "user" },
-            "day.sealed",
-            System.Text.Json.JsonSerializer.Serialize(new { action = "seal", day = _today }),
-            kind: Cadence.Core.EntryKind.DaySealed);
+        await _writer.Apply("seal", new Dictionary<string, object?>
+        {
+            ["day"] = _today,
+            ["occurredAt"] = occurredAt,
+            ["reason"] = "wrap-up",
+        });
         Refresh();
         Cadence.App.SoundCues.DaySeal();
         Cadence.App.Notifications.Show("Cadence", "Day sealed — well done.");

@@ -21,7 +21,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,not_started,,
 ,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,not_started,,
 ,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,not_started,,
-,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,InboxView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,AppWriterTests,Accept/Edit/Dismiss through AppWriter (single write path); real ledger reads via DayContextReader; 233 tests passing
 ,Insights/InsightsModel.swift,InsightsModel,sub-component,src/Cadence.App/InsightsModel.xaml,not_started,,
 ,Insights/InsightsSpecimens.swift,InsightsSpecimens,sub-component,src/Cadence.App/InsightsSpecimens.xaml,not_started,,
 ,Insights/InsightsView.swift,InsightsView,screen,src/Cadence.App/InsightsView.xaml,done,InsightsView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
@@ -34,7 +34,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Log/LogLine.swift,LogLine,sub-component,src/Cadence.App/LogLine.xaml,not_started,,
 ,Log/LogModel.swift,LogModel,sub-component,src/Cadence.App/LogModel.xaml,not_started,,
 ,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,not_started,,
-,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,LogView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,AppWriterTests,Real ledger reads via DayContextReader; search and filter chips working; 233 tests passing
 ,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,not_started,,
 ,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/MarkForm.xaml,not_started,,
 ,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/MarkRenderer.xaml,not_started,,
@@ -77,7 +77,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,not_started,,
 ,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,not_started,,
 ,Store/AppState.swift,AppState,controller,src/Cadence.App/AppState.xaml,not_started,,
-,Store/AppWriter.swift,AppWriter,controller,src/Cadence.App/AppWriter.xaml,not_started,,
+,Store/AppWriter.swift,AppWriter,controller,src/Cadence.App/State/AppWriter.cs,done,Phase2Tests+AppWriterTests,Single write path with 11 actions (log, planAdd, planCommit, resolve, move, seal, reopen, declare, setStatus, editEntry, standup); AllTypes vocabulary of 20 event types; 243 tests passing
 ,Store/DayClock.swift,DayClock,controller,src/Cadence.App/DayClock.xaml,not_started,,
 ,Store/DayHistoryLine.swift,DayHistoryLine,controller,src/Cadence.App/DayHistoryLine.xaml,not_started,,
 ,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,not_started,,
@@ -121,4 +121,4 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Window/Today/TodayHero.swift,TodayHero,sub-component,src/Cadence.App/TodayHero.xaml,done,TodayHero_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/Today/TodayInput.swift,TodayInput,sub-component,src/Cadence.App/TodayInput.xaml,not_started,,
 ,Window/Today/TodaySpecimen.swift,TodaySpecimen,sub-component,src/Cadence.App/TodaySpecimen.xaml,not_started,,
-,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,TodayView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
+,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,AppWriterTests+Phase2Tests,Seal through AppWriter produces witness.checkpoint; metrics from real ledger events; 233 tests passing

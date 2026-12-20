@@ -93,7 +93,7 @@ public sealed class SQLiteStore : IDisposable
     public string AppendEvent(string day, DateTimeOffset occurredAt, Actor actor, string type,
         string payloadJson, EntryKind kind = EntryKind.Activity, EntryOrigin origin = EntryOrigin.Self)
     {
-        var prevHash = GetHeadHash() ?? "";
+        var prevHash = GetHeadHash() ?? "0000000000000000";
         var @event = new Event
         {
             Id = Guid.NewGuid().ToString("N"), // ULID string placeholder; replaced by real ULID in phase 2
@@ -132,7 +132,7 @@ VALUES (@id, @v, @at, @actor, @type, @subject, @day, @kind, @origin, @data, @dat
             cmd.ExecuteNonQuery();
         }
 
-        return HashToUlong(@event.Hash).ToString();
+        return @event.Hash;
     }
 
     private static string Sha256Hex(string text)
@@ -231,10 +231,13 @@ VALUES (@id, @v, @at, @actor, @type, @subject, @day, @kind, @origin, @data, @dat
     public bool IsSealed(string day)
     {
         using var cmd = _connection.CreateCommand();
-        cmd.CommandText = "SELECT sealed_at FROM days WHERE date = @day";
+        cmd.CommandText = @"
+            SELECT type FROM events 
+            WHERE day = @day AND type IN ('day.seal', 'day.reopen')
+            ORDER BY seq DESC LIMIT 1";
         cmd.Parameters.AddWithValue("@day", day);
         var result = cmd.ExecuteScalar();
-        return result != null && result != DBNull.Value;
+        return result != null && result.ToString() == "day.seal";
     }
 
     public int GetUserVersion()

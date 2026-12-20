@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Cadence.Core.Ledger;
 using Actor = Cadence.Core.Store.Actor;
 using Event = Cadence.Core.Store.Event;
 using StoreClass = Cadence.Core.Store.Store;
@@ -46,7 +47,10 @@ public sealed class Journal
     /// </summary>
     public bool IsSealed(string day)
     {
-        return _store.ReadLedger(day).Any(e => e.Type == Cadence.Core.Ledger.EventPayload.DaySeal);
+        var events = _store.ReadLedger(day);
+        var lastSealOrReopen = events.LastOrDefault(e =>
+            e.Type == EventPayload.DaySeal || e.Type == EventPayload.DayReopen);
+        return lastSealOrReopen?.Type == EventPayload.DaySeal;
     }
 
     /// <summary>
@@ -54,7 +58,7 @@ public sealed class Journal
     /// </summary>
     public Event? GetSealEvent(string day)
     {
-        return _store.ReadLedger(day).FirstOrDefault(e => e.Type == Cadence.Core.Ledger.EventPayload.DaySeal);
+        return _store.ReadLedger(day).FirstOrDefault(e => e.Type == EventPayload.DaySeal);
     }
 
     /// <summary>
@@ -63,7 +67,8 @@ public sealed class Journal
     public bool HasDuplicate(string ticket, EntryKind kind, string day)
     {
         return _store.ReadLedger(day).Any(e =>
-            e.Type == Cadence.Core.Ledger.EventPayload.EntryCreated &&
+            e.Type == EventPayload.EntryCreated &&
+            e.Kind == kind &&
             e.PayloadJson.Contains($"\"ticket\":\"{ticket}\"", StringComparison.OrdinalIgnoreCase));
     }
 }

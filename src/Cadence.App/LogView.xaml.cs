@@ -14,6 +14,7 @@ using Cadence.Core.Day;
 using Cadence.Core.Model;
 using Cadence.Core.Store;
 using Cadence.Core.Time;
+using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
 
 namespace Cadence.App;
@@ -50,14 +51,16 @@ public sealed class LogEntryViewModel
 public partial class LogView : UserControl
 {
     private readonly StoreDb _store;
+    private readonly AppWriter _writer;
     private string _filterText = string.Empty;
     private Cadence.Core.Family? _filterFamily;
     private Cadence.Core.EntryOrigin? _filterOrigin;
 
-    public LogView(StoreDb store)
+    public LogView(StoreDb store, AppWriter writer)
     {
         InitializeComponent();
         _store = store;
+        _writer = writer;
         Refresh();
     }
 

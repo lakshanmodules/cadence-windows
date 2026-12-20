@@ -1,5 +1,6 @@
 namespace Cadence.App.Tests;
 
+using Cadence.App.State;
 using Cadence.Core.Store;
 using StoreDb = Cadence.Core.Store.Store;
 using System.Windows;
@@ -15,6 +16,19 @@ public class MainScreenLoadTests
     /// <summary>
     /// Creates a throwaway SQLite store at a temp path, runs <paramref name="action"/> with it,
     /// then disposes the store. Used to exercise the store-based main screens.
+    /// </summary>
+    private static void WithStore(Action<StoreDb, AppWriter> action)
+    {
+        var tempPath = System.IO.Path.Combine(
+            System.IO.Path.GetTempPath(),
+            $"cadence-test-{System.Guid.NewGuid():N}.db");
+        using var store = new StoreDb(tempPath);
+        var writer = new AppWriter(store, "app");
+        action(store, writer);
+    }
+
+    /// <summary>
+    /// Creates a throwaway SQLite store for read-only screens that don't write.
     /// </summary>
     private static void WithStore(Action<StoreDb> action)
     {
@@ -91,7 +105,7 @@ public class MainScreenLoadTests
         WpfSta.Run(() =>
         {
             WpfSta.EnsureApplication();
-            WithStore(store => Assert.NotNull(new TodayView(store)));
+            WithStore((store, writer) => Assert.NotNull(new TodayView(store, writer)));
         });
     }
 
@@ -101,7 +115,7 @@ public class MainScreenLoadTests
         WpfSta.Run(() =>
         {
             WpfSta.EnsureApplication();
-            WithStore(store => Assert.NotNull(new LogView(store)));
+            WithStore((store, writer) => Assert.NotNull(new LogView(store, writer)));
         });
     }
 
@@ -141,7 +155,7 @@ public class MainScreenLoadTests
         WpfSta.Run(() =>
         {
             WpfSta.EnsureApplication();
-            WithStore(store => Assert.NotNull(new InboxView(store)));
+            WithStore((store, writer) => Assert.NotNull(new InboxView(store, writer)));
         });
     }
 

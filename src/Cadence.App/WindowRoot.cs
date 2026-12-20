@@ -11,6 +11,7 @@ using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using Cadence.Core;
 using Cadence.Core.Store;
 using Cadence.Core.Time;
+using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
 
 namespace Cadence.App;
@@ -22,6 +23,7 @@ namespace Cadence.App;
 public partial class WindowRoot : Window
 {
     private readonly StoreDb _store;
+    private readonly AppWriter _writer;
     private UserControl? _currentView;
 
     public WindowRoot()
@@ -32,6 +34,7 @@ public partial class WindowRoot : Window
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "Cadence");
         _store = new StoreDb(System.IO.Path.Combine(dataDir, "cadence.db"));
+        _writer = new AppWriter(_store, "app");
 
         // Default to Today view
         NavigateTo("today");
@@ -50,14 +53,14 @@ public partial class WindowRoot : Window
 
         _currentView = section switch
         {
-            "today" => new TodayView(_store),
-            "log" => new LogView(_store),
+            "today" => new TodayView(_store, _writer),
+            "log" => new LogView(_store, _writer),
             "insights" => new InsightsView(_store),
             "proof" => new ProofView(_store),
             "recap" => new RecapView(_store),
-            "inbox" => new InboxView(_store),
+            "inbox" => new InboxView(_store, _writer),
             "settings" => new SettingsView(),
-            _ => new TodayView(_store),
+            _ => new TodayView(_store, _writer),
         };
 
         if (_currentView != null)

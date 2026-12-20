@@ -61,14 +61,14 @@ public sealed class AppWriter
     {
         var candidate = _parser.Parse(text);
 
-        var payload = EventPayload.Serialize(new EventPayload.ActivityLogged
+        var payload = EventPayload.Serialize(new Dictionary<string, object?>
         {
-            Description = candidate.Description,
-            Ticket = candidate.Ticket,
-            Time = candidate.Time,
-            Duration = candidate.Duration,
-            Tags = candidate.Tags.ToArray(),
-            SourceLink = candidate.Tags.Count > 0 ? string.Join(",", candidate.Tags) : null,
+            ["title"] = candidate.Description,
+            ["ticket"] = candidate.Ticket,
+            ["time"] = candidate.Time,
+            ["duration"] = candidate.Duration,
+            ["tags"] = candidate.Tags,
+            ["source_link"] = candidate.Tags.Count > 0 ? string.Join(",", candidate.Tags) : null,
         });
 
         var hash = _journal.Append(day, occurredAt, Actor, EventPayload.EntryCreated, payload,

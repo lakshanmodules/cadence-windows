@@ -12,6 +12,7 @@ using Cadence.Core.Day;
 using Cadence.Core.Store;
 using Cadence.Core.Model;
 using Cadence.Core.Time;
+using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
 
 namespace Cadence.App;
@@ -35,11 +36,13 @@ public sealed class InboxEntryViewModel
 public partial class InboxView : UserControl
 {
     private readonly StoreDb _store;
+    private readonly AppWriter _writer;
 
-    public InboxView(StoreDb store)
+    public InboxView(StoreDb store, AppWriter writer)
     {
         InitializeComponent();
         _store = store;
+        _writer = writer;
         Refresh();
     }
 
@@ -81,34 +84,65 @@ public partial class InboxView : UserControl
     }
 
     // --- Button handlers ---
-    private void Edit_Click(object sender, RoutedEventArgs e)
-    {
-        // Edit entry title — placeholder
-        var btn = (Button)sender;
-        var vm = (InboxEntryViewModel)btn.DataContext!;
-        MessageBox.Show($"Edit: {vm.Title}", "Inbox",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
-    }
-
-    private void Dismiss_Click(object sender, RoutedEventArgs e)
+    private async void Edit_Click(object sender, RoutedEventArgs e)
     {
         var btn = (Button)sender;
         var vm = (InboxEntryViewModel)btn.DataContext!;
-        MessageBox.Show($"Dismiss: {vm.Title}", "Inbox",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var occurredAt = DateTimeOffset.UtcNow;
+        await _writer.Apply("editEntry", new Dictionary<string, object?>
+        {
+            ["entryId"] = vm.Id,
+            ["newDescription"] = vm.Title,
+            ["day"] = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd"),
+            ["occurredAt"] = occurredAt,
+        });
+        Refresh();
     }
 
-    private void Accept_Click(object sender, RoutedEventArgs e)
+    private async void Dismiss_Click(object sender, RoutedEventArgs e)
     {
         var btn = (Button)sender;
         var vm = (InboxEntryViewModel)btn.DataContext!;
-        MessageBox.Show($"Accept: {vm.Title}", "Inbox",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var occurredAt = DateTimeOffset.UtcNow;
+        // Dismiss = mark as resolved/dropped via editEntry with empty description
+        await _writer.Apply("editEntry", new Dictionary<string, object?>
+        {
+            ["entryId"] = vm.Id,
+            ["newDescription"] = null,
+            ["day"] = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd"),
+            ["occurredAt"] = occurredAt,
+        });
+        Refresh();
     }
 
-    private void AcceptAll_Click(object sender, RoutedEventArgs e)
+    private async void Accept_Click(object sender, RoutedEventArgs e)
     {
-        MessageBox.Show("Accept all: all proposed entries accepted into the log.", "Inbox",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var btn = (Button)sender;
+        var vm = (InboxEntryViewModel)btn.DataContext!;
+        var occurredAt = DateTimeOffset.UtcNow;
+        // Accept = log the entry through the writer
+        await _writer.Apply("log", new Dictionary<string, object?>
+        {
+            ["text"] = vm.Title,
+            ["day"] = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd"),
+            ["occurredAt"] = occurredAt,
+        });
+        Refresh();
+    }
+
+    private async void AcceptAll_Click(object sender, RoutedEventArgs e)
+    {
+        var occurredAt = DateTimeOffset.UtcNow;
+        var today = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd");
+        foreach (var vm in InboxItems.ItemsSource.OfType<InboxEntryViewModel>().ToList())
+        {
+            await _writer.Apply("log", new Dictionary<string, object?>
+            {
+                ["text"] = vm.Title,
+                ["day"] = today,
+                ["occurredAt"] = occurredAt,
+            });
+        }
+        Refresh();
     }
 }
