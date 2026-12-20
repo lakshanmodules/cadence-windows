@@ -1,6 +1,0 @@
-<UserControl x:Class="Cadence.App.Window.Today.TodaySpecimen"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="Transparent">
-    <Grid/>
-</UserControl>

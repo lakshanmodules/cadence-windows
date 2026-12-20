@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Cadence.Core.Store;
-using Cadence.Core.Ledger;
 
 namespace Cadence.Core.Projections;
 
