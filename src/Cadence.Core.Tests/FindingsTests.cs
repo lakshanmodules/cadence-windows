@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using FindingEngine = Cadence.Core.Findings.Findings;
 using Cadence.Core.Ledger;
 using Event = Cadence.Core.Store.Event;
 using Xunit;
@@ -76,7 +77,7 @@ public class FindingsTests
     public void MissingLogoutDetectedWhenActivityHasNoSeal()
     {
         var events = new List<Event> { ActivityEvent("2026-10-01") };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.Single(findings);
         Assert.Equal("missing_logout", findings[0].Type);
@@ -99,11 +100,11 @@ public class FindingsTests
                 At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
-                Type = "day.sealed",
+                Type = "day.seal",
                 PayloadJson = "{}",
             },
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.DoesNotContain(findings, f => f.Type == "missing_logout");
     }
@@ -133,11 +134,11 @@ public class FindingsTests
                 At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
-                Type = "day.sealed",
+                Type = "day.seal",
                 PayloadJson = "{}",
             },
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         // Should only have genai_mismatch, not missing_logout (day is sealed)
         var genAiFindings = findings.Where(f => f.Type == "genai_mismatch").ToList();
@@ -163,7 +164,7 @@ public class FindingsTests
             ActivityEvent("2026-10-01", "entry.created"),
             ActivityEvent("2026-10-01", "entry.created"),
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.DoesNotContain(findings, f => f.Type == "genai_mismatch");
     }
@@ -192,11 +193,11 @@ public class FindingsTests
                 At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
-                Type = "day.sealed",
+                Type = "day.seal",
                 PayloadJson = "{}",
             },
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.Single(findings);
         Assert.Equal("plan_overflow", findings[0].Type);
@@ -221,11 +222,11 @@ public class FindingsTests
                 At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
-                Type = "day.sealed",
+                Type = "day.seal",
                 PayloadJson = "{}",
             },
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.DoesNotContain(findings, f => f.Type == "plan_overflow");
     }
@@ -239,7 +240,7 @@ public class FindingsTests
             PlanTaskEvent("2026-10-01", "plan.add"),
             // Not sealed
         };
-        var findings = Findings.Analyze("2026-10-01", events);
+        var findings = FindingEngine.Analyze("2026-10-01", events);
 
         Assert.DoesNotContain(findings, f => f.Type == "plan_overflow");
     }
@@ -247,7 +248,7 @@ public class FindingsTests
     [Fact]
     public void EmptyDayProducesNoFindings()
     {
-        var findings = Findings.Analyze("2026-10-01", new List<Event>());
+        var findings = FindingEngine.Analyze("2026-10-01", new List<Event>());
         Assert.Empty(findings);
     }
 }

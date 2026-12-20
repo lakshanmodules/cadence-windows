@@ -22,6 +22,7 @@ public sealed class Entry
     public string? Duration { get; set; }
     public List<string> Tags { get; set; } = new();
     public string? SourceLink { get; set; } // for collected entries
+    public string? SourceRef { get; set; } // merge reference for linked entries
     public List<Cadence.Core.Link> Links { get; set; } = new();
     public Cadence.Core.EntryStatus Status { get; set; } = Cadence.Core.EntryStatus.Accepted;
     public bool Backfilled { get; set; }

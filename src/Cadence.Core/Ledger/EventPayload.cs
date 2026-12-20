@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Event = Cadence.Core.Store.Event;
 
 namespace Cadence.Core.Ledger;
@@ -7,9 +8,65 @@ namespace Cadence.Core.Ledger;
 /// <summary>
 /// Event payload types for ledger events.
 /// Matches macOS Cadence Ledger.EventPayload.
+///
+/// Twenty event types, each with a payload struct. AllTypes is the single
+/// source of truth for the event vocabulary — every writer takes its type
+/// from this set, and a CI check fails on any type string literal outside it.
 /// </summary>
 public static class EventPayload
 {
+    // ── Twenty event types ──────────────────────────────────────────────
+
+    public const string EntryCreated = "entry.created";
+    public const string EntryEdited = "entry.edited";
+    public const string PlanAdd = "plan.add";
+    public const string PlanCommit = "plan.commit";
+    public const string TaskResolve = "task.resolve";
+    public const string TaskMove = "task.move";
+    public const string TaskSlip = "task.slip";
+    public const string TaskDrop = "task.drop";
+    public const string DaySeal = "day.seal";
+    public const string DayReopen = "day.reopen";
+    public const string DayDeclare = "day.declare";
+    public const string StatusSet = "status.set";
+    public const string WitnessCheckpoint = "witness.checkpoint";
+    public const string GenAISession = "genai.session";
+    public const string GenAIUsage = "genai.usage";
+    public const string PresenceSpan = "presence.span";
+    public const string CollectorItem = "collector.item";
+    public const string HookItem = "hook.item";
+    public const string ImportItem = "import.item";
+    public const string Standup = "standup";
+
+    /// <summary>
+    /// All twenty event types — the single source of truth for the vocabulary.
+    /// </summary>
+    public static readonly IReadOnlySet<string> AllTypes = new HashSet<string>
+    {
+        EntryCreated,
+        EntryEdited,
+        PlanAdd,
+        PlanCommit,
+        TaskResolve,
+        TaskMove,
+        TaskSlip,
+        TaskDrop,
+        DaySeal,
+        DayReopen,
+        DayDeclare,
+        StatusSet,
+        WitnessCheckpoint,
+        GenAISession,
+        GenAIUsage,
+        PresenceSpan,
+        CollectorItem,
+        HookItem,
+        ImportItem,
+        Standup,
+    };
+
+    // ── Payload structs (19) ────────────────────────────────────────────
+
     public sealed class ActivityLogged
     {
         public string Description { get; set; } = string.Empty;
@@ -20,6 +77,14 @@ public static class EventPayload
         public string? SourceLink { get; set; }
     }
 
+    public sealed class EntryEditedPayload
+    {
+        public string EntryId { get; set; } = string.Empty;
+        public string? PreviousDescription { get; set; }
+        public string? NewDescription { get; set; }
+        public string? Reason { get; set; }
+    }
+
     public sealed class PlanTaskAdded
     {
         public string TaskId { get; set; } = string.Empty;
@@ -28,10 +93,110 @@ public static class EventPayload
         public bool IsSelfInitiated { get; set; }
     }
 
+    public sealed class PlanCommitted
+    {
+        public string Day { get; set; } = string.Empty;
+        public string Focus { get; set; } = string.Empty;
+        public int TaskCount { get; set; }
+        public string[] TaskIds { get; set; } = Array.Empty<string>();
+    }
+
+    public sealed class TaskResolved
+    {
+        public string TaskId { get; set; } = string.Empty;
+        public string? Reason { get; set; }
+    }
+
+    public sealed class TaskMoved
+    {
+        public string TaskId { get; set; } = string.Empty;
+        public string? FromDay { get; set; }
+        public string? ToDay { get; set; }
+        public string Reason { get; set; } = string.Empty;
+        public string? ReasonNote { get; set; }
+    }
+
     public sealed class DaySealed
     {
         public string Day { get; set; } = string.Empty;
         public string? Reason { get; set; }
+    }
+
+    public sealed class DayReopened
+    {
+        public string Day { get; set; } = string.Empty;
+        public string? Reason { get; set; }
+    }
+
+    public sealed class DayDeclared
+    {
+        public string Day { get; set; } = string.Empty;
+        public string Label { get; set; } = string.Empty; // e.g. "sick", "vacation"
+    }
+
+    public sealed class StatusSetPayload
+    {
+        public string EntityId { get; set; } = string.Empty;
+        public string Status { get; set; } = string.Empty;
+    }
+
+    public sealed class WitnessCheckpointPayload
+    {
+        public string Day { get; set; } = string.Empty;
+        public string Code { get; set; } = string.Empty;
+    }
+
+    public sealed class GenAISessionPayload
+    {
+        public string SessionId { get; set; } = string.Empty;
+        public string? Model { get; set; }
+        public double? CostUsd { get; set; }
+    }
+
+    public sealed class GenAIUsagePayload
+    {
+        public string Day { get; set; } = string.Empty;
+        public string Tool { get; set; } = string.Empty;
+        public string Model { get; set; } = string.Empty;
+        public string Source { get; set; } = string.Empty;
+        public int Count { get; set; }
+    }
+
+    public sealed class PresenceSpanPayload
+    {
+        public string Day { get; set; } = string.Empty;
+        public string StartAt { get; set; } = string.Empty;
+        public string EndAt { get; set; } = string.Empty;
+        public string Source { get; set; } = string.Empty;
+    }
+
+    public sealed class CollectorItemPayload
+    {
+        public string Collector { get; set; } = string.Empty;
+        public string ItemId { get; set; } = string.Empty;
+        public string? Ticket { get; set; }
+        public string? SourceLink { get; set; }
+    }
+
+    public sealed class HookItemPayload
+    {
+        public string Hook { get; set; } = string.Empty;
+        public string ItemId { get; set; } = string.Empty;
+        public string? SourceLink { get; set; }
+    }
+
+    public sealed class ImportItemPayload
+    {
+        public string Importer { get; set; } = string.Empty;
+        public string ItemId { get; set; } = string.Empty;
+        public string? SourceLink { get; set; }
+    }
+
+    public sealed class StandupPayload
+    {
+        public string Day { get; set; } = string.Empty;
+        public string Text { get; set; } = string.Empty;
+        public string WitnessCode { get; set; } = string.Empty;
     }
 
     public sealed class TaskSlipped
@@ -46,76 +211,42 @@ public static class EventPayload
         public string Reason { get; set; } = string.Empty;
     }
 
-    public static string Serialize<T>(T payload) => CanonicalJson.Serialize(payload);
-    public static T? Deserialize<T>(string json) => CanonicalJson.Deserialize<T>(json);
-}
+    // ── Serialise / deserialise ─────────────────────────────────────────
 
-/// <summary>
-/// Findings engine: detects anomalies like missing logouts, mismatched GenAI usage.
-/// Matches macOS Cadence Findings.Findings.
-/// </summary>
-public static class Findings
-{
-    public sealed class Finding
+    public static string Serialize<T>(T payload) => Cadence.Core.CanonicalJson.Serialize(payload);
+
+    public static T? Deserialize<T>(string json) => Cadence.Core.CanonicalJson.Deserialize<T>(json);
+
+    // ── PayloadReader: forward-compatible reader for unknown types ──────
+
+    public sealed class PayloadReader
     {
-        public string Day { get; set; } = string.Empty;
-        public string Type { get; set; } = string.Empty; // missing_logout, genai_mismatch, plan_overflow
-        public string Severity { get; set; } = "info"; // info, warn, error
-        public string Message { get; set; } = string.Empty;
+        public string? Description { get; init; }
+        public string? Ticket { get; init; }
+        public string? TaskId { get; init; }
+        public string? Day { get; init; }
+        public string? Reason { get; init; }
+        public string? Code { get; init; }
+        public int? Count { get; init; }
+
+        public static PayloadReader From(string json)
+        {
+            var doc = System.Text.Json.JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            return new PayloadReader
+            {
+                Description = root.TryGetProperty("description", out var d) ? d.GetString() : null,
+                Ticket = root.TryGetProperty("ticket", out var t) ? t.GetString() : null,
+                TaskId = root.TryGetProperty("task_id", out var tid) ? tid.GetString() : null,
+                Day = root.TryGetProperty("day", out var day) ? day.GetString() : null,
+                Reason = root.TryGetProperty("reason", out var r) ? r.GetString() : null,
+                Code = root.TryGetProperty("code", out var c) ? c.GetString() : null,
+                Count = root.TryGetProperty("count", out var cnt) ? cnt.GetInt32() : null,
+            };
+        }
     }
 
-    public static System.Collections.Generic.List<Finding> Analyze(string day,
-        System.Collections.Generic.List<Event> events)
-    {
-        var findings = new System.Collections.Generic.List<Finding>();
+    // ── Source check helper: true if type is in the vocabulary ──────────
 
-        // missing_logout: day has activity events but no day.sealed event
-        var hasActivity = events.Any(e => e.Kind == Cadence.Core.EntryKind.Activity);
-        var hasSeal = events.Any(e => e.Type == "day.sealed");
-        if (hasActivity && !hasSeal)
-        {
-            findings.Add(new Finding
-            {
-                Day = day,
-                Type = "missing_logout",
-                Severity = "warn",
-                Message = "Activity recorded but the day was never sealed",
-            });
-        }
-
-        // genai_mismatch: GenAI usage exceeds 15% of total entries
-        var totalEntries = events.Count;
-        if (totalEntries > 0)
-        {
-            var genaiEntries = events.Count(e => e.Kind == Cadence.Core.EntryKind.GenAI);
-            var genaiPct = (double)genaiEntries / totalEntries * 100;
-            if (genaiPct > 15.0)
-            {
-                findings.Add(new Finding
-                {
-                    Day = day,
-                    Type = "genai_mismatch",
-                    Severity = "warn",
-                    Message = $"GenAI usage is {genaiPct:F1}%, exceeding the 15% threshold",
-                });
-            }
-        }
-
-        // plan_overflow: more plan tasks added than resolved on a sealed day
-        var planAdded = events.Count(e => e.Type == "plan.add");
-        var planResolved = events.Count(e => e.Type == "task.resolve");
-        if (hasSeal && planAdded > planResolved && planAdded > 0)
-        {
-            var overflow = planAdded - planResolved;
-            findings.Add(new Finding
-            {
-                Day = day,
-                Type = "plan_overflow",
-                Severity = "info",
-                Message = $"{overflow} plan task(s) added but not resolved on a sealed day",
-            });
-        }
-
-        return findings;
-    }
+    public static bool IsKnownType(string type) => AllTypes.Contains(type);
 }
