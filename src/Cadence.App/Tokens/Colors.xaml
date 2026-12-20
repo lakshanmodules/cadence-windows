@@ -71,4 +71,11 @@
 
     <!-- Overlay -->
     <SolidColorBrush x:Key="ColorOverlay" Color="#00000080" />
+
+    <!-- Additional tokens for capture bar -->
+    <SolidColorBrush x:Key="ColorTextPrimary" Color="#F7F5FB" />
+    <SolidColorBrush x:Key="ColorTextSecondary" Color="#B6B3C3" />
+    <SolidColorBrush x:Key="ColorTextOnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ColorSurface" Color="#1C1926" />
+    <SolidColorBrush x:Key="ColorBorder" Color="#FFFFFF12" />
 </ResourceDictionary>
