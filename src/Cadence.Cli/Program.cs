@@ -7,6 +7,7 @@ using Cadence.Core.Parse;
 using Cadence.Core.Proof;
 using Cadence.Core.Store;
 using Cadence.Core.Collectors;
+using Cadence.Core.Presence;
 using StoreDb = Cadence.Core.Store.Store;
 using Cadence.MCP;
 
@@ -307,6 +308,85 @@ public class Program
         }, applyOpt, jsonOption);
         setupCmd.AddCommand(setupClaudeCmd);
         rootCommand.AddCommand(setupCmd);
+
+        // --- seal ---
+        var sealCmd = new Command("seal", "Seal today's day");
+        sealCmd.SetHandler((bool json) =>
+        {
+            var d = Cadence.Core.Time.LocalDate.Today();
+            var occurredAt = DateTimeOffset.UtcNow;
+            using var store = new StoreDb(dbPath);
+            var existing = store.ReadLedger(d);
+            var alreadySealed = false;
+            foreach (var e in existing)
+                if (e.Type == "day.sealed") { alreadySealed = true; break; }
+            if (alreadySealed)
+            {
+                if (json)
+                    Console.WriteLine(JsonSerializer.Serialize(new { command = "seal", day = d, already_sealed = true }));
+                else
+                    Console.WriteLine($"Day {d} is already sealed.");
+                return;
+            }
+            var eventId = store.AppendEvent(
+                d, occurredAt,
+                new Cadence.Core.Store.Actor { Id = "user", Type = "user" },
+                "day.sealed",
+                JsonSerializer.Serialize(new { action = "seal", day = d }),
+                kind: Cadence.Core.EntryKind.DaySealed);
+            if (json)
+                Console.WriteLine(JsonSerializer.Serialize(new { command = "seal", day = d, was_sealed = true, event_id = eventId }));
+            else
+                Console.WriteLine($"Day {d} sealed (event {eventId}).");
+        }, jsonOption);
+        rootCommand.AddCommand(sealCmd);
+
+        // --- genai import ---
+        var genaiCmd = new Command("genai", "GenAI usage commands");
+        var genaiImportCmd = new Command("import", "Import GenAI usage from a JSON/JSONL/CSV file and write to ledger");
+        var genaiFile = new Argument<string>("file", "Path to usage file");
+        var genaiPriority = new Option<int>("--priority", () => 3, "Import priority (1=endpoint, 2=transcripts, 3=import)");
+        genaiImportCmd.AddArgument(genaiFile);
+        genaiImportCmd.AddOption(genaiPriority);
+        genaiImportCmd.SetHandler((string file, int priority, bool json) =>
+        {
+            var importer = new Cadence.Core.Collectors.GenAiImport();
+            var records = importer.ImportFile(file, priority);
+            var dbPath = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Cadence", "cadence.db");
+            var imported = 0;
+            using (var store = new StoreDb(dbPath))
+            {
+                foreach (var rec in records)
+                {
+                    var payload = new
+                    {
+                        tool = rec.Tool,
+                        model = rec.Model,
+                        sessions = rec.Sessions,
+                        requests = rec.Requests,
+                        tokens_in = rec.TokensIn,
+                        tokens_out = rec.TokensOut,
+                        source = rec.Source,
+                        priority = rec.Priority,
+                    };
+                    store.AppendEvent(
+                        rec.Day, DateTimeOffset.UtcNow,
+                        new Cadence.Core.Store.Actor { Id = "genai-import", Type = "agent" },
+                        "genai.session",
+                        System.Text.Json.JsonSerializer.Serialize(payload),
+                        kind: Cadence.Core.EntryKind.GenAI);
+                    imported++;
+                }
+            }
+            if (json)
+                Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(new { command = "genai import", imported, source = file }));
+            else
+                Console.WriteLine($"Imported {imported} GenAI usage record(s) from {file}");
+        }, genaiFile, genaiPriority, jsonOption);
+        genaiCmd.AddCommand(genaiImportCmd);
+        rootCommand.AddCommand(genaiCmd);
 
         return rootCommand.Invoke(args);
     }

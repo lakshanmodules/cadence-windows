@@ -140,6 +140,16 @@ public sealed class CadenceMcpServer : IDisposable
             },
             new
             {
+                name = "cadence.seal",
+                description = "Seal today's day",
+                inputSchema = new
+                {
+                    type = "object",
+                    properties = new { },
+                },
+            },
+            new
+            {
                 name = "cadence.read",
                 description = "Read today's ledger entries",
                 inputSchema = new
@@ -165,6 +175,7 @@ public sealed class CadenceMcpServer : IDisposable
         {
             "cadence.log" => HandleLogTool(args),
             "cadence.plan.add" => HandlePlanAddTool(args),
+            "cadence.seal" => HandleSealTool(args),
             "cadence.read" => HandleReadTool(args),
             _ => throw new McpException(McpErrors.MethodNotFound, $"Unknown tool: {name}"),
         };
@@ -222,6 +233,25 @@ public sealed class CadenceMcpServer : IDisposable
             kind: EntryKind.PlanTask);
 
         return $"Plan added for {day}: {task} (event {eventId})";
+    }
+
+    private string HandleSealTool(JsonElement args)
+    {
+        var day = Cadence.Core.Time.LocalDate.Today();
+        var occurredAt = DateTimeOffset.UtcNow;
+        var existing = _store.ReadLedger(day);
+        var alreadySealed = existing.Any(e => e.Type == "day.sealed");
+        if (alreadySealed)
+            return $"Day {day} is already sealed.";
+
+        var eventId = _store.AppendEvent(
+            day, occurredAt,
+            new Cadence.Core.Store.Actor { Id = "mcp-client", Type = "agent", Name = _clientName },
+            "day.sealed",
+            JsonSerializer.Serialize(new { action = "seal", day = day }),
+            kind: EntryKind.DaySealed);
+
+        return $"Day {day} sealed (event {eventId}).";
     }
 
     private string HandleReadTool(JsonElement args)
