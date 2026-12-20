@@ -119,4 +119,11 @@
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="Medium" />
     </Style>
+
+    <!-- caption: sfPro, 11, weight 400 -->
+    <Style x:Key="TypeCaption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource TypeFamilySystem}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
 </ResourceDictionary>

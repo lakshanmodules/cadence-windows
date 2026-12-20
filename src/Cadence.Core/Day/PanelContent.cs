@@ -296,6 +296,10 @@ public sealed class PanelContent
         };
     }
 
+    /// <summary>Whether Day off should show in the footer (not off, not sealed, not problem).</summary>
+    public static bool ShouldShowDayOff(DayStory.DayState? state) =>
+        state != null && !IsOff(state) && state != DayStory.DayState.Sealed && state != DayStory.DayState.EditedAfterWrapUp;
+
     /// <summary>Leave, sick, holiday and the weekend: nothing is expected.</summary>
     public static bool IsOff(DayStory.DayState? state) => state switch
     {
@@ -345,7 +349,7 @@ public sealed class PanelContent
     }
 
     /// <summary>The note line, if any.</summary>
-    private static PanelNote? ComputeNote(PanelInput input)
+    public static PanelNote? ComputeNote(PanelInput input)
     {
         if (input.Issue != null)
         {

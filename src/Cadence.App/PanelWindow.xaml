@@ -18,11 +18,16 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- Header: the "one circle" mark + day -->
+            <!-- Header: day mark + day -->
             <Border Grid.Row="0" Padding="{StaticResource ThicknessL16T16R16B12}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -56,8 +61,84 @@
             <Border Grid.Row="1" BorderBrush="{StaticResource ColorLine}"
                     BorderThickness="0,1,0,0" />
 
+            <!-- Header: Tempo at 44 pt + headline + one line -->
+            <Border Grid.Row="2" Padding="{StaticResource ThicknessL16T8R16B8}">
+                <StackPanel>
+                    <!-- Tempo at 44 pt (hidden when off/discreet/sealed) -->
+                    <Border x:Name="TempoHeader" Background="{StaticResource ColorTrack}"
+                            CornerRadius="{StaticResource RadiusSmall}"
+                            Padding="{StaticResource ThicknessL12T8R12B8}"
+                            Margin="{StaticResource ThicknessL0T0R0B8}">
+                        <TextBlock Text="♬"
+                                   Foreground="{StaticResource ColorInk}"
+                                   FontSize="44"
+                                   VerticalAlignment="Center" />
+                    </Border>
+
+                    <TextBlock x:Name="HeadlineText"
+                               Text=""
+                               Style="{StaticResource TypeBody}"
+                               Foreground="{StaticResource ColorInk}"
+                               TextWrapping="Wrap"
+                               Margin="{StaticResource ThicknessL0T4R0B4}" />
+
+                    <TextBlock x:Name="LineText"
+                               Text=""
+                               Style="{StaticResource TypeComparison}"
+                               Foreground="{StaticResource ColorInk2}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Divider -->
+            <Border Grid.Row="3" BorderBrush="{StaticResource ColorLine}"
+                    BorderThickness="0,1,0,0" />
+
+            <!-- Note line: "Capture paused until 15:00." or "GitHub last synced at 13:40." -->
+            <Border Grid.Row="4" Padding="{StaticResource ThicknessL16T8R16B8}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="NoteText"
+                               Text=""
+                               Style="{StaticResource TypeCaption}"
+                               Foreground="{StaticResource ColorWarn}"
+                               VerticalAlignment="Center" />
+                    <Button x:Name="NoteButton"
+                            Content="Resume"
+                            Foreground="{StaticResource ColorAccent}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="{StaticResource ThicknessL8T2R8B2}"
+                            Margin="{StaticResource ThicknessL8T0R0B0}"
+                            Cursor="Hand"
+                            Click="NoteButton_Click" />
+                </StackPanel>
+            </Border>
+
+            <!-- Tick undo banner: "Logged, 3 of 5" with Undo for 4 seconds -->
+            <Border x:Name="TickUndoBanner"
+                    Grid.Row="5"
+                    Background="{StaticResource ColorGood}"
+                    Padding="{StaticResource ThicknessL16T8R16B8}"
+                    Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="TickUndoText"
+                               Text=""
+                               Style="{StaticResource TypeComparison}"
+                               Foreground="{StaticResource ColorOnBrand}"
+                               VerticalAlignment="Center" />
+                    <Button Content="Undo"
+                            Foreground="{StaticResource ColorOnBrand}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Padding="{StaticResource ThicknessL8T2R8B2}"
+                            Margin="{StaticResource ThicknessL8T0R0B0}"
+                            Cursor="Hand"
+                            Click="UndoTick_Click" />
+                </StackPanel>
+            </Border>
+
             <!-- Content: today's plan first, then entries -->
-            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"
+            <ScrollViewer Grid.Row="6" VerticalScrollBarVisibility="Auto"
                           Margin="{StaticResource ThicknessL16T12R16B12}">
                 <StackPanel>
                     <TextBlock Text="TODAY'S PLAN"
@@ -78,10 +159,15 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
 
-                                        <CheckBox Grid.Column="0"
-                                                  IsChecked="{Binding Done}"
-                                                  Foreground="{StaticResource ColorInk}"
-                                                  Margin="{StaticResource ThicknessL0T0R8B0}" />
+                                        <Button Grid.Column="0"
+                                                Content="✓"
+                                                Foreground="{StaticResource ColorInk}"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                Padding="{StaticResource ThicknessL4T2R4B2}"
+                                                Margin="{StaticResource ThicknessL0T0R8B0}"
+                                                Click="TickTask_Click"
+                                                Tag="{Binding Id}" />
 
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding Description}"
@@ -137,7 +223,7 @@
             </ScrollViewer>
 
             <!-- Footer: capture input + actions -->
-            <Border Grid.Row="2" BorderBrush="{StaticResource ColorLine}"
+            <Border Grid.Row="7" BorderBrush="{StaticResource ColorLine}"
                     BorderThickness="0,1,0,0"
                     Padding="{StaticResource ThicknessL16T12R16B12}">
                 <Grid>
@@ -166,9 +252,6 @@
                                 Foreground="{StaticResource ColorInk}"
                                 Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}"
                                 Margin="{StaticResource ThicknessL0T0R8B0}" />
-                        <Button Content="Stand-up" Click="StandupButton_Click"
-                                Foreground="{StaticResource ColorInk}"
-                                Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}" />
                         <TextBlock Text="Ctrl+Shift+C to log from anywhere"
                                    Foreground="{StaticResource ColorInk3}"
                                    VerticalAlignment="Center"
@@ -203,11 +286,17 @@
                                        Foreground="{StaticResource ColorInk3}"
                                        VerticalAlignment="Center"
                                        Margin="{StaticResource ThicknessL0T0R8B0}" />
-                            <Button Content="Day off"
+                            <Button x:Name="DayOffButton" Content="Day off"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="Transparent"
                                     BorderThickness="0" Padding="{StaticResource ThicknessS0}"
-                                    Cursor="Hand" Click="DayOff_Click" />
+                                    Cursor="Hand" Click="DayOffButton_Click" />
+                            <Button x:Name="ActionButton" Content=""
+                                    Foreground="{StaticResource ColorAccent}"
+                                    Background="Transparent"
+                                    BorderThickness="0" Padding="{StaticResource ThicknessS0}"
+                                    Margin="{StaticResource ThicknessL16T0R0B0}" Cursor="Hand"
+                                    Click="ActionButton_Click" />
                         </StackPanel>
                     </Border>
                 </Grid>

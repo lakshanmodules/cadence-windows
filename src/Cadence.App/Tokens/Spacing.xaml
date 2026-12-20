@@ -75,64 +75,6 @@
     <Thickness x:Key="ThicknessL0T0R0B24">0,0,0,24</Thickness>
     <Thickness x:Key="ThicknessL12T8R12B8">12,8,12,8</Thickness>
     <Thickness x:Key="ThicknessL20T20R20B16">20,20,20,16</Thickness>
-
-    <!-- Corner radii -->
-    <CornerRadius x:Key="RadiusCard">24</CornerRadius>
-    <CornerRadius x:Key="RadiusTile">16</CornerRadius>
-    <CornerRadius x:Key="RadiusControl">12</CornerRadius>
-    <CornerRadius x:Key="RadiusSmall">8</CornerRadius>
-    <CornerRadius x:Key="RadiusPill">10</CornerRadius>
-    <CornerRadius x:Key="Radius6">6</CornerRadius>
-    <CornerRadius x:Key="Radius20">20</CornerRadius>
-
-    <!-- Component dimensions -->
-    <sys:Double x:Key="SizeControlPrimary">40</sys:Double>
-    <sys:Double x:Key="SizeControlSecondary">32</sys:Double>
-    <sys:Double x:Key="SizeControlToolbar">28</sys:Double>
-    <sys:Double x:Key="SizeChip">24</sys:Double>
-    <sys:Double x:Key="SizeTicket">20</sys:Double>
-    <sys:Double x:Key="SizeTaskRow">40</sys:Double>
-    <sys:Double x:Key="SizeSettingsRow">44</sys:Double>
-    <sys:Double x:Key="SizeFoundRow">36</sys:Double>
-    <sys:Double x:Key="SizeDot">8</sys:Double>
-    <sys:Double x:Key="SizePebble">10</sys:Double>
-    <sys:Double x:Key="SizeMark">28</sys:Double>
-    <sys:Double x:Key="SizeSearchWidth">260</sys:Double>
-    <sys:Double x:Key="SizeTimeColumn">50</sys:Double>
-
-    <!-- Window sizes -->
-    <sys:Double x:Key="SizeWindowWidth">1100</sys:Double>
-    <sys:Double x:Key="SizeWindowHeight">700</sys:Double>
-    <sys:Double x:Key="SizeWindowMinWidth">900</sys:Double>
-    <sys:Double x:Key="SizeWindowMinHeight">600</sys:Double>
-    <sys:Double x:Key="SizeSettingsWidth">500</sys:Double>
-    <sys:Double x:Key="SizeSettingsHeight">400</sys:Double>
-    <sys:Double x:Key="SizeSettingsCloseButtonWidth">100</sys:Double>
-
-    <!-- Layout widths -->
-    <sys:Double x:Key="SizeSidebarWidth">240</sys:Double>
-    <sys:Double x:Key="SizePanelWidth">340</sys:Double>
-    <sys:Double x:Key="SizeSheetWidth">540</sys:Double>
-    <sys:Double x:Key="SizePanelTempo">44</sys:Double>
-    <sys:Double x:Key="SizeCompactWidth">480</sys:Double>
-    <sys:Double x:Key="SizeWindowPanelWidth">360</sys:Double>
-    <sys:Double x:Key="SizeWindowPanelHeight">520</sys:Double>
-    <sys:Double x:Key="SizeStoryWidth">600</sys:Double>
-    <sys:Double x:Key="SizeStoryHeight">400</sys:Double>
-    <sys:Double x:Key="SizeRecapCardMinWidth">300</sys:Double>
-    <sys:Double x:Key="SizeRecapCardMaxWidth">340</sys:Double>
-    <sys:Double x:Key="SizeSettingsNavWidth">220</sys:Double>
-    <sys:Double x:Key="SizeTextFieldWidth">200</sys:Double>
-    <sys:Double x:Key="SizeTextFieldWide">300</sys:Double>
-
-    <!-- Card slots -->
-    <sys:Double x:Key="SlotLabel">16</sys:Double>
-    <sys:Double x:Key="SlotSentence">20</sys:Double>
-    <sys:Double x:Key="SlotNumber">48</sys:Double>
-    <sys:Double x:Key="SlotComparison">16</sys:Double>
-
-    <!-- Stroke -->
-    <sys:Double x:Key="StrokeHair">1</sys:Double>
     <Thickness x:Key="ThicknessL0T0R0B0">0,0,0,0</Thickness>
     <Thickness x:Key="ThicknessL0T0R0B6">0,0,0,6</Thickness>
     <Thickness x:Key="ThicknessL0T0R12B4">0,0,12,4</Thickness>
@@ -143,4 +85,25 @@
     <Thickness x:Key="ThicknessL12T0R0B0">12,0,0,0</Thickness>
     <Thickness x:Key="ThicknessL12T0R0B12">12,0,0,12</Thickness>
     <Thickness x:Key="ThicknessL12T10R12B10">12,10,12,10</Thickness>
+    <Thickness x:Key="ThicknessL16T8R16B8">16,8,16,8</Thickness>
+
+    <!-- Radius tokens (CornerRadius for Border.CornerRadius) -->
+    <CornerRadius x:Key="RadiusControl">8</CornerRadius>
+    <CornerRadius x:Key="RadiusSmall">4</CornerRadius>
+    <CornerRadius x:Key="RadiusLarge">12</CornerRadius>
+    <CornerRadius x:Key="Radius6">6</CornerRadius>
+    <CornerRadius x:Key="Radius20">20</CornerRadius>
+    <CornerRadius x:Key="RadiusCard">12</CornerRadius>
+    <CornerRadius x:Key="RadiusPill">999</CornerRadius>
+    <CornerRadius x:Key="RadiusTile">8</CornerRadius>
+
+    <!-- Additional thickness -->
+    <Thickness x:Key="ThicknessL0T4R0B4">0,4,0,4</Thickness>
+
+    <!-- Stroke tokens -->
+    <sys:Double x:Key="StrokeHair">1</sys:Double>
+    <sys:Double x:Key="StrokeThin">2</sys:Double>
+
+    <!-- Additional thickness -->
+    <Thickness x:Key="ThicknessL8T2R8B2">8,2,8,2</Thickness>
 </ResourceDictionary>

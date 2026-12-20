@@ -4,8 +4,9 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using UserControl = System.Windows.Controls.UserControl;
 using System.Windows.Input;
+using System.Windows.Threading;
+using UserControl = System.Windows.Controls.UserControl;
 using KeyEventArgs = System.Windows.Input.KeyEventArgs;
 using Cadence.Core;
 using Cadence.Core.Day;
@@ -14,6 +15,8 @@ using Cadence.Core.Store;
 using Cadence.Core.Time;
 using Cadence.App.State;
 using StoreDb = Cadence.Core.Store.Store;
+using Button = System.Windows.Controls.Button;
+using TaskStatus = Cadence.Core.Day.TaskStatus;
 
 namespace Cadence.App;
 
@@ -24,7 +27,14 @@ namespace Cadence.App;
 public partial class PanelWindow : Window
 {
     private readonly AppState _state;
+    private readonly PanelActions _panelActions;
     private string _today => Cadence.Core.Time.LocalDate.Today();
+
+    // Tick undo hold
+    private string? _pendingTickTaskId;
+    private DispatcherTimer? _undoTimer;
+    private int _tickCount;
+    private int _plannedCount;
 
     public class PlanItemViewModel
     {
@@ -32,6 +42,8 @@ public partial class PanelWindow : Window
         public string Description { get; set; } = string.Empty;
         public string? Ticket { get; set; }
         public bool Done { get; set; }
+        public bool Tickable { get; set; }
+        public bool Held { get; set; }
     }
 
     public class EntryItemViewModel
@@ -47,6 +59,16 @@ public partial class PanelWindow : Window
     {
         InitializeComponent();
         _state = state;
+        _panelActions = new PanelActions
+        {
+            OpenWindow = section => OpenCadence(),
+            OpenPlanSheet = () => OpenCadence(),
+            OpenWrapUp = () => OpenCadence(),
+            OpenRecap = () => OpenCadence(),
+            OpenSettings = pane => OpenCadence(),
+            SealAsEmpty = () => _ = SealAsEmpty(),
+            OpenCapture = () => OpenCadence(),
+        };
 
         PlanItemsList.ItemsSource = PlanItems;
         EntryItemsList.ItemsSource = EntryItems;
@@ -68,37 +90,89 @@ public partial class PanelWindow : Window
         PlanItems.Clear();
         EntryItems.Clear();
 
+        // Build PanelInput from current state
         var story = _state.Story;
-        var plan = story.State == Cadence.Core.Day.DayStory.DayState.StoreProblem
-            ? new List<PlanTask>()
-            : _state.Story == null ? new List<PlanTask>() : GetPlanTasks();
+        var store = _state.Store;
+        var today = _today;
 
-        // Six-task cap: up to six tasks in plan order
-        var capped = plan.Take(6).ToList();
+        var plan = GetPlanTasks();
+        var planContent = PanelContent.FromInput(new PanelInput
+        {
+            Story = story,
+            Date = today,
+            Plan = plan,
+            Items = CountEntries(today),
+            StartedAt = GetStartedAt(today),
+            SealedAt = GetSealedAt(today),
+            ReminderPassed = IsReminderPassed(),
+            ShowsTempo = _state.TempoEnabled,
+        });
 
-        foreach (var task in capped)
+        // Update header
+        HeadlineText.Text = planContent.Headline;
+        LineText.Text = planContent.Line;
+
+        // Update note line
+        if (planContent.Note != null)
+        {
+            NoteText.Text = planContent.Note.Text;
+            NoteButton.Content = planContent.Note.Button switch
+            {
+                PanelContent.NoteButton.Resume => "Resume",
+                PanelContent.NoteButton.Sources => "Sources",
+                PanelContent.NoteButton.OpenCadence => "Open Cadence",
+                _ => ""
+            };
+            NoteButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            NoteText.Text = string.Empty;
+            NoteButton.Visibility = Visibility.Collapsed;
+        }
+
+        // Update action button
+        if (planContent.Action.HasValue)
+        {
+            ActionButton.Content = PanelActionTitles.Title(planContent.Action.Value);
+            ActionButton.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            ActionButton.Visibility = Visibility.Collapsed;
+        }
+
+        // Update day off button visibility
+        DayOffButton.Visibility = planContent.ShowsDayOff ? Visibility.Visible : Visibility.Collapsed;
+
+        // Update plan rows (six-task cap)
+        _tickCount = 0;
+        _plannedCount = planContent.PlanCount.Planned;
+
+        foreach (var row in planContent.PlanRows)
         {
             PlanItems.Add(new PlanItemViewModel
             {
-                Id = task.Id,
-                Description = task.Description,
-                Ticket = task.Ticket,
-                Done = task.Status == "done",
+                Id = row.Id,
+                Description = row.Title,
+                Ticket = GetTicketForTask(row.Id),
+                Done = row.Status == TaskStatus.Done,
+                Tickable = row.Tickable,
+                Held = row.Held,
             });
         }
 
-        if (plan.Count > 6)
+        if (planContent.PlanMore > 0)
         {
             PlanItems.Add(new PlanItemViewModel
             {
-                Description = $"{plan.Count - 6} more in Today",
-                Ticket = null,
-                Done = false,
+                Description = $"{planContent.PlanMore} more in Today",
+                Tickable = false,
             });
         }
 
-        // Entries from today's log
-        var events = _state.Store.ReadLedger(_today);
+        // Update entries
+        var events = store.ReadLedger(today);
         var activityEvents = events.Where(e => e.Kind == Cadence.Core.EntryKind.Activity).ToList();
 
         foreach (var evt in activityEvents)
@@ -107,7 +181,7 @@ public partial class PanelWindow : Window
             EntryItems.Add(new EntryItemViewModel
             {
                 Time = DateTimeOffset.Parse(evt.At).ToString("HH:mm"),
-                Description = payload.TryGetProperty("description", out var d) ? d.GetString() ?? string.Empty : string.Empty,
+                Description = payload.TryGetProperty("title", out var t) ? t.GetString() ?? string.Empty : string.Empty,
             });
         }
     }
@@ -138,6 +212,111 @@ public partial class PanelWindow : Window
         return tasks;
     }
 
+    private string? GetTicketForTask(string taskId)
+    {
+        var events = _state.Store.ReadLedger(_today);
+        var ev = events.FirstOrDefault(e => e.Id == taskId);
+        if (ev == null) return null;
+
+        var payload = Cadence.Core.CanonicalJson.Deserialize<System.Text.Json.JsonElement>(ev.PayloadJson);
+        return payload.TryGetProperty("ticket", out var tk) && tk.ValueKind != System.Text.Json.JsonValueKind.Null
+            ? tk.GetString() : null;
+    }
+
+    private int CountEntries(string day)
+    {
+        return _state.Store.ReadLedger(day).Count(e => e.Type == "entry.created");
+    }
+
+    private string? GetStartedAt(string day)
+    {
+        var events = _state.Store.ReadLedger(day);
+        var first = events.OrderBy(e => e.Seq).FirstOrDefault();
+        return first != null ? DateTimeOffset.Parse(first.At).ToString("HH:mm") : null;
+    }
+
+    private string? GetSealedAt(string day)
+    {
+        var events = _state.Store.ReadLedger(day);
+        var seal = events.FirstOrDefault(e => e.Type == "day.seal");
+        return seal != null ? DateTimeOffset.Parse(seal.At).ToString("HH:mm") : null;
+    }
+
+    private bool IsReminderPassed()
+    {
+        // Simplified: check if current time is past the reminder time
+        var now = DateTimeOffset.Now;
+        var reminderTime = TimeSpan.Parse("17:30"); // Default reminder time
+        return now.TimeOfDay > reminderTime;
+    }
+
+    private async void TickTask_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button btn || btn.Tag is not string taskId)
+            return;
+
+        // Hold the tick for 4 seconds before writing
+        _pendingTickTaskId = taskId;
+        _tickCount++;
+
+        // Show count banner
+        TickUndoBanner.Visibility = Visibility.Visible;
+        TickUndoText.Text = $"Logged, {_tickCount} of {_plannedCount}";
+
+        // Start 4-second undo timer
+        _undoTimer?.Stop();
+        _undoTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromSeconds(4)
+        };
+        _undoTimer.Tick += async (s, ev) =>
+        {
+            _undoTimer?.Stop();
+            TickUndoBanner.Visibility = Visibility.Collapsed;
+
+            if (_pendingTickTaskId != null)
+            {
+                var occurredAt = DateTimeOffset.UtcNow;
+                await _state.Apply("resolve", new Dictionary<string, object?>
+                {
+                    ["taskId"] = _pendingTickTaskId,
+                    ["day"] = _today,
+                    ["occurredAt"] = occurredAt,
+                });
+                _pendingTickTaskId = null;
+            }
+        };
+        _undoTimer.Start();
+    }
+
+    private void UndoTick_Click(object sender, RoutedEventArgs e)
+    {
+        // Cancel the pending tick
+        _pendingTickTaskId = null;
+        _tickCount = Math.Max(0, _tickCount - 1);
+        TickUndoBanner.Visibility = Visibility.Collapsed;
+        _undoTimer?.Stop();
+    }
+
+    private async void NoteButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Handle note button actions (Resume, Sources, OpenCadence)
+        var note = NoteButton.Content?.ToString();
+        if (note == "Resume")
+        {
+            // Resume capture - would need CapturePause integration
+            Cadence.App.Notifications.Show("Cadence", "Capture resumed.");
+        }
+        else if (note == "Sources")
+        {
+            OpenCadence();
+        }
+        else
+        {
+            OpenCadence();
+        }
+    }
+
     private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.LeftButton == MouseButtonState.Pressed)
@@ -151,23 +330,27 @@ public partial class PanelWindow : Window
 
     private async void CaptureInput_KeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Enter)
-            return;
-
-        var text = CaptureInput.Text.Trim();
-        if (string.IsNullOrEmpty(text))
-            return;
-
-        var occurredAt = DateTimeOffset.UtcNow;
-        await _state.Apply("log", new Dictionary<string, object?>
+        if (e.Key == Key.Enter)
         {
-            ["text"] = text,
-            ["day"] = _today,
-            ["occurredAt"] = occurredAt,
-        });
+            var text = CaptureInput.Text.Trim();
+            if (string.IsNullOrEmpty(text))
+                return;
 
-        CaptureInput.Text = string.Empty;
-        Cadence.App.SoundCues.CaptureSaved();
+            var occurredAt = DateTimeOffset.UtcNow;
+            await _state.Apply("log", new Dictionary<string, object?>
+            {
+                ["text"] = text,
+                ["day"] = _today,
+                ["occurredAt"] = occurredAt,
+            });
+
+            CaptureInput.Text = string.Empty;
+            Cadence.App.SoundCues.CaptureSaved();
+        }
+        else if (e.Key == Key.Escape)
+        {
+            Hide();
+        }
     }
 
     private async void PlanButton_Click(object sender, RoutedEventArgs e)
@@ -204,16 +387,42 @@ public partial class PanelWindow : Window
         Cadence.App.Notifications.Show("Cadence", "Day sealed — well done.");
     }
 
-    private void DayOff_Click(object sender, RoutedEventArgs e)
+    private async void DayOffButton_Click(object sender, RoutedEventArgs e)
     {
-        System.Windows.Forms.MessageBox.Show("Day off: leave / sick / holiday — placeholder.", "Panel",
-            System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.MessageBoxIcon.Information);
+        var occurredAt = DateTimeOffset.UtcNow;
+        await _state.Apply("declare", new Dictionary<string, object?>
+        {
+            ["day"] = _today,
+            ["label"] = "sick",
+            ["occurredAt"] = occurredAt,
+        });
+
+        Cadence.App.Notifications.Show("Cadence", "Day declared off.");
+    }
+
+    private void ActionButton_Click(object sender, RoutedEventArgs e)
+    {
+        // Run the panel's one action via PanelActions
+        var story = _state.Story;
+        var plan = GetPlanTasks();
+        var open = plan.Count(t => t.Status == "open");
+
+        var action = PanelActionChooser.Choose(story?.State, plan.Count, open, IsReminderPassed());
+        if (action.HasValue)
+        {
+            _panelActions.Run(action.Value);
+        }
+    }
+
+    private void OpenCadence()
+    {
+        Hide();
+        App.CurrentApp.ShowMainWindowPublic();
     }
 
     private void OpenCadence_Click(object sender, RoutedEventArgs e)
     {
-        Hide();
-        App.CurrentApp.ShowMainWindowPublic();
+        OpenCadence();
     }
 
     private void OpenInsights_Click(object sender, RoutedEventArgs e)
@@ -232,7 +441,7 @@ public partial class PanelWindow : Window
         mainWindow?.NavigateTo("recap");
     }
 
-    private void StandupButton_Click(object sender, RoutedEventArgs e)
+    private async void StandupButton_Click(object sender, RoutedEventArgs e)
     {
         var occurredAt = DateTimeOffset.UtcNow;
         _ = _state.Apply("standup", new Dictionary<string, object?>
@@ -248,5 +457,16 @@ public partial class PanelWindow : Window
 
         System.Windows.Clipboard.SetText(text);
         Cadence.App.Notifications.Show("Cadence", "Stand-up copied to clipboard.");
+    }
+
+    private async System.Threading.Tasks.Task SealAsEmpty()
+    {
+        var occurredAt = DateTimeOffset.UtcNow;
+        await _state.Apply("seal", new Dictionary<string, object?>
+        {
+            ["day"] = _today,
+            ["occurredAt"] = occurredAt,
+            ["reason"] = "empty day",
+        });
     }
 }

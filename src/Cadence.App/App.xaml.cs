@@ -6,6 +6,8 @@ using System.Threading;
 using System.Windows;
 using Application = System.Windows.Application;
 using Cadence.Core;
+using Cadence.Core.Day;
+using DayState = Cadence.Core.Day.DayStory.DayState;
 using Cadence.Core.Store;
 using Cadence.Core.Time;
 using Cadence.App.State;
@@ -69,13 +71,16 @@ public partial class App : Application
         _statusItem.OpenMainWindowRequested += OnOpenMainWindow;
         _statusItem.OpenSettingsRequested += OnOpenSettings;
         _statusItem.ExitRequested += OnExit;
+        _statusItem.OpenInsightsRequested += OnOpenInsights;
+        _statusItem.OpenRecapRequested += OnOpenRecap;
+        _statusItem.DayOffSelected += OnDayOffSelected;
         _statusItem.Create();
 
         _captureController = new CaptureController(IntPtr.Zero);
         _captureController.HotkeyPressed += OnCaptureHotkey;
 
         _panelController = new PanelController(_appState);
-        _panelController.PanelOpened += () => _statusItem?.ShowBalloonTip("Cadence", "Panel opened");
+        _panelController.PanelOpened += () => _statusItem?.ShowBalloonTip("Cadence", "Panel opened", 5000);
 
         // Register for startup
         StartupManager.Register();
@@ -125,6 +130,42 @@ public partial class App : Application
     private void OnExit()
     {
         ShutdownApp();
+    }
+
+    private void OnOpenInsights()
+    {
+        ShowMainWindow();
+        if (_mainWindow != null)
+            _mainWindow.NavigateTo("insights");
+    }
+
+    private void OnOpenRecap()
+    {
+        ShowMainWindow();
+        if (_mainWindow != null)
+            _mainWindow.NavigateTo("recap");
+    }
+
+    private void OnDayOffSelected(DayState state)
+    {
+        var label = state switch
+        {
+            DayState.Leave => "leave",
+            DayState.Sick => "sick",
+            DayState.Holiday => "holiday",
+            DayState.Weekend => "weekend",
+            _ => "sick",
+        };
+        var today = Cadence.Core.Time.LocalDate.TodayIn(TimeZoneInfo.Local);
+        var occurredAt = DateTimeOffset.UtcNow;
+        var store = _appState!.Store;
+        var writer = _appState.Writer;
+        _ = writer.Apply("declare", new Dictionary<string, object?>
+        {
+            ["day"] = today,
+            ["label"] = label,
+            ["occurredAt"] = occurredAt,
+        });
     }
 
     private void ShowMainWindow()
