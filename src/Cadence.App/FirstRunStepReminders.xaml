@@ -25,10 +25,9 @@
                        Style="{StaticResource TypeLabel}"
                        Foreground="{StaticResource ColorInk2}"
                        Margin="{StaticResource ThicknessL0T0R0B8}" />
-            <TextBox x:Name="ReminderTime" Text="17:30" Width="{StaticResource SizeTextFieldWidth}"
+            <TextBox x:Name="ReminderTime" Text="17:30" Width="200"
                      Margin="{StaticResource ThicknessL0T0R0B24}" />
             <Button Content="Next →"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorAccent}"
                     Background="Transparent"
                     BorderThickness="0"

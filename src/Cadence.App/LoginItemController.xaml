@@ -25,7 +25,6 @@
                       Margin="{StaticResource ThicknessL0T0R0B24}" />
 
             <Button Content="Close"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorInk2}"
                     Background="Transparent"
                     BorderThickness="0"

@@ -21,6 +21,10 @@
     <SolidColorBrush x:Key="ColorBrand" Color="#FF7A4D" />
     <SolidColorBrush x:Key="ColorOnBrand" Color="#2A0E04" />
 
+    <!-- Accent (app-wide, matches App.xaml fallback keys) -->
+    <SolidColorBrush x:Key="ColorAccent" Color="#0A84FF" />
+    <SolidColorBrush x:Key="ColorAccentSecondary" Color="#32D74B" />
+
     <!-- Focus -->
     <SolidColorBrush x:Key="ColorFocus" Color="#8CB2FF" />
 

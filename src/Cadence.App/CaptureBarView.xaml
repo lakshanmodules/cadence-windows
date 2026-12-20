@@ -21,7 +21,6 @@
                        Margin="{StaticResource ThicknessL0T0R0B12}" />
 
             <TextBox x:Name="CaptureInput"
-                     Style="{StaticResource TypeInput}"
                      Foreground="{StaticResource ColorInk}"
                      Background="{StaticResource ColorCanvas}"
                      BorderThickness="0"
@@ -31,7 +30,6 @@
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Content="Dismiss"
-                        Style="{StaticResource TypeComparison}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -40,7 +38,6 @@
                         Cursor="Hand"
                         Click="Dismiss_Click" />
                 <Button Content="Accept"
-                        Style="{StaticResource TypeComparison}"
                         Foreground="{StaticResource ColorFamilyDelivery}"
                         Background="Transparent"
                         BorderThickness="0"

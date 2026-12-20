@@ -36,7 +36,7 @@
                            Style="{StaticResource TypeSentence}"
                            Foreground="{StaticResource ColorInk}"
                            TextWrapping="Wrap"
-                           MaxHeight="{StaticResource SizeControlPrimary}"
+                           MaxHeight="40"
                            Margin="{StaticResource ThicknessL0T0R0B0}" />
 
                 <TextBlock x:Name="DayStatusText" Text="Open"
@@ -51,7 +51,6 @@
                             Background="{StaticResource ColorLine}"
                             Padding="{StaticResource ThicknessS8}">
                         <Button x:Name="BackToTodayButton" Content="Back to today"
-                                Style="{StaticResource TypeLabel}"
                                 Foreground="{StaticResource ColorInk}"
                                 Background="Transparent" BorderThickness="0"
                                 Cursor="Hand" Visibility="Collapsed" />
@@ -61,7 +60,6 @@
                             Padding="{StaticResource ThicknessS8}"
                             Margin="{StaticResource ThicknessL0T6R0B0}">
                         <Button x:Name="ReopenDayButton" Content="Reopen day"
-                                Style="{StaticResource TypeLabel}"
                                 Foreground="{StaticResource ColorInk}"
                                 Background="Transparent" BorderThickness="0"
                                 Cursor="Hand" Visibility="Collapsed" />

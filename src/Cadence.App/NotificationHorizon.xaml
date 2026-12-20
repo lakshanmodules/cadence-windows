@@ -38,7 +38,6 @@
             </StackPanel>
 
             <Button Content="Close"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorInk2}"
                     Background="Transparent"
                     BorderThickness="0"

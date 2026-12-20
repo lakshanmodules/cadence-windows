@@ -35,11 +35,10 @@
                         CornerRadius="{StaticResource Radius20}"
                         Padding="{StaticResource ThicknessL8T4R8B4}">
                     <TextBox x:Name="LogSearch"
-                             Style="{StaticResource TypeInput}"
                              Foreground="{StaticResource ColorInk}"
                              Background="Transparent"
                              BorderThickness="0"
-                             Width="{StaticResource SizeSearchWidth}"
+                             Width="260"
                              Tag="Search titles, tickets and notes"
                              TextChanged="LogSearch_TextChanged" />
                 </Border>
@@ -51,7 +50,6 @@
             <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Horizontal">
                     <Button x:Name="ChipAll" Content="All"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -59,7 +57,6 @@
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipAll_Click" />
                     <Button x:Name="ChipDelivery" Content="Delivery"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -67,7 +64,6 @@
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipDelivery_Click" />
                     <Button x:Name="ChipReviews" Content="Reviews"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -75,18 +71,16 @@
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipReviews_Click" />
                     <Button x:Name="ChipInitiative" Content="Initiative"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
                             Padding="{StaticResource ThicknessL10T6R10B6}"
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipInitiative_Click" />
-                    <Rectangle Width="{StaticResource StrokeHair}" Height="{StaticResource SizeControlSecondary}"
+                    <Rectangle Width="{StaticResource StrokeHair}" Height="32"
                                Fill="{StaticResource ColorLine}"
                                Margin="{StaticResource ThicknessL8T0R0B0}" />
                     <Button x:Name="ChipCollected" Content="Collected"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -94,7 +88,6 @@
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipCollected_Click" />
                     <Button x:Name="ChipSelf" Content="Self"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -102,7 +95,6 @@
                             Margin="{StaticResource ThicknessL0T0R8B0}"
                             Cursor="Hand" Click="ChipSelf_Click" />
                     <Button x:Name="ChipAgent" Content="Agent"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="{StaticResource ColorCard}"
                             BorderThickness="0"
@@ -148,8 +140,8 @@
                                                     <TextBlock Grid.Column="0" Text="{Binding Time}"
                                                                Style="{StaticResource TypeFigure}"
                                                                Foreground="{StaticResource ColorInk3}"
-                                                               Width="{StaticResource SizeTimeColumn}" />
-                                                    <Ellipse Grid.Column="1" Width="{StaticResource SizeDot}" Height="{StaticResource SizeDot}"
+                                                               Width="50" />
+                                                    <Ellipse Grid.Column="1" Width="8" Height="8"
                                                              Fill="{Binding FamilyColor}"
                                                              Margin="{StaticResource ThicknessL0T0R10B0}"
                                                              VerticalAlignment="Center" />

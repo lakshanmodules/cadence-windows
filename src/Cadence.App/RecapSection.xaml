@@ -14,8 +14,8 @@
                         CornerRadius="{StaticResource RadiusControl}"
                         Padding="{StaticResource ThicknessS20}"
                         Margin="{StaticResource ThicknessL0T0R16B16}"
-                        MinWidth="{StaticResource SizeRecapCardMinWidth}"
-                        MaxWidth="{StaticResource SizeRecapCardMaxWidth}">
+                        MinWidth="300"
+                        MaxWidth="340">
                     <StackPanel>
                         <TextBlock Text="{Binding Kicker}"
                                    Style="{StaticResource TypeLabel}"
@@ -35,7 +35,6 @@
                                        TextWrapping="Wrap"
                                        Margin="{StaticResource ThicknessL0T12R0B0}" />
                         <Button Content="Open recap"
-                                Style="{StaticResource TypeComparison}"
                                 Foreground="{Binding WorldInk}"
                                 Background="Transparent"
                                 BorderThickness="0"

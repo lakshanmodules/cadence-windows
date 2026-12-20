@@ -3,10 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:tokens="clr-namespace:Cadence.App.Tokens"
         Title="Cadence"
-        Width="{StaticResource SizeWindowWidth}"
-        Height="{StaticResource SizeWindowHeight}"
-        MinWidth="{StaticResource SizeWindowMinWidth}"
-        MinHeight="{StaticResource SizeWindowMinHeight}"
+        Width="1100"
+        Height="700"
+        MinWidth="900"
+        MinHeight="600"
         Background="{StaticResource PanelBackground}"
         Foreground="{StaticResource TextPrimary}"
         FontFamily="{StaticResource SystemFont}"
@@ -14,7 +14,7 @@
         WindowStartupLocation="CenterScreen">
     <Grid>
         <!-- Sidebar navigation -->
-        <Border Width="{StaticResource SizeSidebarWidth}"
+        <Border Width="240"
                 Background="{StaticResource Surface}"
                 BorderBrush="{StaticResource Border}"
                 BorderThickness="1,0,0,0">
@@ -28,7 +28,7 @@
                 <!-- App header -->
                 <Border Grid.Row="0" Padding="{StaticResource ThicknessL20T20R20B16}">
                     <StackPanel Orientation="Horizontal">
-                        <Ellipse Width="{StaticResource SizeMark}" Height="{StaticResource SizeMark}"
+                        <Ellipse Width="28" Height="28"
                                  Fill="{StaticResource Accent}" Margin="0,0,10,0" />
                         <TextBlock Text="Cadence" Style="{StaticResource TypeHeader}"
                                    Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center" />
@@ -43,7 +43,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Today}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" Foreground="{StaticResource Accent}" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Today}" Margin="0,0,12,0" Foreground="{StaticResource Accent}" />
                             <TextBlock Text="Today" />
                         </StackPanel>
                     </Button>
@@ -53,7 +53,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Log}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Log}" Margin="0,0,12,0" />
                             <TextBlock Text="Log" />
                         </StackPanel>
                     </Button>
@@ -63,7 +63,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Insights}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Insights}" Margin="0,0,12,0" />
                             <TextBlock Text="Insights" />
                         </StackPanel>
                     </Button>
@@ -73,7 +73,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Proof}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Proof}" Margin="0,0,12,0" />
                             <TextBlock Text="Proof" />
                         </StackPanel>
                     </Button>
@@ -83,7 +83,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Recap}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Recap}" Margin="0,0,12,0" />
                             <TextBlock Text="Recap" />
                         </StackPanel>
                     </Button>
@@ -93,7 +93,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextPrimary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Inbox}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Inbox}" Margin="0,0,12,0" />
                             <TextBlock Text="Inbox" />
                         </StackPanel>
                     </Button>
@@ -107,7 +107,7 @@
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
                             Background="Transparent" BorderThickness="0" Foreground="{StaticResource TextSecondary}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Settings}" Style="{StaticResource TypeNav}" Margin="0,0,12,0" />
+                            <TextBlock Text="{x:Static tokens:CadenceSymbols.Settings}" Margin="0,0,12,0" />
                             <TextBlock Text="Settings" />
                         </StackPanel>
                     </Button>

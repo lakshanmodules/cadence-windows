@@ -9,7 +9,7 @@
              FontFamily="{StaticResource TypeFamilySystem}">
     <Grid Margin="{StaticResource ThicknessS24}">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="{StaticResource SizeSettingsNavWidth}" />
+            <ColumnDefinition Width="220" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
@@ -23,7 +23,6 @@
                            Foreground="{StaticResource ColorInk2}"
                            Margin="{StaticResource ThicknessL0T0R0B12}" />
                 <Button x:Name="NavProfile" Content="Profile"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorAccent}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -31,7 +30,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="profile" />
                 <Button x:Name="NavReminders" Content="Reminders"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -39,7 +37,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="reminders" />
                 <Button x:Name="NavTickets" Content="Tickets"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -47,7 +44,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="tickets" />
                 <Button x:Name="NavCollectors" Content="Collectors"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -55,7 +51,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="collectors" />
                 <Button x:Name="NavSounds" Content="Sounds"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -63,7 +58,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="sounds" />
                 <Button x:Name="NavHotkey" Content="Hotkey"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -71,7 +65,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="hotkey" />
                 <Button x:Name="NavBackups" Content="Backups"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -79,7 +72,6 @@
                         HorizontalAlignment="Left" Cursor="Hand"
                         Click="NavButton_Click" Tag="backups" />
                 <Button x:Name="NavAbout" Content="About"
-                        Style="{StaticResource TypeInput}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -107,7 +99,7 @@
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
                         <Border BorderBrush="{StaticResource ColorLine}"
-                                BorderThickness="0,{StaticResource StrokeHair},0,0"
+                                BorderThickness="0,1,0,0"
                                 Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <StackPanel>
                             <TextBlock Text="Notifications"
@@ -121,12 +113,11 @@
                                        Foreground="{StaticResource ColorInk2}"
                                        Margin="{StaticResource ThicknessL0T16R0B4}" />
                             <TextBox Text="ACME-\d{6}"
-                                     Style="{StaticResource TypeInput}"
                                      Foreground="{StaticResource ColorInk}"
                                      Background="{StaticResource ColorCard}"
                                      BorderThickness="0"
                                      Padding="{StaticResource ThicknessL10T8R10B8}"
-                                     Width="{StaticResource SizeTextFieldWidth}" />
+                                     Width="200" />
                         </StackPanel>
                     </StackPanel>
 
@@ -143,7 +134,6 @@
                                    Margin="{StaticResource ThicknessL0T16R0B4}" />
                         <StackPanel Orientation="Horizontal">
                             <Button Content="17:00"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk}"
                                     Background="{StaticResource ColorAccent}"
                                     BorderThickness="0"
@@ -151,7 +141,6 @@
                                     Margin="{StaticResource ThicknessL0T0R8B0}"
                                     Cursor="Hand" />
                             <Button Content="17:30"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="{StaticResource ColorCard}"
                                     BorderThickness="0"
@@ -159,14 +148,12 @@
                                     Margin="{StaticResource ThicknessL0T0R8B0}"
                                     Cursor="Hand" />
                             <Button Content="18:00"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="{StaticResource ColorCard}"
                                     BorderThickness="0"
                                     Padding="{StaticResource ThicknessL10T6R10B6}"
                                     Cursor="Hand" />
                             <Button Content="Add time"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorAccent}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -189,7 +176,6 @@
                                    TextWrapping="Wrap"
                                    Margin="{StaticResource ThicknessL0T0R0B16}" />
                         <Button Content="Back up now"
-                                Style="{StaticResource TypeInput}"
                                 Foreground="{StaticResource ColorInk}"
                                 Background="{StaticResource ColorCard}"
                                 BorderThickness="0"
@@ -198,7 +184,6 @@
                                 Margin="{StaticResource ThicknessL0T0R8B0}"
                                 Click="BackupNow_Click" />
                         <Button Content="Show in folder"
-                                Style="{StaticResource TypeInput}"
                                 Foreground="{StaticResource ColorInk2}"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -207,7 +192,6 @@
                                 Margin="{StaticResource ThicknessL0T0R8B0}"
                                 Click="ShowFolder_Click" />
                         <Button Content="Restore from backup"
-                                Style="{StaticResource TypeInput}"
                                 Foreground="{StaticResource ColorInk2}"
                                 Background="Transparent"
                                 BorderThickness="0"
@@ -235,19 +219,18 @@
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <Border BorderBrush="{StaticResource ColorLine}"
-                                BorderThickness="0,{StaticResource StrokeHair},0,0"
+                                BorderThickness="0,1,0,0"
                                 Margin="{StaticResource ThicknessL0T16R0B0}" />
                         <TextBlock Text="Data location"
                                    Style="{StaticResource TypeLabel}"
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T16R0B4}" />
                         <TextBox Text="%LOCALAPPDATA%\Cadence\cadence.db"
-                                 Style="{StaticResource TypeInput}"
                                  Foreground="{StaticResource ColorInk}"
                                  Background="{StaticResource ColorCard}"
                                  BorderThickness="0"
                                  Padding="{StaticResource ThicknessL10T8R10B8}"
-                                 Width="{StaticResource SizeTextFieldWide}"
+                                 Width="300"
                                  IsReadOnly="True" />
                     </StackPanel>
                 </StackPanel>

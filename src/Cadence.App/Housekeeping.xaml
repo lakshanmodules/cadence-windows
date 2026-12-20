@@ -26,7 +26,6 @@
                        Margin="{StaticResource ThicknessL0T0R0B24}" />
 
             <Button Content="Run collectors now"
-                    Style="{StaticResource TypeComparison}"
                         Foreground="{StaticResource ColorAccent}"
                         Background="Transparent"
                         BorderThickness="0"
@@ -36,7 +35,6 @@
                         Margin="{StaticResource ThicknessL0T0R0B16}" />
 
             <Button Content="Close"
-                    Style="{StaticResource TypeComparison}"
                         Foreground="{StaticResource ColorInk2}"
                         Background="Transparent"
                         BorderThickness="0"

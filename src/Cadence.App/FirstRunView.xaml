@@ -35,7 +35,6 @@
                        Foreground="{StaticResource ColorInk3}"
                        Margin="{StaticResource ThicknessL0T12R0B0}" />
             <Button Content="Next →"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorAccent}"
                     Background="Transparent"
                     BorderThickness="0"

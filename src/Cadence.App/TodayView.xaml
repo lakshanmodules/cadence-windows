@@ -49,7 +49,7 @@
                                Style="{StaticResource TypeSentence}"
                                Foreground="{StaticResource ColorInk}"
                                TextWrapping="Wrap"
-                               MaxHeight="{StaticResource SizeControlPrimary}"
+                               MaxHeight="40"
                                Margin="{StaticResource ThicknessL0T0R0B0}" />
                     <!-- Day status (sealed / open) -->
                     <TextBlock x:Name="DayStatusText" Text="Open"
@@ -65,7 +65,6 @@
                                 Background="{StaticResource ColorLine}"
                                 Padding="{StaticResource ThicknessS8}">
                             <Button x:Name="BackToTodayButton" Content="Back to today"
-                                    Style="{StaticResource TypeLabel}"
                                     Foreground="{StaticResource ColorInk}"
                                     Background="Transparent" BorderThickness="0"
                                     Cursor="Hand" Visibility="Collapsed"
@@ -76,7 +75,6 @@
                                 Padding="{StaticResource ThicknessS8}"
                                 Margin="{StaticResource ThicknessL0T6R0B0}">
                             <Button x:Name="ReopenDayButton" Content="Reopen day"
-                                    Style="{StaticResource TypeLabel}"
                                     Foreground="{StaticResource ColorInk}"
                                     Background="Transparent" BorderThickness="0"
                                     Cursor="Hand" Visibility="Collapsed"
@@ -90,7 +88,7 @@
         <!-- Divider -->
         <Border Grid.Row="1"
                 BorderBrush="{StaticResource ColorLine}"
-                BorderThickness="{StaticResource StrokeHair}" />
+                BorderThickness="1" />
 
         <!-- Content: cards grid -->
         <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto"
@@ -115,7 +113,6 @@
                                    Margin="{StaticResource ThicknessL0T4R0B0}" />
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource ThicknessL0T12R0B0}">
                             <Button x:Name="WrapUpYesterdayButton" Content="Wrap up Wednesday"
-                                    Style="{StaticResource TypeLabel}"
                                     Foreground="{StaticResource ColorAccent}"
                                     Background="Transparent" BorderThickness="0"
                                     Padding="{StaticResource ThicknessS0}" Cursor="Hand" />
@@ -217,7 +214,7 @@
                                                 <TextBlock Grid.Column="2" Text="{Binding Reason}"
                                                            Style="{StaticResource TypeComparison}"
                                                            Foreground="{StaticResource ColorInk3}" />
-                                                <Ellipse Grid.Column="3" Width="{StaticResource SizePebble}" Height="{StaticResource SizePebble}"
+                                                <Ellipse Grid.Column="3" Width="10" Height="10"
                                                          Fill="{Binding PebbleColor}" Margin="{StaticResource ThicknessL8T0R0B0}" />
                                             </Grid>
                                         </Border>
@@ -270,7 +267,7 @@
                             <TextBlock x:Name="DeliverySentence"
                                        Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
-                                       TextWrapping="Wrap" MaxHeight="{StaticResource SizeControlSecondary}" />
+                                       TextWrapping="Wrap" MaxHeight="32" />
                         </StackPanel>
                     </Border>
 
@@ -290,7 +287,7 @@
                                        Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
-                                       MaxHeight="{StaticResource SizeControlSecondary}" />
+                                       MaxHeight="32" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -319,7 +316,7 @@
                                        Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
-                                       MaxHeight="{StaticResource SizeControlSecondary}" />
+                                       MaxHeight="32" />
                         </StackPanel>
                     </Border>
 
@@ -339,7 +336,7 @@
                                        Style="{StaticResource TypeComparison}"
                                        Foreground="{StaticResource ColorInk2}"
                                        TextWrapping="Wrap"
-                                       MaxHeight="{StaticResource SizeControlSecondary}" />
+                                       MaxHeight="32" />
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -359,7 +356,6 @@
                                        Style="{StaticResource TypeLabel}"
                                        Foreground="{StaticResource ColorInk2}" />
                             <Button Grid.Column="1" Content="See everything"
-                                    Style="{StaticResource TypeLabel}"
                                     Foreground="{StaticResource ColorAccent}"
                                     Background="Transparent" BorderThickness="0"
                                     Padding="{StaticResource ThicknessS0}" Cursor="Hand"
@@ -375,7 +371,7 @@
                                                 <ColumnDefinition Width="*" />
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
-                                            <Ellipse Grid.Column="0" Width="{StaticResource SizeDot}" Height="{StaticResource SizeDot}"
+                                            <Ellipse Grid.Column="0" Width="8" Height="8"
                                                      Fill="{Binding FamilyColor}"
                                                      Margin="{StaticResource ThicknessL0T4R8B0}" />
                                             <TextBlock Grid.Column="1" Text="{Binding Title}"
@@ -404,19 +400,16 @@
                             Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal">
                         <Button x:Name="PlanYourDayButton" Content="Plan your day"
-                                Style="{StaticResource TypeLabel}"
                                 Foreground="{StaticResource ColorInk}"
                                 Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}"
                                 Cursor="Hand" Margin="{StaticResource ThicknessL0T0R12B0}"
                                 Click="PlanYourDayButton_Click" />
                         <Button x:Name="WrapUpButton" Content="Wrap up"
-                                Style="{StaticResource TypeLabel}"
                                 Foreground="{StaticResource ColorAccent}"
                                 Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}"
                                 Cursor="Hand" Margin="{StaticResource ThicknessL0T0R12B0}"
                                 Click="WrapUpButton_Click" />
                         <Button x:Name="NotWorkingButton" Content="Not working today"
-                                Style="{StaticResource TypeLabel}"
                                 Foreground="{StaticResource ColorInk2}"
                                 Background="Transparent" BorderThickness="0" Padding="{StaticResource ThicknessS0}"
                                 Cursor="Hand"

@@ -7,7 +7,7 @@
              d:DesignWidth="200" d:DesignHeight="400"
              Background="{StaticResource ColorCanvas}"
              FontFamily="{StaticResource TypeFamilySystem}">
-    <Border Background="{StaticResource ColorSurface}"
+    <Border Background="{StaticResource ColorCard}"
             CornerRadius="{StaticResource RadiusControl}">
         <StackPanel Margin="{StaticResource ThicknessS16}">
             <TextBlock Text="Days"

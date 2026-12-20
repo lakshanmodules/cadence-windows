@@ -24,7 +24,6 @@
             <CheckBox Content="Connect GitHub" Margin="{StaticResource ThicknessL0T0R0B12}" />
             <CheckBox Content="Connect Claude Code transcripts" Margin="{StaticResource ThicknessL0T0R0B12}" />
             <Button Content="Finish setup"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorAccentSecondary}"
                     Background="Transparent"
                     BorderThickness="0"

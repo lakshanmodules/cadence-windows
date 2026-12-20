@@ -31,7 +31,6 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
             <Button Content="Next →"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorAccent}"
                     Background="Transparent"
                     BorderThickness="0"

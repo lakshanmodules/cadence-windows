@@ -20,7 +20,7 @@
                            Foreground="{StaticResource ColorInk}"
                            Margin="{StaticResource ThicknessL0T4R0B0}" />
                 <Border BorderBrush="{StaticResource ColorLine}"
-                        BorderThickness="0,{StaticResource StrokeHair},0,0"
+                        BorderThickness="0,1,0,0"
                         Margin="{StaticResource ThicknessL0T16R0B0}" />
             </StackPanel>
 
@@ -31,21 +31,18 @@
                     Margin="{StaticResource ThicknessL0T0R0B16}">
                 <StackPanel Orientation="Horizontal">
                     <Button x:Name="RangeWeek" Content="Week"
-                            Style="{StaticResource TypeInput}"
                             Foreground="{StaticResource ColorInk}"
                             Background="{StaticResource ColorAccent}"
                             BorderThickness="0"
                             Padding="{StaticResource ThicknessL12T6R12B6}"
                             Cursor="Hand" Click="RangeWeek_Click" />
                     <Button x:Name="RangeMonth" Content="Month"
-                            Style="{StaticResource TypeInput}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="Transparent"
                             BorderThickness="0"
                             Padding="{StaticResource ThicknessL12T6R12B6}"
                             Cursor="Hand" Click="RangeMonth_Click" />
                     <Button x:Name="RangeCycle" Content="Cycle"
-                            Style="{StaticResource TypeInput}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="Transparent"
                             BorderThickness="0"

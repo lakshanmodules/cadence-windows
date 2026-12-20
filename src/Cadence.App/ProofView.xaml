@@ -25,7 +25,6 @@
                                Style="{StaticResource TypeLabel}"
                                Foreground="{StaticResource ColorInk2}" />
                     <Button Grid.Column="1" Content="Check a file"
-                            Style="{StaticResource TypeComparison}"
                             Foreground="{StaticResource ColorInk2}"
                             Background="Transparent"
                             BorderThickness="0"
@@ -79,14 +78,12 @@
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <StackPanel Orientation="Horizontal" Margin="{StaticResource ThicknessL0T12R0B0}">
                             <Button Content="This week"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorAccent}"
                                     Background="Transparent"
                                     BorderThickness="0"
                                     Padding="{StaticResource ThicknessS0}"
                                     Cursor="Hand" />
                             <Button Content="Month"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -94,7 +91,6 @@
                                     Margin="{StaticResource ThicknessL8T0R0B0}"
                                     Cursor="Hand" />
                             <Button Content="Cycle"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -131,7 +127,6 @@
                                 Background="{StaticResource ColorAccent}"
                                 Padding="0">
                             <Button x:Name="ExportButton" Content="Export and verify"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -196,7 +191,6 @@
                                    Foreground="{StaticResource ColorInk2}"
                                    Margin="{StaticResource ThicknessL0T8R0B0}" />
                         <Button Content="See approved sources"
-                                Style="{StaticResource TypeComparison}"
                                 Foreground="{StaticResource ColorAccent}"
                                 Background="Transparent"
                                 BorderThickness="0"

@@ -21,7 +21,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Ellipse Grid.Column="0" Width="{StaticResource SizePebble}" Height="{StaticResource SizePebble}"
+                        <Ellipse Grid.Column="0" Width="10" Height="10"
                                  Fill="{Binding FamilyColor}"
                                  Margin="{StaticResource ThicknessL0T2R12B0}"
                                  VerticalAlignment="Center" />
@@ -40,7 +40,6 @@
                                    Margin="{StaticResource ThicknessL0T0R8B0}" />
                         <StackPanel Grid.Column="3" Orientation="Horizontal">
                             <Button Content="Edit"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorAccent}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -48,7 +47,6 @@
                                     Margin="{StaticResource ThicknessL0T0R6B0}"
                                     Cursor="Hand" />
                             <Button Content="Dismiss"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorInk2}"
                                     Background="Transparent"
                                     BorderThickness="0"
@@ -56,7 +54,6 @@
                                     Margin="{StaticResource ThicknessL0T0R6B0}"
                                     Cursor="Hand" />
                             <Button Content="Accept"
-                                    Style="{StaticResource TypeComparison}"
                                     Foreground="{StaticResource ColorFamilyDelivery}"
                                     Background="Transparent"
                                     BorderThickness="0"

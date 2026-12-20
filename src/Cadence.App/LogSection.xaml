@@ -35,8 +35,8 @@
                                             <TextBlock Grid.Column="0" Text="{Binding Time}"
                                                        Style="{StaticResource TypeFigure}"
                                                        Foreground="{StaticResource ColorInk3}"
-                                                       Width="{StaticResource SizeTimeColumn}" />
-                                            <Ellipse Grid.Column="1" Width="{StaticResource SizeDot}" Height="{StaticResource SizeDot}"
+                                                       Width="50" />
+                                            <Ellipse Grid.Column="1" Width="8" Height="8"
                                                      Fill="{Binding FamilyColor}"
                                                      Margin="{StaticResource ThicknessL0T0R8B0}"
                                                        VerticalAlignment="Center" />

@@ -36,9 +36,12 @@
     <Thickness x:Key="ThicknessL0T0R0B4">0,0,0,4</Thickness>
     <Thickness x:Key="ThicknessL0T8R0B0">0,8,0,0</Thickness>
     <Thickness x:Key="ThicknessL0T0R0B16">0,0,0,16</Thickness>
+    <Thickness x:Key="ThicknessL0T0R0B12">0,0,0,12</Thickness>
+    <Thickness x:Key="ThicknessL0T24R0B0">0,24,0,0</Thickness>
     <Thickness x:Key="ThicknessL0T0R12B0">0,0,12,0</Thickness>
     <Thickness x:Key="ThicknessL0T0R0B8">0,0,0,8</Thickness>
     <Thickness x:Key="ThicknessL0T4R0B0">0,4,0,0</Thickness>
+    <Thickness x:Key="ThicknessL0T8R0B8">0,8,8,8</Thickness>
     <Thickness x:Key="ThicknessL0T12R0B0">0,12,0,0</Thickness>
     <Thickness x:Key="ThicknessL16T0R0B0">16,0,0,0</Thickness>
     <Thickness x:Key="ThicknessL24T24R24B24">24,24,24,24</Thickness>
@@ -71,7 +74,6 @@
     <Thickness x:Key="ThicknessL0T0R12B12">0,0,12,12</Thickness>
     <Thickness x:Key="ThicknessL0T0R0B24">0,0,0,24</Thickness>
     <Thickness x:Key="ThicknessL12T8R12B8">12,8,12,8</Thickness>
-    <Thickness x:Key="ThicknessL16T12R16B12">16,12,16,12</Thickness>
     <Thickness x:Key="ThicknessL20T20R20B16">20,20,20,16</Thickness>
 
     <!-- Corner radii -->
@@ -129,21 +131,16 @@
     <sys:Double x:Key="SlotNumber">48</sys:Double>
     <sys:Double x:Key="SlotComparison">16</sys:Double>
 
-    <!-- Layout -->
-    <sys:Double x:Key="SizePanelWidth">340</sys:Double>
-    <sys:Double x:Key="SizeSheetWidth">540</sys:Double>
-    <sys:Double x:Key="SizePanelTempo">44</sys:Double>
-    <sys:Double x:Key="SizeCompactWidth">480</sys:Double>
-    <sys:Double x:Key="SizeWindowPanelWidth">360</sys:Double>
-    <sys:Double x:Key="SizeWindowPanelHeight">520</sys:Double>
-    <sys:Double x:Key="SizeStoryWidth">600</sys:Double>
-    <sys:Double x:Key="SizeStoryHeight">400</sys:Double>
-    <sys:Double x:Key="SizeRecapCardMinWidth">300</sys:Double>
-    <sys:Double x:Key="SizeRecapCardMaxWidth">340</sys:Double>
-    <sys:Double x:Key="SizeSettingsNavWidth">220</sys:Double>
-    <sys:Double x:Key="SizeTextFieldWidth">200</sys:Double>
-    <sys:Double x:Key="SizeTextFieldWide">300</sys:Double>
-
     <!-- Stroke -->
     <sys:Double x:Key="StrokeHair">1</sys:Double>
+    <Thickness x:Key="ThicknessL0T0R0B0">0,0,0,0</Thickness>
+    <Thickness x:Key="ThicknessL0T0R0B6">0,0,0,6</Thickness>
+    <Thickness x:Key="ThicknessL0T0R12B4">0,0,12,4</Thickness>
+    <Thickness x:Key="ThicknessL0T0R16B16">0,0,16,16</Thickness>
+    <Thickness x:Key="ThicknessL0T16R0B4">0,16,0,4</Thickness>
+    <Thickness x:Key="ThicknessL0T16R0B8">0,16,0,8</Thickness>
+    <Thickness x:Key="ThicknessL0T6R0B0">0,6,0,0</Thickness>
+    <Thickness x:Key="ThicknessL12T0R0B0">12,0,0,0</Thickness>
+    <Thickness x:Key="ThicknessL12T0R0B12">12,0,0,12</Thickness>
+    <Thickness x:Key="ThicknessL12T10R12B10">12,10,12,10</Thickness>
 </ResourceDictionary>

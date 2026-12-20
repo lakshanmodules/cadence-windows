@@ -28,7 +28,6 @@
             <ComboBox x:Name="TimezoneCombo" Width="300"
                       Margin="{StaticResource ThicknessL0T0R0B24}" />
             <Button Content="Next →"
-                    Style="{StaticResource TypeComparison}"
                     Foreground="{StaticResource ColorAccent}"
                     Background="Transparent"
                     BorderThickness="0"
