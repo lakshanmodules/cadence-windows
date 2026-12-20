@@ -15,7 +15,6 @@ namespace Cadence.Core.Spool;
 public sealed class HookSpool : IDisposable
 {
     private readonly string _spoolDir;
-    private bool _disposed;
 
     public HookSpool(string spoolDir)
     {
@@ -89,7 +88,6 @@ public sealed class HookSpool : IDisposable
 public sealed class SpoolBacklog : IDisposable
 {
     private readonly string _jobsDir;
-    private bool _disposed;
 
     public SpoolBacklog(string jobsDir)
     {
@@ -150,7 +148,6 @@ public sealed class SpoolDrain : IDisposable
 {
     private readonly HookSpool _spool;
     private readonly StoreDb _store;
-    private bool _disposed;
 
     public SpoolDrain(HookSpool spool, StoreDb store)
     {

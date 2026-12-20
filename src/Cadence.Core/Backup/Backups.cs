@@ -288,7 +288,10 @@ public sealed class Backups
                 catch { /* read-only copy, checkpoint not needed */ }
 
                 cmd.CommandText = "PRAGMA integrity_check";
-                var integrity = (string)cmd.ExecuteScalar() ?? "no result";
+                var integrityObj = cmd.ExecuteScalar();
+                var integrity = integrityObj == null || integrityObj == DBNull.Value
+                    ? "no result"
+                    : integrityObj.ToString() ?? "no result";
                 if (integrity != "ok")
                     check.Problems.Add("integrity_check: " + integrity);
 

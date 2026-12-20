@@ -101,7 +101,8 @@ public class Program
                     tags = candidate.Tags,
                     origin = "self",
                 }),
-                kind: EntryKind.Activity);
+                kind: kind,
+                origin: origin);
 
             if (json)
             {

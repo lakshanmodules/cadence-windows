@@ -56,10 +56,10 @@ public class CanonicalJsonTests
             ["b"] = 2,
         };
         var result = CanonicalJson.Serialize(obj);
-        Assert.False(result.Contains(" "));
-        Assert.False(result.Contains("\n"));
-        Assert.False(result.Contains("\t"));
-        Assert.False(result.Contains("\r"));
+        Assert.DoesNotContain(" ", result);
+        Assert.DoesNotContain("\n", result);
+        Assert.DoesNotContain("\t", result);
+        Assert.DoesNotContain("\r", result);
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public class CanonicalJsonTests
         var json = CanonicalJson.Serialize(obj);
         var back = CanonicalJson.Deserialize<Dictionary<string, object?>>(json);
         Assert.Equal("two", back!["alpha"]!.ToString());
-        Assert.Equal(true, ((JsonElement)back!["mid"]!).GetBoolean());
+        Assert.True(((JsonElement)back!["mid"]!).GetBoolean());
         Assert.Equal(1, ((JsonElement)back!["zebra"]!).GetInt32());
     }
 
@@ -151,5 +151,43 @@ public class CanonicalJsonTests
         var first = CanonicalJson.Serialize(obj);
         var second = CanonicalJson.Serialize(CanonicalJson.Deserialize<Dictionary<string, object?>>(first));
         Assert.Equal(first, second);
+    }
+
+    [Fact]
+    public void SerializesNestedArraysAndMixedTypes()
+    {
+        var obj = new Dictionary<string, object?>
+        {
+            ["mixed"] = new List<object?> { 1, "two", true, null, new Dictionary<string, object?> { ["nested"] = 3.5 } },
+            ["empty_array"] = new List<object?>(),
+            ["empty_object"] = new Dictionary<string, object?>(),
+        };
+        var result = CanonicalJson.Serialize(obj);
+        Assert.Equal("{\"empty_array\":[],\"empty_object\":{},\"mixed\":[1,\"two\",true,null,{\"nested\":3.5}]}", result);
+    }
+
+    [Fact]
+    public void SerializesFloatingPointMinimally()
+    {
+        var obj = new Dictionary<string, object?>
+        {
+            ["pi"] = 3.14,
+            ["zero"] = 0.0,
+            ["neg"] = -2.5,
+        };
+        var result = CanonicalJson.Serialize(obj);
+        Assert.Equal("{\"neg\":-2.5,\"pi\":3.14,\"zero\":0}", result);
+    }
+
+    [Fact]
+    public void SerializesLongAndUlongValues()
+    {
+        var obj = new Dictionary<string, object?>
+        {
+            ["long_val"] = 123456789012345L,
+            ["ulong_val"] = 18446744073709551615UL,
+        };
+        var result = CanonicalJson.Serialize(obj);
+        Assert.Equal("{\"long_val\":123456789012345,\"ulong_val\":18446744073709551615}", result);
     }
 }

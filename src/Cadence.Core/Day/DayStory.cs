@@ -186,7 +186,7 @@ public sealed class DayStory
         var usual = d.UsualByNow.HasValue
             ? $"usually {d.UsualByNow.Value.Low} to {d.UsualByNow.Value.High} by now"
             : "";
-        static string? Join(params string?[] parts) => string.Join(" ", parts.Where(p => p != null));
+        static string Join(params string?[] parts) => string.Join(" ", parts.Where(p => p != null));
 
         switch (state)
         {

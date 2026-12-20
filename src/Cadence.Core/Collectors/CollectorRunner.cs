@@ -42,7 +42,6 @@ public sealed class CollectorRunner : IDisposable
 {
     private readonly StoreDb _store;
     private readonly List<ICollector> _collectors;
-    private bool _disposed;
 
     public CollectorRunner(StoreDb store, IEnumerable<ICollector> collectors)
     {

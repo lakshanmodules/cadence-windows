@@ -20,7 +20,6 @@ public sealed class PresenceSource : IDisposable
     }
 
     private readonly TimeSpan _idleThreshold;
-    private bool _disposed;
 
     public PresenceSource(TimeSpan? idleThreshold = null)
     {

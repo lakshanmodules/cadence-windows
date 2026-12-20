@@ -71,8 +71,12 @@ public sealed class ProofExport
         {
             var proof = JsonSerializer.Deserialize<ProofFile>(proofJson,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
-            if (proof == null || proof.Entries.Count == 0)
+            if (proof == null)
                 return false;
+
+            // Empty proof is valid (proof of nothing)
+            if (proof.Entries.Count == 0)
+                return true;
 
             // Recompute chain hash
             ulong hash = 0;
