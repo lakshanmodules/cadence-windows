@@ -228,7 +228,10 @@ public class MainScreenLoadTests
         WpfSta.Run(() =>
         {
             WpfSta.EnsureApplication();
-            Assert.NotNull(new PlanSheet());
+            var store = new StoreDb(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"cadence-test-{System.Guid.NewGuid():N}.db"));
+            var writer = new AppWriter(store, "app");
+            var state = new AppState(store, writer);
+            Assert.NotNull(new PlanSheet(state));
         });
     }
 
@@ -238,7 +241,10 @@ public class MainScreenLoadTests
         WpfSta.Run(() =>
         {
             WpfSta.EnsureApplication();
-            Assert.NotNull(new WrapUpSheet());
+            var store = new StoreDb(System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"cadence-test-{System.Guid.NewGuid():N}.db"));
+            var writer = new AppWriter(store, "app");
+            var state = new AppState(store, writer);
+            Assert.NotNull(new WrapUpSheet(state));
         });
     }
 

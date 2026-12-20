@@ -122,8 +122,24 @@
 
     <!-- caption: sfPro, 11, weight 400 -->
     <Style x:Key="TypeCaption" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource TypeFamilySystem}" />
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="FontFamily" Value="{StaticResource TypeFamilySystem}" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="Normal" />
     </Style>
-</ResourceDictionary>
+
+    <!-- chip: button style for pill/chip buttons -->
+    <Style x:Key="TypeChip" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource TypeFamilySystem}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <!-- button: general button style -->
+    <Style x:Key="TypeButton" TargetType="Button">
+    <Setter Property="FontFamily" Value="{StaticResource TypeFamilySystem}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    </ResourceDictionary>
