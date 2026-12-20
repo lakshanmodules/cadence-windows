@@ -144,7 +144,7 @@ public static class DayContextReader
             switch (ev.Type)
             {
                 case "day.sealed":
-                    sealedAt = ev.OccurredAt.ToString("HH:mm");
+                    sealedAt = DateTimeOffset.Parse(ev.At, null, System.Globalization.DateTimeStyles.RoundtripKind).ToString("HH:mm");
                     break;
                 case "plan.committed":
                     committed = true;
@@ -187,7 +187,7 @@ public static class DayContextReader
             {
                 Id = ev.Id.ToString(),
                 Day = targetDay,
-                OccurredAt = ev.OccurredAt,
+                OccurredAt = DateTimeOffset.Parse(ev.At, null, System.Globalization.DateTimeStyles.RoundtripKind),
                 Origin = ev.Origin,
                 Kind = kind,
                 Description = title,

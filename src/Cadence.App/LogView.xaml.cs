@@ -69,7 +69,7 @@ public partial class LogView : UserControl
 
         // Build entry view models from entry.created events
         var entryEvents = events.Where(e => e.Type == "entry.created")
-            .OrderByDescending(e => e.OccurredAt).ToList();
+            .OrderByDescending(e => DateTimeOffset.Parse(e.At)).ToList();
 
         var allEntries = entryEvents.Select(e =>
         {
@@ -84,7 +84,7 @@ public partial class LogView : UserControl
             return new LogEntryViewModel
             {
                 Id = e.Id.ToString(),
-                Time = e.OccurredAt.ToString("HH:mm"),
+                Time = DateTimeOffset.Parse(e.At).ToString("HH:mm"),
                 Title = title,
                 Ticket = ticket,
                 Origin = e.Origin.ToString(),
@@ -115,7 +115,7 @@ public partial class LogView : UserControl
         EmptyNothingMatches.Visibility = (hasAny && !hasShown) ? Visibility.Visible : Visibility.Collapsed;
     }
 
-    private string GetDayForEntry(LogEntryViewModel entry, List<Cadence.Core.LedgerEvent> events)
+    private string GetDayForEntry(LogEntryViewModel entry, List<Cadence.Core.Store.Event> events)
     {
         var ev = events.FirstOrDefault(e => e.Id.ToString() == entry.Id);
         return ev?.Day ?? string.Empty;

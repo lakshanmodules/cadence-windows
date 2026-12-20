@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using Cadence.Core.Store;
+using Event = Cadence.Core.Store.Event;
 
 namespace Cadence.Core.Projections;
 
@@ -25,7 +26,7 @@ public sealed class DayProjection
 
 public sealed class LedgerProjector
 {
-    public List<DayProjection> Project(List<Cadence.Core.LedgerEvent> events)
+    public List<DayProjection> Project(List<Event> events)
     {
         var byDay = events.GroupBy(e => e.Day).ToDictionary(g => g.Key, g => g.ToList());
         var projections = new List<DayProjection>();
@@ -39,6 +40,8 @@ public sealed class LedgerProjector
 
             var sealEvent = dayEvents.LastOrDefault(e => e.PayloadJson.Contains("\"action\":\"seal\"", StringComparison.OrdinalIgnoreCase));
             var status = sealEvent != null ? "sealed" : "open";
+            var lastHash = dayEvents.Last().Hash;
+            var headHash = string.IsNullOrEmpty(lastHash) ? 0UL : ulong.Parse(lastHash, NumberStyles.HexNumber);
 
             projections.Add(new DayProjection
             {
@@ -49,20 +52,20 @@ public sealed class LedgerProjector
                 SlippedCount = slippedCount,
                 DroppedCount = droppedCount,
                 Status = status,
-                HeadHash = dayEvents.Last().EventHash,
+                HeadHash = headHash,
             });
         }
 
         return projections;
     }
 
-    private static bool IsDone(Cadence.Core.LedgerEvent e) =>
+    private static bool IsDone(Event e) =>
         e.PayloadJson.Contains("\"status\":\"done\"", StringComparison.OrdinalIgnoreCase);
 
-    private static bool IsSlipped(Cadence.Core.LedgerEvent e) =>
+    private static bool IsSlipped(Event e) =>
         e.PayloadJson.Contains("\"status\":\"slipped\"", StringComparison.OrdinalIgnoreCase);
 
-    private static bool IsDropped(Cadence.Core.LedgerEvent e) =>
+    private static bool IsDropped(Event e) =>
         e.PayloadJson.Contains("\"status\":\"dropped\"", StringComparison.OrdinalIgnoreCase);
 }
 
@@ -71,7 +74,7 @@ public sealed class LedgerProjector
 /// </summary>
 public static class Rebuild
 {
-    public static List<DayProjection> Run(SQLiteStore store)
+    public static List<DayProjection> Run(Cadence.Core.Store.SQLiteStore store)
     {
         var events = store.ReadLedger();
         var projector = new LedgerProjector();

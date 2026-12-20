@@ -3,6 +3,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using Event = Cadence.Core.Store.Event;
 
 namespace Cadence.Core.Proof;
 
@@ -33,19 +34,19 @@ public sealed class ProofExport
         public string GeneratedAt { get; set; } = DateTimeOffset.UtcNow.ToString("o");
     }
 
-    public string Export(List<Cadence.Core.LedgerEvent> events, string from, string to)
+    public string Export(List<Event> events, string from, string to)
     {
         var proof = new ProofFile
         {
             GenesisHash = events.Count > 0
-                ? Cadence.Core.Hashing.Sha256Hasher.HashToHex(events[0].PrevHash)
+                ? events[0].Prev
                 : "0000000000000000",
         };
 
-        ulong runningHash = events.Count > 0 ? events[0].PrevHash : 0;
+        string runningHash = events.Count > 0 ? events[0].Prev : "0000000000000000";
         foreach (var evt in events)
         {
-            var payload = Cadence.Core.CanonicalJson.Deserialize<JsonElement>(evt.PayloadJson);
+            var payload = CanonicalJson.Deserialize<JsonElement>(evt.PayloadJson);
             proof.Entries.Add(new ProofEntry
             {
                 Day = evt.Day,
@@ -54,10 +55,10 @@ public sealed class ProofExport
                 Payload = payload.GetRawText(),
             });
 
-            runningHash = evt.EventHash;
+            runningHash = evt.Hash;
         }
 
-        proof.ChainHash = Cadence.Core.Hashing.Sha256Hasher.HashToHex(runningHash);
+        proof.ChainHash = runningHash;
         proof.EntryCount = proof.Entries.Count;
 
         var json = JsonSerializer.Serialize(proof, new JsonSerializerOptions { WriteIndented = true });
@@ -72,6 +73,10 @@ public sealed class ProofExport
             var proof = JsonSerializer.Deserialize<ProofFile>(proofJson,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             if (proof == null)
+                return false;
+
+            // Entry count must match the number of entries
+            if (proof.EntryCount != proof.Entries.Count)
                 return false;
 
             // Empty proof is valid (proof of nothing)

@@ -1,11 +1,16 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using Cadence.Core.Hashing;
 using Microsoft.Data.Sqlite;
-using Cadence.Core;
 
 namespace Cadence.Core.Store;
 
 /// <summary>
-/// SQLite store for the Cadence ledger. WAL mode, hash-chained, migrations.
-/// Matches the macOS schema and migration strategy.
+/// SQLite store for the Cadence ledger. One connection per store, WAL mode,
+/// hash-chained, schema v1 applied under BEGIN IMMEDIATE. Matches macOS schema.
 /// </summary>
 public sealed class SQLiteStore : IDisposable
 {
@@ -28,145 +33,171 @@ public sealed class SQLiteStore : IDisposable
         _connection = new SqliteConnection(connectionString);
         _connection.Open();
 
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = "PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;";
-        cmd.ExecuteNonQuery();
-
-        EnsureSchema();
-    }
-
-    private void EnsureSchema()
-    {
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = @"
-CREATE TABLE IF NOT EXISTS schema_version (
-    version INTEGER PRIMARY KEY
-);
-
-CREATE TABLE IF NOT EXISTS ledger (
-    id INTEGER PRIMARY KEY,
-    day TEXT NOT NULL,
-    prev_hash INTEGER NOT NULL,
-    event_hash INTEGER NOT NULL,
-    occurred_at INTEGER NOT NULL,
-    origin INTEGER NOT NULL,
-    kind INTEGER NOT NULL,
-    type TEXT NOT NULL DEFAULT '',
-    payload_json TEXT NOT NULL
-);
-
-CREATE INDEX IF NOT EXISTS idx_ledger_day ON ledger(day);
-CREATE INDEX IF NOT EXISTS idx_ledger_occurred_at ON ledger(occurred_at);
-
-CREATE TABLE IF NOT EXISTS plan_tasks (
-    id TEXT PRIMARY KEY,
-    day TEXT NOT NULL,
-    description TEXT NOT NULL,
-    ticket TEXT,
-    status TEXT NOT NULL DEFAULT 'open',
-    reason TEXT,
-    slip_reason TEXT,
-    created_at INTEGER NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_plan_tasks_day ON plan_tasks(day);
-
-CREATE TABLE IF NOT EXISTS presence_spans (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    day TEXT NOT NULL,
-    started_at INTEGER NOT NULL,
-    ended_at INTEGER NOT NULL,
-    source TEXT NOT NULL DEFAULT ''
-);
-CREATE INDEX IF NOT EXISTS idx_presence_spans_day ON presence_spans(day);
-
-CREATE TABLE IF NOT EXISTS genai_sessions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    day TEXT NOT NULL,
-    session_id TEXT NOT NULL,
-    started_at INTEGER NOT NULL,
-    ended_at INTEGER,
-    model TEXT,
-    cost_usd REAL
-);
-CREATE INDEX IF NOT EXISTS idx_genai_sessions_day ON genai_sessions(day);
-";
-        cmd.ExecuteNonQuery();
-
-        // Insert schema version if empty
-        using var countCmd = _connection.CreateCommand();
-        countCmd.CommandText = "SELECT COUNT(*) FROM schema_version";
-        var count = Convert.ToInt64(countCmd.ExecuteScalar());
-        if (count == 0)
+        using (var cmd = _connection.CreateCommand())
         {
-            using var insert = _connection.CreateCommand();
-            insert.CommandText = "INSERT INTO schema_version (version) VALUES (1)";
-            insert.ExecuteNonQuery();
+            cmd.CommandText =
+                "PRAGMA journal_mode=WAL;" +
+                "PRAGMA foreign_keys=ON;" +
+                "PRAGMA busy_timeout=3000;";
+            cmd.ExecuteNonQuery();
+        }
+
+        // Read user_version; refuse a newer store so we never overwrite a newer schema.
+        int userVersion;
+        using (var cmd = _connection.CreateCommand())
+        {
+            cmd.CommandText = "PRAGMA user_version;";
+            userVersion = Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
+        if (userVersion > Schema.CurrentVersion)
+            throw new InvalidOperationException(
+                $"Store at '{dbPath}' is schema v{userVersion}, which is newer than this build (v{Schema.CurrentVersion}). " +
+                "Upgrade the app to open it.");
+
+        if (userVersion == 0)
+        {
+            // Fresh store: apply schema v1, then mark user_version=1.
+            using (var cmd = _connection.CreateCommand())
+            {
+                cmd.CommandText = "BEGIN IMMEDIATE;";
+                cmd.ExecuteNonQuery();
+            }
+            try
+            {
+                foreach (var sql in Schema.MigrationSql)
+                {
+                    using var cmd = _connection.CreateCommand();
+                    cmd.CommandText = sql;
+                    cmd.ExecuteNonQuery();
+                }
+
+                using var setVersion = _connection.CreateCommand();
+                setVersion.CommandText = "PRAGMA user_version = 1;";
+                setVersion.ExecuteNonQuery();
+
+                using var commit = _connection.CreateCommand();
+                commit.CommandText = "COMMIT;";
+                commit.ExecuteNonQuery();
+            }
+            catch
+            {
+                using var rollback = _connection.CreateCommand();
+                rollback.CommandText = "ROLLBACK;";
+                rollback.ExecuteNonQuery();
+                throw;
+            }
         }
     }
 
-    public ulong AppendLedgerEvent(string day, ulong prevHash, DateTimeOffset occurredAt,
-        EntryOrigin origin, EntryKind kind, string type, string payloadJson)
+    public string AppendEvent(string day, DateTimeOffset occurredAt, Actor actor, string type,
+        string payloadJson, EntryKind kind = EntryKind.Activity, EntryOrigin origin = EntryOrigin.Self)
     {
-        var eventHash = Cadence.Core.Hashing.Sha256Hasher.HashEvent(
-            prevHash, day, occurredAt, origin, kind, payloadJson);
+        var prevHash = GetHeadHash() ?? "";
+        var @event = new Event
+        {
+            Id = Guid.NewGuid().ToString("N"), // ULID string placeholder; replaced by real ULID in phase 2
+            V = 1,
+            At = occurredAt.ToString("o"),
+            Actor = actor,
+            Type = type,
+            Subject = null,
+            Day = day,
+            Kind = kind,
+            Origin = origin,
+            Data = payloadJson,
+            DataDigest = Sha256Hasher.Sha256Hex(payloadJson),
+            Prev = prevHash,
+            Hash = Sha256Hasher.HashEvent(prevHash, day, occurredAt, origin, kind, payloadJson),
+        };
 
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = @"
-INSERT INTO ledger (day, prev_hash, event_hash, occurred_at, origin, kind, type, payload_json)
-VALUES (@day, @prevHash, @eventHash, @occurredAt, @origin, @kind, @type, @payloadJson);
-SELECT last_insert_rowid();";
-        cmd.Parameters.AddWithValue("@day", day);
-        cmd.Parameters.AddWithValue("@prevHash", (long)prevHash);
-        cmd.Parameters.AddWithValue("@eventHash", (long)eventHash);
-        cmd.Parameters.AddWithValue("@occurredAt", occurredAt.ToUnixTimeSeconds());
-        cmd.Parameters.AddWithValue("@origin", (byte)origin);
-        cmd.Parameters.AddWithValue("@kind", (byte)kind);
-        cmd.Parameters.AddWithValue("@type", type);
-        cmd.Parameters.AddWithValue("@payloadJson", payloadJson);
+        using (var cmd = _connection.CreateCommand())
+        {
+            cmd.CommandText = @"
+INSERT INTO events (id, v, at, actor, type, subject, day, kind, origin, data, data_digest, prev, hash)
+VALUES (@id, @v, @at, @actor, @type, @subject, @day, @kind, @origin, @data, @dataDigest, @prev, @hash);";
+            cmd.Parameters.AddWithValue("@id", @event.Id);
+            cmd.Parameters.AddWithValue("@v", @event.V);
+            cmd.Parameters.AddWithValue("@at", @event.At);
+            cmd.Parameters.AddWithValue("@actor", @event.Actor.Id);
+            cmd.Parameters.AddWithValue("@type", @event.Type);
+            cmd.Parameters.AddWithValue("@subject", (object)@event.Subject ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("@day", @event.Day);
+            cmd.Parameters.AddWithValue("@kind", @event.Kind.ToString());
+            cmd.Parameters.AddWithValue("@origin", @event.Origin.ToString());
+            cmd.Parameters.AddWithValue("@data", @event.Data);
+            cmd.Parameters.AddWithValue("@dataDigest", @event.DataDigest);
+            cmd.Parameters.AddWithValue("@prev", @event.Prev);
+            cmd.Parameters.AddWithValue("@hash", @event.Hash);
+            cmd.ExecuteNonQuery();
+        }
 
-        var id = Convert.ToUInt64(cmd.ExecuteScalar());
-        return id;
+        return HashToUlong(@event.Hash).ToString();
     }
 
-    public List<LedgerEvent> ReadLedger(string? day = null)
+    private static string Sha256Hex(string text)
     {
-        var events = new List<LedgerEvent>();
+        var bytes = Encoding.UTF8.GetBytes(text);
+        using var sha = SHA256.Create();
+        var hashBytes = sha.ComputeHash(bytes);
+        return BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// First 8 bytes of a hex hash as ulong — used by callers that still need a numeric id.
+    /// </summary>
+    private static ulong HashToUlong(string hexHash)
+    {
+        var bytes = new byte[8];
+        for (int i = 0; i < 8; i++)
+            bytes[i] = Convert.ToByte(hexHash.Substring(i * 2, 2), 16);
+        return BitConverter.ToUInt64(bytes, 0);
+    }
+
+    public List<Event> ReadLedger(string? day = null)
+    {
+        var events = new List<Event>();
         using var cmd = _connection.CreateCommand();
         if (day is not null)
         {
-            cmd.CommandText = "SELECT id, day, prev_hash, event_hash, occurred_at, origin, kind, type, payload_json FROM ledger WHERE day = @day ORDER BY id";
+            cmd.CommandText = "SELECT seq, id, v, at, actor, type, subject, day, kind, origin, data, data_digest, prev, hash FROM events WHERE day = @day ORDER BY seq";
             cmd.Parameters.AddWithValue("@day", day);
         }
         else
         {
-            cmd.CommandText = "SELECT id, day, prev_hash, event_hash, occurred_at, origin, kind, type, payload_json FROM ledger ORDER BY id";
+            cmd.CommandText = "SELECT seq, id, v, at, actor, type, subject, day, kind, origin, data, data_digest, prev, hash FROM events ORDER BY seq";
         }
 
         using var reader = cmd.ExecuteReader();
         while (reader.Read())
         {
-            events.Add(new LedgerEvent
+            events.Add(new Event
             {
-                Id = (ulong)reader.GetInt64(0),
-                Day = reader.GetString(1),
-                PrevHash = (ulong)reader.GetInt64(2),
-                EventHash = (ulong)reader.GetInt64(3),
-                OccurredAt = DateTimeOffset.FromUnixTimeSeconds(reader.GetInt64(4)),
-                Origin = (EntryOrigin)reader.GetByte(5),
-                Kind = (EntryKind)reader.GetByte(6),
-                Type = reader.GetString(7),
-                PayloadJson = reader.GetString(8),
+                Seq = reader.GetInt64(0),
+                Id = reader.GetString(1),
+                V = reader.GetInt32(2),
+                At = reader.GetString(3),
+                Actor = new Actor { Id = reader.GetString(4) },
+                Type = reader.GetString(5),
+                Subject = reader.IsDBNull(6) ? null : reader.GetString(6),
+                Day = reader.GetString(7),
+                Kind = Enum.Parse<EntryKind>(reader.GetString(8)),
+                Origin = Enum.Parse<EntryOrigin>(reader.GetString(9)),
+                Data = reader.GetString(10),
+                DataDigest = reader.GetString(11),
+                Prev = reader.GetString(12),
+                Hash = reader.GetString(13),
             });
         }
         return events;
     }
 
-    public ulong GetHeadHash()
+    public string? GetHeadHash()
     {
         using var cmd = _connection.CreateCommand();
-        cmd.CommandText = "SELECT event_hash FROM ledger ORDER BY id DESC LIMIT 1";
+        cmd.CommandText = "SELECT hash FROM events ORDER BY seq DESC LIMIT 1";
         var result = cmd.ExecuteScalar();
-        return result == null || result == DBNull.Value ? 0UL : (ulong)(long)result;
+        return result == null || result == DBNull.Value ? null : result.ToString();
     }
 
     public void Dispose()
@@ -189,80 +220,14 @@ SELECT last_insert_rowid();";
         cmd.ExecuteNonQuery();
     }
 
-    /// <summary>
-    /// Query first row, mapping with a reader function.
-    /// </summary>
-    public T? QueryFirst<T>(string sql, Func<SqliteDataReader, T> map)
-    {
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = sql;
-        using var reader = cmd.ExecuteReader();
-        if (reader.Read())
-            return map(reader);
-        return default;
-    }
-
-    /// <summary>
-    /// Verify the hash chain integrity. Returns event count, head hash, and any problems.
-    /// Matches macOS Cadence Backup proof verification.
-    /// </summary>
-    public (long Events, string? Head, List<string> Problems) VerifyChain()
-    {
-        var problems = new List<string>();
-        long events = 0;
-        string? head = null;
-
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = "SELECT id, day, prev_hash, event_hash, occurred_at, origin, kind, payload_json FROM ledger ORDER BY id";
-        using var reader = cmd.ExecuteReader();
-
-        ulong? prevHash = null;
-        while (reader.Read())
-        {
-            events++;
-            var prevHashDb = (ulong)reader.GetInt64(2);
-            var eventHash = (ulong)reader.GetInt64(3);
-
-            if (prevHash.HasValue && prevHashDb != prevHash.Value)
-                problems.Add($"chain broken at event id {reader.GetInt64(0)}: prev_hash {prevHashDb:X} != expected {prevHash.Value:X}");
-
-            prevHash = eventHash;
-            head = eventHash.ToString("X16");
-        }
-
-        return (events, head, problems);
-    }
-
-    /// <summary>
-    /// Query rows with parameters, mapping with a reader function.
-    /// </summary>
-    public List<T> QueryRows<T>(string sql, Func<SqliteDataReader, T> map, params (string Name, object Value)[] parameters)
-    {
-        var results = new List<T>();
-        using var cmd = _connection.CreateCommand();
-        cmd.CommandText = sql;
-        foreach (var (name, value) in parameters)
-            cmd.Parameters.AddWithValue("@" + name, value ?? DBNull.Value);
-        using var reader = cmd.ExecuteReader();
-        while (reader.Read())
-            results.Add(map(reader));
-        return results;
-    }
-
-    /// <summary>
-    /// Count all events in the ledger.
-    /// </summary>
     public long EventCount()
     {
         using var cmd = _connection.CreateCommand();
-        cmd.CommandText = "SELECT COUNT(*) FROM ledger";
+        cmd.CommandText = "SELECT COUNT(*) FROM events";
         var result = cmd.ExecuteScalar();
         return result == null || result == DBNull.Value ? 0 : Convert.ToInt64(result);
     }
 
-    /// <summary>
-    /// Check if a day is sealed.
-    /// </summary>
     public bool IsSealed(string day)
     {
         using var cmd = _connection.CreateCommand();
@@ -270,5 +235,25 @@ SELECT last_insert_rowid();";
         cmd.Parameters.AddWithValue("@day", day);
         var result = cmd.ExecuteScalar();
         return result != null && result != DBNull.Value;
+    }
+
+    public int GetUserVersion()
+    {
+        using var cmd = _connection.CreateCommand();
+        cmd.CommandText = "PRAGMA user_version;";
+        return Convert.ToInt32(cmd.ExecuteScalar());
+    }
+
+    public string DumpSchema()
+    {
+        using var cmd = _connection.CreateCommand();
+        cmd.CommandText = "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name;";
+        using var reader = cmd.ExecuteReader();
+        var parts = new List<string>();
+        while (reader.Read())
+        {
+            parts.Add(reader.GetString(0));
+        }
+        return string.Join(";\n", parts) + ";";
     }
 }

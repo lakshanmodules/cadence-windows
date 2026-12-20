@@ -329,7 +329,8 @@ public sealed class CadenceMcpServer : IDisposable
 
         var day = Cadence.Core.Time.LocalDate.Today();
         var events = _store.ReadLedger(day);
-        var witness = Cadence.Core.Witness.Witness.Generate(_store.GetHeadHash());
+        var headHash = _store.GetHeadHash();
+        var witness = Cadence.Core.Witness.Witness.Generate(headHash != null ? ulong.Parse(headHash, System.Globalization.NumberStyles.HexNumber) : 0UL);
 
         var text = $"Stand-up for {day}\nEvents: {events.Count}\nWitness: {witness}";
 

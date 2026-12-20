@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Event = Cadence.Core.Store.Event;
 
 namespace Cadence.Core.Charts;
 
@@ -17,7 +18,7 @@ public static class ChartFigures
     /// today still has no activity), that each hold at least one ledger event. An
     /// unfinished today never breaks a streak.
     /// </summary>
-    public static int CurrentStreak(IReadOnlyList<LedgerEvent> events, DateTimeOffset now)
+    public static int CurrentStreak(IReadOnlyList<Event> events, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(events);
 
@@ -47,13 +48,13 @@ public static class ChartFigures
     /// How much activity falls in each hour of the day (0–23), for the day-shape chart.
     /// Every hour is present; hours with nothing count zero.
     /// </summary>
-    public static List<HourCount> ActivityByHour(IReadOnlyList<LedgerEvent> events)
+    public static List<HourCount> ActivityByHour(IReadOnlyList<Event> events)
     {
         ArgumentNullException.ThrowIfNull(events);
 
         var counts = new int[24];
         foreach (var e in events)
-            counts[e.OccurredAt.Hour]++;
+            counts[DateTimeOffset.Parse(e.At, null, System.Globalization.DateTimeStyles.RoundtripKind).Hour]++;
 
         var result = new List<HourCount>(24);
         for (var h = 0; h < 24; h++)
@@ -64,7 +65,7 @@ public static class ChartFigures
     /// <summary>
     /// Events grouped by <see cref="EntryKind"/>, for the beyond-the-plan strata.
     /// </summary>
-    public static Dictionary<EntryKind, int> KindCounts(IReadOnlyList<LedgerEvent> events)
+    public static Dictionary<EntryKind, int> KindCounts(IReadOnlyList<Event> events)
     {
         ArgumentNullException.ThrowIfNull(events);
 
@@ -82,7 +83,7 @@ public static class ChartFigures
     /// The reason is read from the event payload; events without a parseable reason
     /// are grouped under "unspecified".
     /// </summary>
-    public static List<SlipCount> SlipReasonCounts(IReadOnlyList<LedgerEvent> events)
+    public static List<SlipCount> SlipReasonCounts(IReadOnlyList<Event> events)
     {
         ArgumentNullException.ThrowIfNull(events);
 
@@ -110,7 +111,7 @@ public static class ChartFigures
     /// <summary>
     /// Splits self-initiated plan tasks from the rest, for the delivery diverging bar.
     /// </summary>
-    public static (int SelfInitiated, int Other) PlanTaskSplit(IReadOnlyList<LedgerEvent> events)
+    public static (int SelfInitiated, int Other) PlanTaskSplit(IReadOnlyList<Event> events)
     {
         ArgumentNullException.ThrowIfNull(events);
 
@@ -143,7 +144,7 @@ public static class ChartFigures
     /// Counts beyond-the-plan work (meetings, initiatives, incidents, AI) for each of the
     /// last <paramref name="days"/> days, oldest → newest, so the strata chart can stack it.
     /// </summary>
-    public static List<BeyondDay> BeyondPlanByDay(IReadOnlyList<LedgerEvent> events, int days, DateTimeOffset now)
+    public static List<BeyondDay> BeyondPlanByDay(IReadOnlyList<Event> events, int days, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(events);
 

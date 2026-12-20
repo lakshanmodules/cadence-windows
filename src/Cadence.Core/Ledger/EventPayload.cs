@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using Event = Cadence.Core.Store.Event;
+
 namespace Cadence.Core.Ledger;
 
 /// <summary>
@@ -61,7 +65,7 @@ public static class Findings
     }
 
     public static System.Collections.Generic.List<Finding> Analyze(string day,
-        System.Collections.Generic.List<Cadence.Core.LedgerEvent> events)
+        System.Collections.Generic.List<Event> events)
     {
         var findings = new System.Collections.Generic.List<Finding>();
 

@@ -498,7 +498,7 @@ public static class DemoSeed
             // Stand-up
             var standupOccurred = day.AddHours(seal / 60).AddMinutes(seal % 60);
             var headHash = store.GetHeadHash();
-            var witness = Cadence.Core.Witness.Witness.Generate(headHash);
+            var witness = Cadence.Core.Witness.Witness.Generate(headHash != null ? ulong.Parse(headHash, System.Globalization.NumberStyles.HexNumber) : 0UL);
             AppendEvent(store, day, standupOccurred, "standup", Cadence.Core.EntryKind.Activity,
                 new { action = "standup", day = script.Date, witness });
 

@@ -5,24 +5,23 @@ namespace Cadence.Core.Hashing;
 
 /// <summary>
 /// SHA-256 event hashing for the hash-chained ledger.
+/// Returns hex SHA-256 over the canonical event encoding.
 /// </summary>
 public static class Sha256Hasher
 {
-    public static ulong HashEvent(ulong prevHash, string day, DateTimeOffset occurredAt,
+    public static string HashEvent(string prevHashHex, string day, DateTimeOffset occurredAt,
         EntryOrigin origin, EntryKind kind, string payloadJson)
     {
-        var bytes = new List<byte>();
-        bytes.AddRange(BitConverter.GetBytes(prevHash).Reverse()); // big-endian
-        bytes.AddRange(Encoding.UTF8.GetBytes(day));
-        bytes.AddRange(BitConverter.GetBytes(((DateTimeOffset)occurredAt).ToUnixTimeSeconds()).Reverse());
-        bytes.AddRange(new[] { (byte)origin, (byte)kind });
-        bytes.AddRange(Encoding.UTF8.GetBytes(payloadJson));
-
-        var hash = SHA256.HashData(bytes.ToArray());
-        // Take first 8 bytes as ulong (big-endian -> little-endian for storage)
-        return BitConverter.ToUInt64(hash, 0);
+        var dataDigest = Sha256Hex(payloadJson);
+        var input = $"{prevHashHex}|{day}|{occurredAt:o}|{origin}|{kind}|{payloadJson}|{dataDigest}";
+        return Sha256Hex(input);
     }
 
-    public static string HashToHex(ulong hash) =>
-        BitConverter.GetBytes(hash).Reverse().Aggregate("", (s, b) => s + b.ToString("x2"));
+    public static string Sha256Hex(string text)
+    {
+        var bytes = Encoding.UTF8.GetBytes(text);
+        using var sha = SHA256.Create();
+        var hashBytes = sha.ComputeHash(bytes);
+        return BitConverter.ToString(hashBytes).Replace("-", "").ToLowerInvariant();
+    }
 }

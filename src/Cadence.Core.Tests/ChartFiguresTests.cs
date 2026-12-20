@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Cadence.Core.Charts;
+using Event = Cadence.Core.Store.Event;
 using Xunit;
 
 namespace Cadence.Core.Tests;
@@ -11,13 +13,13 @@ public class ChartFiguresTests
     // Fixed "now" for deterministic date math: 2026-10-07 12:00 UTC.
     private static readonly DateTimeOffset Now = new(2026, 10, 7, 12, 0, 0, TimeSpan.Zero);
 
-    private static LedgerEvent Ev(string day, int hour = 9, EntryKind kind = EntryKind.Activity) => new()
+    private static Event Ev(string day, int hour = 9, EntryKind kind = EntryKind.Activity) => new()
     {
-        Id = 1,
+        Id = "1",
         Day = day,
-        PrevHash = 0,
-        EventHash = 1,
-        OccurredAt = new DateTimeOffset(2026, 10, 1, hour, 0, 0, TimeSpan.Zero),
+        Prev = "",
+        Hash = "",
+        At = new DateTimeOffset(2026, 10, 1, hour, 0, 0, TimeSpan.Zero).ToString("o"),
         Origin = Cadence.Core.EntryOrigin.Self,
         Kind = kind,
         Type = "entry.created",
@@ -29,13 +31,13 @@ public class ChartFiguresTests
     [Fact]
     public void Streak_EmptyEvents_IsZero()
     {
-        Assert.Equal(0, ChartFigures.CurrentStreak(new List<LedgerEvent>(), Now));
+        Assert.Equal(0, ChartFigures.CurrentStreak(new List<Event>(), Now));
     }
 
     [Fact]
     public void Streak_ThreeConsecutiveDaysEndingToday()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-05"),
             Ev("2026-10-06"),
@@ -48,7 +50,7 @@ public class ChartFiguresTests
     public void Streak_IncompleteTodayDoesNotBreakIt()
     {
         // Today (Oct 7) has no events yet; streak should count Oct 4–6.
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-04"),
             Ev("2026-10-05"),
@@ -61,7 +63,7 @@ public class ChartFiguresTests
     public void Streak_StopsAtGap()
     {
         // Oct 7 and Oct 6 active, but Oct 5 missing → streak is 2.
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-03"),
             Ev("2026-10-06"),
@@ -73,7 +75,7 @@ public class ChartFiguresTests
     [Fact]
     public void Streak_MultipleEventsSameDayCountsOnce()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-07"),
             Ev("2026-10-07"),
@@ -85,7 +87,7 @@ public class ChartFiguresTests
     [Fact]
     public void Streak_NoRecentActivity_IsZero()
     {
-        var events = new List<LedgerEvent> { Ev("2026-09-01") };
+        var events = new List<Event> { Ev("2026-09-01") };
         Assert.Equal(0, ChartFigures.CurrentStreak(events, Now));
     }
 
@@ -100,7 +102,7 @@ public class ChartFiguresTests
     [Fact]
     public void ActivityByHour_AlwaysReturns24Hours()
     {
-        var result = ChartFigures.ActivityByHour(new List<LedgerEvent>());
+        var result = ChartFigures.ActivityByHour(new List<Event>());
         Assert.Equal(24, result.Count);
         Assert.Equal(Enumerable.Range(0, 24), result.Select(h => h.Hour));
     }
@@ -108,7 +110,7 @@ public class ChartFiguresTests
     [Fact]
     public void ActivityByHour_CountsPerHour()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-07", hour: 9),
             Ev("2026-10-07", hour: 9),
@@ -124,7 +126,7 @@ public class ChartFiguresTests
     [Fact]
     public void ActivityByHour_SumsToEventCount()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-05", hour: 8),
             Ev("2026-10-06", hour: 12),
@@ -145,7 +147,7 @@ public class ChartFiguresTests
     [Fact]
     public void KindCounts_GroupsByKind()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-07", kind: EntryKind.PullRequest),
             Ev("2026-10-07", kind: EntryKind.PullRequest),
@@ -163,7 +165,7 @@ public class ChartFiguresTests
     [Fact]
     public void KindCounts_EmptyIsEmpty()
     {
-        var counts = ChartFigures.KindCounts(new List<LedgerEvent>());
+        var counts = ChartFigures.KindCounts(new List<Event>());
         Assert.Empty(counts);
     }
 
@@ -175,13 +177,13 @@ public class ChartFiguresTests
 
     // ---- SlipReasonCounts ----
 
-    private static LedgerEvent Slip(string reason) => new()
+    private static Event Slip(string reason) => new()
     {
-        Id = 1,
+        Id = "1",
         Day = "2026-10-07",
-        PrevHash = 0,
-        EventHash = 1,
-        OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+        Prev = "",
+        Hash = "",
+        At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
         Origin = Cadence.Core.EntryOrigin.Self,
         Kind = EntryKind.TaskSlipped,
         Type = "task.slip",
@@ -189,13 +191,13 @@ public class ChartFiguresTests
             new Ledger.EventPayload.TaskSlipped { TaskId = "t1", Reason = reason }),
     };
 
-    private static LedgerEvent PlanAdd(bool selfInitiated) => new()
+    private static Event PlanAdd(bool selfInitiated) => new()
     {
-        Id = 1,
+        Id = "1",
         Day = "2026-10-07",
-        PrevHash = 0,
-        EventHash = 1,
-        OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+        Prev = "",
+        Hash = "",
+        At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
         Origin = Cadence.Core.EntryOrigin.Self,
         Kind = EntryKind.PlanTask,
         Type = "plan.add",
@@ -210,7 +212,7 @@ public class ChartFiguresTests
     [Fact]
     public void SlipReasonCounts_GroupsByReason_MostFrequentFirst()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Slip("blocked"),
             Slip("blocked"),
@@ -229,7 +231,7 @@ public class ChartFiguresTests
     [Fact]
     public void SlipReasonCounts_IgnoresNonSlipEvents()
     {
-        var events = new List<LedgerEvent> { Ev("2026-10-07", kind: EntryKind.Activity) };
+        var events = new List<Event> { Ev("2026-10-07", kind: EntryKind.Activity) };
         Assert.Empty(ChartFigures.SlipReasonCounts(events));
     }
 
@@ -244,7 +246,7 @@ public class ChartFiguresTests
     [Fact]
     public void PlanTaskSplit_SplitsSelfInitiatedFromOther()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             PlanAdd(true),
             PlanAdd(true),
@@ -258,7 +260,7 @@ public class ChartFiguresTests
     [Fact]
     public void PlanTaskSplit_IgnoresNonPlanEvents()
     {
-        var events = new List<LedgerEvent> { Ev("2026-10-07", kind: EntryKind.Activity) };
+        var events = new List<Event> { Ev("2026-10-07", kind: EntryKind.Activity) };
         var (self, other) = ChartFigures.PlanTaskSplit(events);
         Assert.Equal(0, self);
         Assert.Equal(0, other);
@@ -272,13 +274,13 @@ public class ChartFiguresTests
 
     // ---- BeyondPlanByDay ----
 
-    private static LedgerEvent KindOn(string day, EntryKind kind) => new()
+    private static Event KindOn(string day, EntryKind kind) => new()
     {
-        Id = 1,
+        Id = "1",
         Day = day,
-        PrevHash = 0,
-        EventHash = 1,
-        OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+        Prev = "",
+        Hash = "",
+        At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
         Origin = Cadence.Core.EntryOrigin.Self,
         Kind = kind,
         Type = "entry.created",
@@ -288,7 +290,7 @@ public class ChartFiguresTests
     [Fact]
     public void BeyondPlanByDay_ReturnsRequestedWindowOldestToNewest()
     {
-        var result = ChartFigures.BeyondPlanByDay(new List<LedgerEvent>(), 5, Now);
+        var result = ChartFigures.BeyondPlanByDay(new List<Event>(), 5, Now);
 
         Assert.Equal(5, result.Count);
         // Oldest → newest, ending on `now`'s day (2026-10-07).
@@ -299,7 +301,7 @@ public class ChartFiguresTests
     [Fact]
     public void BeyondPlanByDay_CountsEachTrackedKindPerDay()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             KindOn("2026-10-07", EntryKind.Meeting),
             KindOn("2026-10-07", EntryKind.Meeting),
@@ -324,7 +326,7 @@ public class ChartFiguresTests
     [Fact]
     public void BeyondPlanByDay_EveryDayHasFullKindVector()
     {
-        var result = ChartFigures.BeyondPlanByDay(new List<LedgerEvent>(), 4, Now);
+        var result = ChartFigures.BeyondPlanByDay(new List<Event>(), 4, Now);
         Assert.All(result, d => Assert.Equal(4, d.Counts.Count));
     }
 

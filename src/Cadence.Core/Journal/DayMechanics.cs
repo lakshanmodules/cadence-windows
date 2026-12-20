@@ -88,9 +88,9 @@ public sealed class DayMechanics
         };
         var payloadJson2 = JsonSerializer.Serialize(payload2);
 
-        var eventId = _store.AppendEvent(
+        var eventId = ulong.Parse(_store.AppendEvent(
             day, sealedAt, actor ?? new Actor { Id = "system", Type = "system" }, "day.seal", payloadJson2,
-            kind: EntryKind.DaySealed);
+            kind: EntryKind.DaySealed).Substring(0, 16), System.Globalization.NumberStyles.HexNumber);
 
         result.Success = true;
         result.EventId = eventId;
@@ -124,9 +124,9 @@ public sealed class DayMechanics
         };
         var payloadJson = JsonSerializer.Serialize(payload);
 
-        var eventId = _store.AppendEvent(
+        var eventId = ulong.Parse(_store.AppendEvent(
             day, occurredAt, actor ?? new Actor { Id = "system", Type = "system" }, "task.slip", payloadJson,
-            kind: EntryKind.TaskSlipped);
+            kind: EntryKind.TaskSlipped).Substring(0, 16), System.Globalization.NumberStyles.HexNumber);
 
         result.Success = true;
         result.EventId = eventId;
@@ -160,9 +160,9 @@ public sealed class DayMechanics
         };
         var payloadJson = JsonSerializer.Serialize(payload);
 
-        var eventId = _store.AppendEvent(
+        var eventId = ulong.Parse(_store.AppendEvent(
             day, occurredAt, actor ?? new Actor { Id = "system", Type = "system" }, "task.drop", payloadJson,
-            kind: EntryKind.TaskDropped);
+            kind: EntryKind.TaskDropped).Substring(0, 16), System.Globalization.NumberStyles.HexNumber);
 
         result.Success = true;
         result.EventId = eventId;

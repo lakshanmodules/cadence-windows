@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Event = Cadence.Core.Store.Event;
 
 namespace Cadence.Core.Day;
 
 /// <summary>
 /// Activity count for a single calendar day. <see cref="Day"/> is a "yyyy-MM-dd" key
-/// matching <see cref="LedgerEvent.Day"/>.
+/// matching <see cref="Event.Day"/>.
 /// </summary>
 public sealed record DayActivity(string Day, int Count);
 
@@ -19,11 +20,11 @@ public static class WeekActivity
     /// <summary>
     /// Counts ledger events per day for the last <paramref name="days"/> days, oldest → newest,
     /// ending on the calendar day that contains <paramref name="now"/>. Every day in the window
-    /// appears exactly once; days with no events count as 0. Events whose <see cref="LedgerEvent.Day"/>
+    /// appears exactly once; days with no events count as 0. Events whose <see cref="Event.Day"/>
     /// falls outside the window are ignored.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="days"/> is not positive.</exception>
-    public static List<DayActivity> LastNDays(IReadOnlyList<LedgerEvent> events, int days, DateTimeOffset now)
+    public static List<DayActivity> LastNDays(IReadOnlyList<Event> events, int days, DateTimeOffset now)
     {
         if (days <= 0)
             throw new ArgumentOutOfRangeException(nameof(days), "Day window must be positive.");

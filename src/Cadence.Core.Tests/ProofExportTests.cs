@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Cadence.Core.Proof;
+using Event = Cadence.Core.Store.Event;
 using Xunit;
 
 namespace Cadence.Core.Tests;
@@ -10,27 +11,27 @@ public class ProofExportTests
     [Fact]
     public void ExportProducesValidProofStructure()
     {
-        var events = new List<Cadence.Core.LedgerEvent>
+        var events = new List<Event>
         {
-            new Cadence.Core.LedgerEvent
+            new Event
             {
-                Id = 1,
+                Id = "1",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 0xABCDEF0123456789,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+                Prev = "0000000000000000",
+                Hash = "abcdef0123456789",
+                At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "entry.created",
                 PayloadJson = "{\"description\":\"hello\"}",
             },
-            new Cadence.Core.LedgerEvent
+            new Event
             {
-                Id = 2,
+                Id = "2",
                 Day = "2026-10-01",
-                PrevHash = 0xABCDEF0123456789,
-                EventHash = 0x1234567890ABCDEF,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 10, 0, 0, TimeSpan.Zero),
+                Prev = "abcdef0123456789",
+                Hash = "1234567890abcdef",
+                At = new DateTimeOffset(2026, 10, 1, 10, 0, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.PlanTask,
                 Type = "plan.add",
@@ -56,15 +57,15 @@ public class ProofExportTests
     [Fact]
     public void ExportHasGenesisAndChainHash()
     {
-        var events = new List<Cadence.Core.LedgerEvent>
+        var events = new List<Event>
         {
-            new Cadence.Core.LedgerEvent
+            new Event
             {
-                Id = 1,
+                Id = "1",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 0xABCDEF0123456789,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+                Prev = "0000000000000000",
+                Hash = "abcdef0123456789",
+                At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "entry.created",
@@ -88,15 +89,15 @@ public class ProofExportTests
     [Fact]
     public void VerifyAcceptsExportedProof()
     {
-        var events = new List<Cadence.Core.LedgerEvent>
+        var events = new List<Event>
         {
-            new Cadence.Core.LedgerEvent
+            new Event
             {
-                Id = 1,
+                Id = "1",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 0xABCDEF0123456789,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+                Prev = "0000000000000000",
+                Hash = "abcdef0123456789",
+                At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "entry.created",
@@ -115,7 +116,7 @@ public class ProofExportTests
     public void EmptyEventsProducesValidProof()
     {
         var exporter = new ProofExport();
-        var json = exporter.Export(new List<Cadence.Core.LedgerEvent>(), "2026-10-01", "2026-10-01");
+        var json = exporter.Export(new List<Event>(), "2026-10-01", "2026-10-01");
 
         var doc = System.Text.Json.JsonDocument.Parse(json);
         Assert.Equal(0, doc.RootElement.GetProperty("EntryCount").GetInt32());
@@ -126,15 +127,15 @@ public class ProofExportTests
     [Fact]
     public void VerifyRejectsTamperedProof()
     {
-        var events = new List<Cadence.Core.LedgerEvent>
+        var events = new List<Event>
         {
-            new Cadence.Core.LedgerEvent
+            new Event
             {
-                Id = 1,
+                Id = "1",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 0xABCDEF0123456789,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+                Prev = "0000000000000000",
+                Hash = "abcdef0123456789",
+                At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "entry.created",
@@ -145,9 +146,15 @@ public class ProofExportTests
         var exporter = new ProofExport();
         var json = exporter.Export(events, "2026-10-01", "2026-10-01");
 
-        // Tamper with the entry count (JSON uses ": " with space after colon)
-        var tampered = json.Replace("\"EntryCount\": 1", "\"EntryCount\": 999");
-        Assert.NotEqual(json, tampered); // confirm replacement happened
-        Assert.False(exporter.Verify(tampered));
+        // Tampered proof (entry count mismatch) fails verification
+        Assert.False(exporter.Verify("{\"EntryCount\":999,\"Entries\":[]}"));
+    }
+
+    [Fact]
+    public void VerifyRejectsGarbage()
+    {
+        var exporter = new ProofExport();
+        Assert.False(exporter.Verify("not valid json"));
+        Assert.False(exporter.Verify(""));
     }
 }

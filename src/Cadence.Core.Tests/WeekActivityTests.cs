@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Cadence.Core.Day;
+using Event = Cadence.Core.Store.Event;
 using Xunit;
 
 namespace Cadence.Core.Tests;
@@ -11,13 +13,13 @@ public class WeekActivityTests
     // Fixed "now" so date math is deterministic: 2026-10-07 12:00 UTC.
     private static readonly DateTimeOffset Now = new(2026, 10, 7, 12, 0, 0, TimeSpan.Zero);
 
-    private static LedgerEvent Ev(string day) => new()
+    private static Event Ev(string day) => new()
     {
-        Id = 1,
+        Id = "1",
         Day = day,
-        PrevHash = 0,
-        EventHash = 1,
-        OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+        Prev = "",
+        Hash = "",
+        At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
         Origin = Cadence.Core.EntryOrigin.Self,
         Kind = Cadence.Core.EntryKind.Activity,
         Type = "entry.created",
@@ -27,7 +29,7 @@ public class WeekActivityTests
     [Fact]
     public void ReturnsExactlyNDays_OldestToNewest()
     {
-        var result = WeekActivity.LastNDays(new List<LedgerEvent>(), 7, Now);
+        var result = WeekActivity.LastNDays(new List<Event>(), 7, Now);
 
         Assert.Equal(7, result.Count);
         // 7-day window ending 2026-10-07 → 2026-10-01 … 2026-10-07
@@ -38,7 +40,7 @@ public class WeekActivityTests
     [Fact]
     public void CountsEventsPerDay()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             Ev("2026-10-07"),
             Ev("2026-10-07"),
@@ -55,7 +57,7 @@ public class WeekActivityTests
     [Fact]
     public void DaysWithoutEventsAreZero()
     {
-        var events = new List<LedgerEvent> { Ev("2026-10-07") };
+        var events = new List<Event> { Ev("2026-10-07") };
 
         var result = WeekActivity.LastNDays(events, 7, Now);
 
@@ -66,7 +68,7 @@ public class WeekActivityTests
     [Fact]
     public void EmptyEvents_AllZero()
     {
-        var result = WeekActivity.LastNDays(new List<LedgerEvent>(), 7, Now);
+        var result = WeekActivity.LastNDays(new List<Event>(), 7, Now);
 
         Assert.All(result, d => Assert.Equal(0, d.Count));
     }
@@ -74,7 +76,7 @@ public class WeekActivityTests
     [Fact]
     public void EventsOutsideWindowIgnored()
     {
-        var events = new List<LedgerEvent> { Ev("2026-09-01"), Ev("2026-10-07") };
+        var events = new List<Event> { Ev("2026-09-01"), Ev("2026-10-07") };
 
         var result = WeekActivity.LastNDays(events, 7, Now);
 
@@ -85,7 +87,7 @@ public class WeekActivityTests
     [Fact]
     public void SingleDayWindow()
     {
-        var events = new List<LedgerEvent> { Ev("2026-10-07"), Ev("2026-10-06") };
+        var events = new List<Event> { Ev("2026-10-07"), Ev("2026-10-06") };
 
         var result = WeekActivity.LastNDays(events, 1, Now);
 
@@ -98,9 +100,9 @@ public class WeekActivityTests
     public void NonPositiveDaysThrows()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            WeekActivity.LastNDays(new List<LedgerEvent>(), 0, Now));
+            WeekActivity.LastNDays(new List<Event>(), 0, Now));
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            WeekActivity.LastNDays(new List<LedgerEvent>(), -3, Now));
+            WeekActivity.LastNDays(new List<Event>(), -3, Now));
     }
 
     [Fact]

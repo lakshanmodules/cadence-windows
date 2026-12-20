@@ -75,7 +75,7 @@ public partial class PanelWindow : Window
             var payload = Cadence.Core.CanonicalJson.Deserialize<System.Text.Json.JsonElement>(evt.PayloadJson);
             EntryItems.Add(new EntryItemViewModel
             {
-                Time = evt.OccurredAt.ToString("HH:mm"),
+                Time = DateTimeOffset.Parse(evt.At).ToString("HH:mm"),
                 Description = payload.TryGetProperty("description", out var d) ? d.GetString() ?? string.Empty : string.Empty,
             });
         }
@@ -188,7 +188,8 @@ public partial class PanelWindow : Window
 
     private void StandupButton_Click(object sender, RoutedEventArgs e)
     {
-        var witness = Cadence.Core.Witness.Witness.Generate(_store.GetHeadHash());
+        var headHash = _store.GetHeadHash();
+        var witness = Cadence.Core.Witness.Witness.Generate(headHash != null ? ulong.Parse(headHash, System.Globalization.NumberStyles.HexNumber) : 0UL);
         var events = _store.ReadLedger(_today);
         var text = $"Stand-up for {_today}\nEvents: {events.Count}\nWitness: {witness}";
 

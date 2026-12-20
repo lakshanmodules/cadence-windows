@@ -295,7 +295,7 @@ public sealed class Backups
                 if (integrity != "ok")
                     check.Problems.Add("integrity_check: " + integrity);
 
-                cmd.CommandText = "SELECT COUNT(*), MAX(event_hash) FROM ledger";
+                cmd.CommandText = "SELECT COUNT(*), MAX(hash) FROM events";
                 using var reader = cmd.ExecuteReader();
                 if (reader.Read())
                 {

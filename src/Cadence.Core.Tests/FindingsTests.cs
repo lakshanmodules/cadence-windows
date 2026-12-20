@@ -1,21 +1,22 @@
 using System;
 using System.Collections.Generic;
 using Cadence.Core.Ledger;
+using Event = Cadence.Core.Store.Event;
 using Xunit;
 
 namespace Cadence.Core.Tests;
 
 public class FindingsTests
 {
-    private static LedgerEvent ActivityEvent(string day, string type = "entry.created")
+    private static Event ActivityEvent(string day, string type = "entry.created")
     {
-        return new LedgerEvent
+        return new Event
         {
-            Id = 1,
+            Id = "1",
             Day = day,
-            PrevHash = 0,
-            EventHash = 1,
-            OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+            Prev = "",
+            Hash = "",
+            At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
             Origin = Cadence.Core.EntryOrigin.Self,
             Kind = Cadence.Core.EntryKind.Activity,
             Type = type,
@@ -23,15 +24,15 @@ public class FindingsTests
         };
     }
 
-    private static LedgerEvent PlanTaskEvent(string day, string type = "plan.add")
+    private static Event PlanTaskEvent(string day, string type = "plan.add")
     {
-        return new LedgerEvent
+        return new Event
         {
-            Id = 2,
+            Id = "2",
             Day = day,
-            PrevHash = 0,
-            EventHash = 2,
-            OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+            Prev = "",
+            Hash = "",
+            At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
             Origin = Cadence.Core.EntryOrigin.Self,
             Kind = Cadence.Core.EntryKind.PlanTask,
             Type = type,
@@ -39,15 +40,15 @@ public class FindingsTests
         };
     }
 
-    private static LedgerEvent GenAiEvent(string day, string type = "genai.session")
+    private static Event GenAiEvent(string day, string type = "genai.session")
     {
-        return new LedgerEvent
+        return new Event
         {
-            Id = 3,
+            Id = "3",
             Day = day,
-            PrevHash = 0,
-            EventHash = 3,
-            OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+            Prev = "",
+            Hash = "",
+            At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
             Origin = Cadence.Core.EntryOrigin.Agent,
             Kind = Cadence.Core.EntryKind.GenAI,
             Type = type,
@@ -55,15 +56,15 @@ public class FindingsTests
         };
     }
 
-    private static LedgerEvent TaskResolveEvent(string day)
+    private static Event TaskResolveEvent(string day)
     {
-        return new LedgerEvent
+        return new Event
         {
-            Id = 4,
+            Id = "4",
             Day = day,
-            PrevHash = 0,
-            EventHash = 4,
-            OccurredAt = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero),
+            Prev = "",
+            Hash = "",
+            At = new DateTimeOffset(2026, 10, 1, 9, 0, 0, TimeSpan.Zero).ToString("o"),
             Origin = Cadence.Core.EntryOrigin.Self,
             Kind = Cadence.Core.EntryKind.Activity,
             Type = "task.resolve",
@@ -74,7 +75,7 @@ public class FindingsTests
     [Fact]
     public void MissingLogoutDetectedWhenActivityHasNoSeal()
     {
-        var events = new List<LedgerEvent> { ActivityEvent("2026-10-01") };
+        var events = new List<Event> { ActivityEvent("2026-10-01") };
         var findings = Findings.Analyze("2026-10-01", events);
 
         Assert.Single(findings);
@@ -86,16 +87,16 @@ public class FindingsTests
     [Fact]
     public void NoMissingLogoutWhenDayIsSealed()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             ActivityEvent("2026-10-01"),
-            new LedgerEvent
+            new Event
             {
-                Id = 5,
+                Id = "5",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 5,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero),
+                Prev = "",
+                Hash = "",
+                At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "day.sealed",
@@ -111,7 +112,7 @@ public class FindingsTests
     public void GenAiMismatchDetectedWhenOver15Percent()
     {
         // 2 GenAI events out of 10 total = 20%, exceeds 15%
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             GenAiEvent("2026-10-01"),
             GenAiEvent("2026-10-01"),
@@ -123,13 +124,13 @@ public class FindingsTests
             ActivityEvent("2026-10-01", "entry.created"),
             ActivityEvent("2026-10-01", "entry.created"),
             ActivityEvent("2026-10-01", "entry.created"),
-            new LedgerEvent
+            new Event
             {
-                Id = 11,
+                Id = "11",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 11,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero),
+                Prev = "",
+                Hash = "",
+                At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "day.sealed",
@@ -149,7 +150,7 @@ public class FindingsTests
     public void NoGenAiMismatchWhenUnder15Percent()
     {
         // 1 GenAI event out of 10 total = 10%, under 15%
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             GenAiEvent("2026-10-01"),
             ActivityEvent("2026-10-01", "entry.created"),
@@ -170,7 +171,7 @@ public class FindingsTests
     [Fact]
     public void PlanOverflowDetectedOnSealedDay()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             // 5 plan tasks added
             PlanTaskEvent("2026-10-01", "plan.add"),
@@ -182,13 +183,13 @@ public class FindingsTests
             TaskResolveEvent("2026-10-01"),
             TaskResolveEvent("2026-10-01"),
             // Day is sealed
-            new LedgerEvent
+            new Event
             {
-                Id = 6,
+                Id = "6",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 6,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero),
+                Prev = "",
+                Hash = "",
+                At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "day.sealed",
@@ -205,19 +206,19 @@ public class FindingsTests
     [Fact]
     public void NoPlanOverflowWhenAllResolved()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             PlanTaskEvent("2026-10-01", "plan.add"),
             PlanTaskEvent("2026-10-01", "plan.add"),
             TaskResolveEvent("2026-10-01"),
             TaskResolveEvent("2026-10-01"),
-            new LedgerEvent
+            new Event
             {
-                Id = 5,
+                Id = "5",
                 Day = "2026-10-01",
-                PrevHash = 0,
-                EventHash = 5,
-                OccurredAt = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero),
+                Prev = "",
+                Hash = "",
+                At = new DateTimeOffset(2026, 10, 1, 17, 30, 0, TimeSpan.Zero).ToString("o"),
                 Origin = Cadence.Core.EntryOrigin.Self,
                 Kind = Cadence.Core.EntryKind.Activity,
                 Type = "day.sealed",
@@ -232,7 +233,7 @@ public class FindingsTests
     [Fact]
     public void NoPlanOverflowWhenDayNotSealed()
     {
-        var events = new List<LedgerEvent>
+        var events = new List<Event>
         {
             PlanTaskEvent("2026-10-01", "plan.add"),
             PlanTaskEvent("2026-10-01", "plan.add"),
@@ -246,7 +247,7 @@ public class FindingsTests
     [Fact]
     public void EmptyDayProducesNoFindings()
     {
-        var findings = Findings.Analyze("2026-10-01", new List<LedgerEvent>());
+        var findings = Findings.Analyze("2026-10-01", new List<Event>());
         Assert.Empty(findings);
     }
 }

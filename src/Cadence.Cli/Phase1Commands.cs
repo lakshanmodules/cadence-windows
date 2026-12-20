@@ -36,14 +36,14 @@ public static class Phase1Commands
                     day = e.Day,
                     origin = e.Origin,
                     kind = e.Kind,
-                    occurred_at = e.OccurredAt,
+                    occurred_at = e.At,
                     payload = e.PayloadJson
                 })));
             else
             {
                 Console.WriteLine($"Ledger events{(day != null ? $" for {day}" : "")}: {events.Count}");
                 foreach (var e in events)
-                    Console.WriteLine($"  {e.Id} [{e.Origin}/{e.Kind}] {e.OccurredAt:yyyy-MM-dd HH:mm}");
+                    Console.WriteLine($"  {e.Id} [{e.Origin}/{e.Kind}] {DateTimeOffset.Parse(e.At):yyyy-MM-dd HH:mm}");
             }
         }, queryDay, queryKind, queryJson);
         root.AddCommand(queryCmd);

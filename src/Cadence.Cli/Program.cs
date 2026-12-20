@@ -180,7 +180,7 @@ public class Program
                         id = e.Id,
                         origin = e.Origin,
                         kind = e.Kind,
-                        occurred_at = e.OccurredAt,
+                        occurred_at = e.At,
                         payload = e.PayloadJson
                     }),
                 }));
@@ -189,7 +189,7 @@ public class Program
             {
                 Console.WriteLine($"Day {d}: {events.Count} entries");
                 foreach (var e in events)
-                    Console.WriteLine($"  {e.Id} [{e.Origin}/{e.Kind}] {e.OccurredAt:yyyy-MM-dd HH:mm}");
+                    Console.WriteLine($"  {e.Id} [{e.Origin}/{e.Kind}] {DateTimeOffset.Parse(e.At):yyyy-MM-dd HH:mm}");
             }
         }, dayDate, jsonOption);
         rootCommand.AddCommand(dayCmd);
@@ -203,7 +203,8 @@ public class Program
             var d = Cadence.Core.Time.LocalDate.Today();
             using var store = new StoreDb(dbPath);
             var events = store.ReadLedger(d);
-            var witness = Cadence.Core.Witness.Witness.Generate(store.GetHeadHash());
+            var headHash = store.GetHeadHash();
+            var witness = Cadence.Core.Witness.Witness.Generate(headHash != null ? ulong.Parse(headHash, System.Globalization.NumberStyles.HexNumber) : 0UL);
 
             var text = $"Stand-up for {d}\nEvents: {events.Count}\nWitness: {witness}";
 
@@ -233,7 +234,7 @@ public class Program
             var exporter = new ProofExport();
 
             // Collect all events from --from to --to
-            var allEvents = new System.Collections.Generic.List<Cadence.Core.LedgerEvent>();
+            var allEvents = new System.Collections.Generic.List<Event>();
             var fromDate = DateTime.Parse(from);
             var toDate = DateTime.Parse(to);
             for (var d = fromDate; d <= toDate; d = d.AddDays(1))
