@@ -62,7 +62,18 @@ public partial class Strata : UserControl
         };
 
         double stepX = width / Math.Max(1, layers.Count - 1);
+
+        // Normalize by the tallest stack so raw counts render proportionally
+        // instead of overflowing the canvas.
         double maxTotal = 1.0;
+        for (int i = 0; i < layers.Count; i++)
+        {
+            double total = 0;
+            foreach (var v in layers[i].Values)
+                total += v;
+            if (total > maxTotal)
+                maxTotal = total;
+        }
 
         // Compute stack heights
         for (int i = 0; i < layers.Count; i++)

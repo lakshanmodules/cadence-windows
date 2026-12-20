@@ -70,6 +70,60 @@
                 <local:ConsistencyCalendar x:Name="ConsistencyChart" />
             </Border>
 
+            <!-- Streak road (StreakRoad) -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:StreakRoad x:Name="StreakChart" Height="70" />
+            </Border>
+
+            <!-- Day shape (DayShapeChart) -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:DayShapeChart x:Name="DayShapeView" Height="130" />
+            </Border>
+
+            <!-- AI count tiles (CountTiles) -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <StackPanel>
+                    <TextBlock Text="AI"
+                               Style="{StaticResource TypeSectionHeader}"
+                               Foreground="{StaticResource ColorInk2}"
+                               Margin="0,0,0,8" />
+                    <local:CountTiles x:Name="AiTilesView" />
+                </StackPanel>
+            </Border>
+
+            <!-- Delivery split (SplitBar) — self-initiated vs assigned plan work -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:SplitBar x:Name="SplitBarView" Height="60" />
+            </Border>
+
+            <!-- Slip reasons (SlipReasons) -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:SlipReasons x:Name="SlipReasonsView" />
+            </Border>
+
+            <!-- Beyond the plan (Strata) — stacked by kind over recent days -->
+            <Border Background="{StaticResource ColorCard}"
+                    CornerRadius="{StaticResource RadiusControl}"
+                    Padding="{StaticResource ThicknessS20}"
+                    Margin="{StaticResource ThicknessL0T0R0B16}">
+                <local:Strata x:Name="StrataView" Height="140" />
+            </Border>
+
             <!-- Chapters -->
             <ItemsControl x:Name="InsightsChapters" Margin="{StaticResource ThicknessL0T0R0B24}">
                 <ItemsControl.ItemTemplate>

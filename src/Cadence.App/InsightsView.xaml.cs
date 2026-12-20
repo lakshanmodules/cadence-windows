@@ -8,6 +8,7 @@ using UserControl = System.Windows.Controls.UserControl;
 using Application = System.Windows.Application;
 using Media = System.Windows.Media;
 using Cadence.Core;
+using Cadence.Core.Charts;
 using Cadence.Core.Day;
 using Cadence.Core.Model;
 using Cadence.Core.Store;
@@ -74,6 +75,55 @@ public partial class InsightsView : UserControl
                     Level = level,
                     Color = HeatmapBrush(level),
                 };
+            })
+            .ToList();
+
+        // Streak road — current consecutive-day streak (an open today doesn't break it).
+        var streak = ChartFigures.CurrentStreak(events, DateTimeOffset.Now);
+        StreakChart.StreakDays = streak;
+        StreakChart.TargetDays = Math.Max(7, streak);
+
+        // Day shape — activity by hour of day.
+        DayShapeView.Hours = ChartFigures.ActivityByHour(events)
+            .Select(h => new HourActivity { Hour = h.Hour, Level = h.Count })
+            .ToList();
+
+        // AI count tiles — Claude Code sessions and workdays with AI.
+        var aiEvents = events.Where(e => e.Kind == EntryKind.GenAI).ToList();
+        var aiSessions = aiEvents.Count;
+        var aiDays = aiEvents.Select(e => e.Day).Distinct().Count();
+        AiTilesView.Items = new List<CountTile>
+        {
+            new() { Value = aiSessions.ToString(), Label = "Claude Code sessions" },
+            new() { Value = aiDays.ToString(), Label = aiDays == 1 ? "Workday with AI" : "Workdays with AI" },
+        };
+
+        // Delivery split — self-initiated vs assigned plan work.
+        var (selfInitiated, assigned) = ChartFigures.PlanTaskSplit(events);
+        SplitBarView.LeftValue = selfInitiated;
+        SplitBarView.RightValue = assigned;
+        SplitBarView.LeftLabel = "Self";
+        SplitBarView.RightLabel = "Assigned";
+
+        // Slip reasons — why tasks slipped, most frequent first.
+        var slipCounts = ChartFigures.SlipReasonCounts(events);
+        var maxSlips = slipCounts.Count > 0 ? slipCounts[0].Count : 1;
+        SlipReasonsView.Reasons = slipCounts
+            .Select(s => new SlipReasonItem
+            {
+                Reason = s.Reason,
+                Count = s.Count,
+                Width = (double)s.Count / maxSlips * 250,
+                Color = SlipReasonBrush(s.Reason),
+            })
+            .ToList();
+
+        // Beyond the plan — beyond-the-plan work stacked by kind over the last 14 days.
+        StrataView.Layers = ChartFigures.BeyondPlanByDay(events, 14, DateTimeOffset.Now)
+            .Select(d => new Stratum
+            {
+                Name = d.Day,
+                Values = d.Counts.Select(c => (double)c).ToList(),
             })
             .ToList();
 
@@ -173,6 +223,20 @@ public partial class InsightsView : UserControl
         };
         return new Media.SolidColorBrush(
             Media.Color.FromArgb((byte)(opacity * 255), good.R, good.G, good.B));
+    }
+
+    /// <summary>Color for a slip-reason bar; known reasons map to family colors.</summary>
+    private static Media.SolidColorBrush SlipReasonBrush(string reason)
+    {
+        var key = reason.ToLowerInvariant() switch
+        {
+            "blocked" => "ColorFamilyReview",
+            "deprioritized" or "deprioritised" => "ColorFamilyOwnership",
+            "overflow" => "ColorWarn",
+            "wrongestimate" or "wrong estimate" => "ColorFamilyInitiative",
+            _ => "ColorInk3",
+        };
+        return (Media.SolidColorBrush)Application.Current.FindResource(key);
     }
 
     private void UpdateRangeButtons()
