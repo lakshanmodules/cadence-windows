@@ -55,6 +55,12 @@ public partial class InsightsView : UserControl
         var context = DayContextReader.Read(_store, null, now);
         var events = _store.ReadLedger();
 
+        // Week activity chart — last 7 local days, oldest → newest.
+        var weekDays = WeekActivity.LastNDays(events, 7, DateTimeOffset.Now);
+        WeekChart.Days = weekDays
+            .Select(d => new WeekDay { Label = WeekDayLabel(d.Day), Value = d.Count })
+            .ToList();
+
         var items = context.Found;
         var merged = items.Count(e => e.Kind == EntryKind.PullRequest);
         var reviews = items.Count(e => e.Kind == EntryKind.Review);
@@ -111,6 +117,14 @@ public partial class InsightsView : UserControl
 
         InsightsChapters.ItemsSource = chapters;
         EmptyState.Visibility = chapters.All(c => c.Number == "—") ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>Short label for a week-chart bar, e.g. "Mon", "Tue".</summary>
+    private static string WeekDayLabel(string dayKey)
+    {
+        if (DateTime.TryParse(dayKey, out var d))
+            return d.ToString("ddd", System.Globalization.CultureInfo.InvariantCulture);
+        return dayKey;
     }
 
     private void UpdateRangeButtons()

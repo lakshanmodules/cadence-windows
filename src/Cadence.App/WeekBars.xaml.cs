@@ -31,6 +31,13 @@ public partial class WeekBars : UserControl
     {
         InitializeComponent();
         Days = new List<WeekDay>();
+        // Re-render once the canvas has been laid out at its real size. Without this,
+        // a Days value set before layout would draw at the fallback 400x140 box.
+        BarsCanvas.SizeChanged += (_, _) =>
+        {
+            if (Days is IList<WeekDay> days && days.Count > 0)
+                RenderChart(days);
+        };
     }
 
     private static void OnDaysChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

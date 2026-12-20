@@ -13,7 +13,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Charts/SplitBar.swift,SplitBar,sub-component,src/Cadence.App/SplitBar.xaml,done,,
 ,Charts/Strata.swift,Strata,sub-component,src/Cadence.App/Strata.xaml,done,,
 ,Charts/StreakRoad.swift,StreakRoad,sub-component,src/Cadence.App/StreakRoad.xaml,done,,
-,Charts/WeekBars.swift,WeekBars,sub-component,src/Cadence.App/WeekBars.xaml,done,,
+,Charts/WeekBars.swift,WeekBars,sub-component,src/Cadence.App/WeekBars.xaml,done,WeekActivityTests (8 passing),Wired into InsightsView as week-activity chart; data pipeline unit-tested; build green
 ,FirstRun/FirstRunModel.swift,FirstRunModel,sub-component,src/Cadence.App/FirstRunModel.xaml,not_started,,
 ,FirstRun/FirstRunSpecimens.swift,FirstRunSpecimens,sub-component,src/Cadence.App/FirstRunSpecimens.xaml,not_started,,
 ,FirstRun/FirstRunView.swift,FirstRunView,screen,src/Cadence.App/FirstRunView.xaml,done,,
