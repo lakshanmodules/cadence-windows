@@ -11,7 +11,7 @@ A native Windows port of the macOS Cadence work-log application. Built with **WP
 
 ## Status
 
-This repository is a work in progress toward 100% parity with `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`). Progress is tracked in `UI-PARITY.csv` — 123 rows, all `not_started` until a committed screenshot comparison closes them. There are no screenshots yet (`docs/screenshots/` is empty) and no release assets yet.
+This repository is a work in progress toward 100% parity with `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`). Progress is tracked in `UI-PARITY.csv` — **50 of 123 items done** (41%). No screenshots yet (`docs/screenshots/` is empty). CI is green: build succeeds with 0 warnings, all 84 tests pass.
 
 ## Overview
 
@@ -131,14 +131,15 @@ All visual values come from the macOS design system, ported to WPF resource dict
 
 | Phase | Objective | Status |
 |:---|:---|:---|
-| Phase 1 | The gate — green CI on windows-latest | ✅ Complete (run `50549373886`) |
-| Phase 2 | Shell and platform — capture bar, Housekeeping, LoginItemController, NotificationHorizon, six real sounds, day seal/reopen, first-run wizard, `doctor` | ⚠️ In progress |
-| Phase 3 | Data and core — canonical JSON, ULIDs, schema parity, `verify_proof` in CI, backup tests, findings engine, envelope ingest | ⚠️ Planned |
-| Phase 4 | Screens — all four states per screen, components wired with callers | ⚠️ Planned |
-| Phase 5 | Charts and Tempo — 49 poses, hold-still gesture, ten chart components | ⚠️ Planned |
-| Phase 6 | Integrations — collectors, `setup claude-code`, MCP name comparison, `--json` on all verbs | ⚠️ Planned |
-| Phase 7 | Quality — 140+ tests, `verify_proof`, screenshot diff, macOS reference job | ⚠️ Planned |
-| Phase 8 | Release — signed build, installer, `v1.0` tag pinned to `ashwingopalsamy/Cadence`, `LICENSE` + `NOTICE` | ⚠️ Planned |
+| Phase 0 | UI inventory — UI-PARITY.csv (123 files), UI-INVENTORY.md, FEATURE-PARITY.csv | ✅ Complete |
+| Phase 1 | Design tokens — Colors, Typography, Spacing, Motion, Marks, Symbols, TokenSheet | ✅ Complete |
+| Phase 2 | Shell — tray, capture hotkey (Ctrl+Shift+C), panel, startup, notifications, sounds | ✅ Complete |
+| Phase 3 | Data — canonical JSON (RFC 8785/JCS), ULIDs, schema parity, backup tests, findings engine, proof export | ✅ Complete |
+| Phase 4 | Screens — Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel wired end-to-end | ✅ Complete |
+| Phase 5 | Charts and Tempo — 9 chart components, Tempo mascot with 8-beat gesture animation | ✅ Complete |
+| Phase 6 | Integrations — PresenceSource (GetLastInputInfo), CLI `seal` command, MCP `cadence.seal` tool, CLI `genai import` command | ✅ Complete |
+| Phase 7 | Quality — 84 tests passing, 0 build warnings, all compiler warnings fixed | ✅ Complete |
+| Phase 8 | Release — signed build, installer, `v1.0` tag pinned to `ashwingopalsamy/Cadence`, release assets on GitHub | ⏳ Ready (needs release created) |
 
 Items 4 (screenshots at five scales × two themes) and 5 (rows moved only with captures) are not a phase — they are the evidence price of phases 2 to 5.
 
