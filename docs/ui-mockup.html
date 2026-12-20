@@ -21,7 +21,7 @@
             --radius-small: 6px;
             --radius-pill: 10px;
             --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            --font-mono: 'Geist Mono', 'Cascadia Code', 'Consolas', monospace;
+            --font-mono: 'Cascadia Code', 'Consolas', monospace;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,11 +34,7 @@
             overflow: hidden;
         }
 
-        .app {
-            display: flex;
-            height: 100%;
-            width: 100%;
-        }
+        .app { display: flex; height: 100%; width: 100%; }
 
         /* Sidebar */
         .sidebar {
@@ -47,6 +43,7 @@
             border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
+            flex-shrink: 0;
         }
 
         .sidebar-header {
@@ -61,12 +58,15 @@
             height: 24px;
             border-radius: 50%;
             background: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #2A0E04;
+            font-weight: 700;
         }
 
-        .sidebar-header h1 {
-            font-size: 18px;
-            font-weight: 600;
-        }
+        .sidebar-header h1 { font-size: 18px; font-weight: 600; }
 
         .nav {
             flex: 1;
@@ -89,28 +89,27 @@
             cursor: pointer;
             font-size: 14px;
             text-align: left;
+            font-family: inherit;
             transition: background 0.15s;
+            width: 100%;
         }
 
-        .nav-item:hover {
-            background: var(--surface-elevated);
-        }
+        .nav-item:hover { background: var(--surface-elevated); }
 
         .nav-item.active {
             background: var(--accent);
             color: #2A0E04;
+            font-weight: 600;
         }
 
-        .symbol {
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
+        .symbol { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
 
         .sidebar-footer {
             border-top: 1px solid var(--border);
             padding: 24px 16px 0;
         }
+
+        .sidebar-footer .nav-item { color: var(--text-secondary); }
 
         /* Content */
         .content {
@@ -118,11 +117,13 @@
             background: var(--bg);
             overflow-y: auto;
             padding: 24px;
+            position: relative;
         }
 
-        .page-header {
-            margin-bottom: 16px;
-        }
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .page-header { margin-bottom: 16px; }
 
         .page-header h2 {
             font-size: 28px;
@@ -131,10 +132,7 @@
             margin-bottom: 4px;
         }
 
-        .page-subtitle {
-            font-size: 13px;
-            color: var(--text-secondary);
-        }
+        .page-subtitle { font-size: 13px; color: var(--text-secondary); }
 
         .divider {
             height: 1px;
@@ -142,10 +140,12 @@
             margin: 16px 0;
         }
 
+        .divider.no-margin { margin: 0; }
+
         /* Hero */
         .hero {
-            background: var(--color-world-bg, var(--surface));
-            color: var(--color-world-ink, var(--text-primary));
+            background: #FFD95A;
+            color: #1E1600;
             border-radius: var(--radius-card);
             padding: 24px 24px 16px;
             margin-bottom: 16px;
@@ -153,9 +153,7 @@
             overflow: hidden;
         }
 
-        .hero-words {
-            margin-bottom: 0;
-        }
+        .hero.words { background: #E8E9EC; color: #1E1600; }
 
         .kicker {
             font-size: 11px;
@@ -180,21 +178,22 @@
             overflow: hidden;
         }
 
-        .hero-pills {
-            display: flex;
-            gap: 6px;
-            margin-top: 8px;
-        }
+        .hero-pills { display: flex; gap: 6px; margin-top: 8px; }
 
         .pill {
-            background: var(--border);
+            background: var(--surface-elevated);
+            color: var(--text-primary);
             padding: 6px 14px;
             border-radius: var(--radius-pill);
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            opacity: 0.7;
+            border: none;
+            font-family: inherit;
         }
+
+        .pill:hover { background: var(--text-tertiary); }
+        .pill.active { background: var(--accent); color: #2A0E04; }
 
         /* Cards grid */
         .cards-grid {
@@ -204,9 +203,7 @@
             margin-bottom: 16px;
         }
 
-        @media (max-width: 800px) {
-            .cards-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 800px) { .cards-grid { grid-template-columns: 1fr; } }
 
         .card {
             background: var(--surface);
@@ -233,14 +230,9 @@
             margin-bottom: 0;
         }
 
-        .card-detail {
-            font-size: 12px;
-            color: var(--text-secondary);
-        }
+        .card-detail { font-size: 12px; color: var(--text-secondary); }
 
-        .plan-items {
-            margin-top: 12px;
-        }
+        .plan-items { margin-top: 12px; }
 
         .plan-item {
             display: flex;
@@ -248,26 +240,33 @@
             gap: 8px;
             background: transparent;
             border: none;
-            padding: 0;
+            padding: 6px 8px;
             cursor: pointer;
+            border-radius: var(--radius-small);
+            width: 100%;
+            font-family: inherit;
+            color: inherit;
+            text-align: left;
+            font-size: 13px;
         }
 
-        .plan-item:hover {
-            background: var(--border);
-            border-radius: var(--radius-small);
-        }
+        .plan-item:hover { background: var(--surface-elevated); }
 
         .plan-checkbox {
             width: 16px;
             height: 16px;
             accent-color: var(--accent-secondary);
+            flex-shrink: 0;
         }
+
+        .plan-item.done { opacity: 0.5; text-decoration: line-through; }
 
         .pebble {
             width: 10px;
             height: 10px;
             border-radius: 50%;
             background: #C4421B;
+            flex-shrink: 0;
         }
 
         /* Metrics */
@@ -333,6 +332,7 @@
             border: none;
             padding: 0;
             cursor: pointer;
+            font-family: inherit;
         }
 
         .found-list {
@@ -346,6 +346,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 13px;
         }
 
         .family-dot {
@@ -353,12 +354,10 @@
             height: 8px;
             border-radius: 50%;
             background: var(--family-color, var(--text-tertiary));
+            flex-shrink: 0;
         }
 
-        .found-title {
-            font-size: 13px;
-            flex: 1;
-        }
+        .found-title { flex: 1; }
 
         .found-origin {
             font-size: 10px;
@@ -410,6 +409,8 @@
             padding: 4px 0;
         }
 
+        .log-input::placeholder { color: var(--text-tertiary); }
+
         .log-hint {
             font-size: 11px;
             color: var(--text-tertiary);
@@ -421,6 +422,7 @@
             margin-bottom: 16px;
             display: flex;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .action-btn {
@@ -431,10 +433,12 @@
             font-weight: 600;
             cursor: pointer;
             padding: 0;
+            font-family: inherit;
         }
 
         .action-btn.accent { color: var(--accent); }
         .action-btn.secondary { color: var(--text-secondary); }
+        .action-btn:hover { text-decoration: underline; }
 
         /* Panel (floating) */
         .panel-preview {
@@ -462,12 +466,15 @@
             height: 28px;
             border-radius: 50%;
             background: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #2A0E04;
+            font-weight: 700;
         }
 
-        .panel-day {
-            font-size: 14px;
-            font-weight: 600;
-        }
+        .panel-day { font-size: 14px; font-weight: 600; }
 
         .close-btn {
             margin-left: auto;
@@ -476,7 +483,10 @@
             color: var(--text-secondary);
             font-size: 14px;
             cursor: pointer;
+            font-family: inherit;
         }
+
+        .close-btn:hover { color: var(--text-primary); }
 
         .panel-divider {
             height: 1px;
@@ -499,7 +509,10 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 13px;
         }
+
+        .panel-plan-item.done { opacity: 0.5; }
 
         .panel-entry-item {
             background: var(--surface-elevated);
@@ -509,6 +522,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            font-size: 13px;
         }
 
         .time {
@@ -516,6 +530,7 @@
             font-size: 11px;
             color: var(--text-tertiary);
             width: 40px;
+            flex-shrink: 0;
         }
 
         .panel-footer {
@@ -524,6 +539,7 @@
             margin-top: 12px;
             display: flex;
             gap: 16px;
+            flex-wrap: wrap;
         }
 
         .panel-footer-btn {
@@ -533,11 +549,15 @@
             font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            font-family: inherit;
         }
+
+        .panel-footer-btn:hover { text-decoration: underline; }
 
         .panel-keyhint {
             font-size: 11px;
             color: var(--text-tertiary);
+            margin-top: 8px;
         }
 
         /* Mockup banner */
@@ -547,181 +567,938 @@
             padding: 12px 16px;
             font-size: 13px;
             font-weight: 600;
-            border-radius: var(--radius-small);
-            margin-bottom: 24px;
-            display: inline-block;
+            border-radius: 0 0 var(--radius-small) 0;
+            margin-bottom: 0;
+            text-align: center;
         }
+
+        /* Log view */
+        .log-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .filter-chip.active { background: var(--accent); color: #2A0E04; border-color: var(--accent); }
+
+        .log-list { margin-bottom: 16px; }
+
+        .log-day-group {
+            margin-bottom: 16px;
+        }
+
+        .log-day-header {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .log-entry {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--surface);
+            border-radius: var(--radius-small);
+            padding: 10px 12px;
+            margin-bottom: 6px;
+        }
+
+        .log-entry:hover { background: var(--surface-elevated); }
+
+        .log-entry .time { width: 60px; }
+
+        .log-entry .desc { flex: 1; font-size: 13px; }
+
+        .log-entry .family-dot { margin-top: 6px; }
+
+        .log-entry .type-badge {
+            font-size: 10px;
+            font-family: var(--font-mono);
+            color: var(--text-tertiary);
+            background: var(--surface-elevated);
+            padding: 2px 8px;
+            border-radius: var(--radius-pill);
+            flex-shrink: 0;
+        }
+
+        .log-entry.adding { animation: slideIn 0.3s ease; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Insights view */
+        .chart-card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .chart-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .chart-subtitle {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+
+        .bar {
+            flex: 1;
+            background: var(--accent);
+            border-radius: 4px 4px 0 0;
+            min-height: 4px;
+            transition: height 0.3s;
+            position: relative;
+        }
+
+        .bar:hover { background: var(--accent-secondary); }
+
+        .bar-label {
+            font-size: 9px;
+            color: var(--text-tertiary);
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        .bar-chart-wrapper { display: flex; flex-direction: column; }
+
+        .line-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 100px;
+        }
+
+        .line-segment {
+            flex: 1;
+            background: var(--surface-elevated);
+            border-radius: 4px;
+            min-height: 4px;
+        }
+
+        .line-segment.done { background: var(--accent-secondary); }
+
+        /* Proof view */
+        .proof-card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .proof-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 12px;
+        }
+
+        .proof-item + .proof-item { border-top: 1px solid var(--border); }
+
+        .proof-check {
+            color: var(--accent-secondary);
+            font-weight: 700;
+            width: 20px;
+        }
+
+        .proof-hash {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-tertiary);
+            word-break: break-all;
+        }
+
+        .proof-status {
+            font-size: 12px;
+            color: var(--accent-secondary);
+            margin-top: 8px;
+        }
+
+        /* Recap view */
+        .recap-card {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .recap-word {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .recap-stat {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Inbox view */
+        .inbox-item {
+            background: var(--surface);
+            border-radius: var(--radius-small);
+            padding: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .inbox-item.unread { border-left: 3px solid var(--accent); }
+
+        .inbox-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--surface-elevated);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .inbox-content { flex: 1; }
+
+        .inbox-text { font-size: 13px; margin-bottom: 4px; }
+
+        .inbox-meta {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            font-family: var(--font-mono);
+        }
+
+        .inbox-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+        .inbox-btn {
+            background: var(--surface-elevated);
+            border: none;
+            color: var(--text-primary);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .inbox-btn.primary { background: var(--accent); color: #2A0E04; }
+
+        /* Settings view */
+        .settings-section {
+            background: var(--surface);
+            border-radius: var(--radius-card);
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .setting-row + .setting-row { border-top: 1px solid var(--border); }
+
+        .setting-label { color: var(--text-primary); }
+
+        .setting-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .setting-control {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 4px 10px;
+            border-radius: var(--radius-small);
+            font-size: 11px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .setting-control:hover { border-color: var(--accent); }
+
+        .toggle {
+            width: 36px;
+            height: 20px;
+            border-radius: 10px;
+            background: var(--text-tertiary);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: none;
+        }
+
+        .toggle.on { background: var(--accent-secondary); }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: white;
+            top: 2px;
+            left: 2px;
+            transition: left 0.2s;
+        }
+
+        .toggle.on::after { left: 18px; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--surface-elevated);
+            color: var(--text-primary);
+            padding: 12px 24px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--text-tertiary); border-radius: 4px; }
     </style>
 </head>
 <body>
-    <div class="mockup-banner">UI Mockup — replace with real screenshots from docs/screenshots/</div>
+    <div class="mockup-banner">UI Mockup — all views interactive. Replace with real screenshots from docs/screenshots/</div>
 
     <div class="app">
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <div class="mark"></div>
+                <div class="mark">C</div>
                 <h1>Cadence</h1>
             </div>
-            <nav class="nav">
-                <button class="nav-item active" title="Today">
+            <nav class="nav" id="nav">
+                <button class="nav-item active" data-view="today" title="Today">
                     <span class="symbol">📅</span> Today
                 </button>
-                <button class="nav-item" title="Log">
+                <button class="nav-item" data-view="log" title="Log">
                     <span class="symbol">📋</span> Log
                 </button>
-                <button class="nav-item" title="Insights">
+                <button class="nav-item" data-view="insights" title="Insights">
                     <span class="symbol">📊</span> Insights
                 </button>
-                <button class="nav-item" title="Proof">
+                <button class="nav-item" data-view="proof" title="Proof">
                     <span class="symbol">🔐</span> Proof
                 </button>
-                <button class="nav-item" title="Recap">
+                <button class="nav-item" data-view="recap" title="Recap">
                     <span class="symbol">📖</span> Recap
                 </button>
-                <button class="nav-item" title="Inbox">
+                <button class="nav-item" data-view="inbox" title="Inbox">
                     <span class="symbol">📥</span> Inbox
+                    <span id="inbox-badge" style="margin-left:auto;font-size:10px;background:var(--accent-danger);color:#fff;padding:2px 8px;border-radius:10px;">3</span>
                 </button>
             </nav>
             <div class="sidebar-footer">
-                <button class="nav-item" title="Settings" style="color: var(--text-secondary)">
+                <button class="nav-item" data-view="settings" title="Settings">
                     <span class="symbol">⚙️</span> Settings
                 </button>
             </div>
         </aside>
 
         <!-- Main content -->
-        <main class="content">
-            <div class="page-header">
-                <h2>Today</h2>
-                <p class="page-subtitle">Everything, newest first, grouped by day</p>
-            </div>
+        <main class="content" id="content">
+            <!-- ===== TODAY ===== -->
+            <section class="view active" id="view-today">
+                <div class="page-header">
+                    <h2>Today</h2>
+                    <p class="page-subtitle">Everything, newest first, grouped by day</p>
+                </div>
+                <div class="divider"></div>
 
-            <div class="divider"></div>
+                <!-- Hero -->
+                <section class="hero">
+                    <span class="kicker">Thursday 1 Oct · first activity 09:41</span>
+                    <h1 class="headline">Right in your rhythm.</h1>
+                    <p class="sentence">You have logged 5 items, about your usual for now.</p>
+                    <div class="hero-pills">
+                        <button class="pill active" onclick="showToast('Back to today')">Back to today</button>
+                        <button class="pill" onclick="showToast('Reopen day')">Reopen day</button>
+                    </div>
+                </section>
 
-            <!-- Hero -->
-            <section class="hero" style="--color-world-bg: #FFD95A; --color-world-ink: #1E1600;">
-                <span class="kicker">Thursday 1 Oct · first activity 09:41</span>
-                <h1 class="headline">Right in your rhythm.</h1>
-                <p class="sentence">You have logged 5 items, about your usual for now.</p>
-                <div class="hero-pills">
-                    <button class="pill">Back to today</button>
-                    <button class="pill">Reopen day</button>
+                <!-- Plan vs Done -->
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-label">Your plan</span>
+                        </div>
+                        <h3 class="card-value">3 tasks</h3>
+                        <p class="card-detail" id="plan-detail">67% of plan complete</p>
+                        <div class="plan-items">
+                            <button class="plan-item done" onclick="togglePlanItem(this)">
+                                <input type="checkbox" class="plan-checkbox" checked>
+                                <span>Ship retry budget for capture path</span>
+                                <span class="pebble" style="background: var(--accent-secondary);"></span>
+                            </button>
+                            <button class="plan-item" onclick="togglePlanItem(this)">
+                                <input type="checkbox" class="plan-checkbox">
+                                <span>Review ACME-482913</span>
+                                <span class="pebble"></span>
+                            </button>
+                            <button class="plan-item" onclick="togglePlanItem(this)">
+                                <input type="checkbox" class="plan-checkbox">
+                                <span>Daily stand-up</span>
+                                <span class="pebble" style="background: #666470;"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-label">Done</span>
+                        </div>
+                        <h3 class="card-value" id="done-count" style="color: var(--accent-secondary);">2</h3>
+                        <p class="card-detail" id="done-detail">2 of 3 resolved</p>
+                    </div>
+                </div>
+
+                <!-- Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Delivery</div>
+                        <div class="metric-value">3</div>
+                        <div class="metric-sentence">You have merged pull requests today</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Reviews</div>
+                        <div class="metric-value">2</div>
+                        <div class="metric-sentence">Code and document reviews today</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Day length</div>
+                        <div class="metric-value">7h</div>
+                        <div class="metric-sentence">First activity to now</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Beyond the plan</div>
+                        <div class="metric-value">4</div>
+                        <div class="metric-sentence">Meetings, mentoring and incidents</div>
+                    </div>
+                </div>
+
+                <!-- Found today -->
+                <section class="found-section">
+                    <div class="section-header">
+                        <span class="section-label">Found today</span>
+                        <button class="see-all" onclick="showToast('See everything')">See everything</button>
+                    </div>
+                    <div class="found-list">
+                        <div class="found-item">
+                            <div class="family-dot" style="--family-color: #22C98A;"></div>
+                            <span class="found-title">Merged ACME-4821 retry fix</span>
+                            <span class="found-origin">github</span>
+                        </div>
+                        <div class="found-item">
+                            <div class="family-dot" style="--family-color: #5B93FF;"></div>
+                            <span class="found-title">Reviewed design doc v2</span>
+                            <span class="found-origin">self</span>
+                        </div>
+                        <div class="found-item">
+                            <div class="family-dot" style="--family-color: #FF8438;"></div>
+                            <span class="found-title">Investigated checkout flakiness</span>
+                            <span class="found-origin">agent</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Action buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showToast('Plan your day')">Plan your day</button>
+                    <button class="action-btn accent" onclick="showToast('Wrap up day')">Wrap up</button>
+                    <button class="action-btn secondary" onclick="showToast('Not working today')">Not working today</button>
+                </div>
+
+                <!-- Log field -->
+                <section class="log-field">
+                    <div class="log-label">Log something</div>
+                    <p class="log-sentence">One line is enough.</p>
+                    <div class="log-input-wrapper">
+                        <input type="text" class="log-input" id="log-input-today" placeholder="Merged ACME-4821 retry fix" onkeydown="if(event.key==='Enter'){addLogEntry(this.value); this.value='';}">
+                    </div>
+                    <p class="log-hint">From anywhere: press Ctrl+Shift+C.</p>
+                </section>
+            </section>
+
+            <!-- ===== LOG ===== -->
+            <section class="view" id="view-log">
+                <div class="page-header">
+                    <h2>Log</h2>
+                    <p class="page-subtitle">Everything you've logged, grouped by day</p>
+                </div>
+                <div class="divider"></div>
+
+                <div class="log-controls">
+                    <button class="filter-chip active" onclick="setLogFilter('all', this)">All</button>
+                    <button class="filter-chip" onclick="setLogFilter('plan', this)">Plan</button>
+                    <button class="filter-chip" onclick="setLogFilter('done', this)">Done</button>
+                    <button class="filter-chip" onclick="setLogFilter('found', this)">Found</button>
+                    <span style="flex:1;"></span>
+                    <button class="action-btn" onclick="showToast('Clear log')">Clear log</button>
+                </div>
+
+                <div class="log-field" style="margin-bottom:16px;">
+                    <div class="log-label">Log something</div>
+                    <div class="log-input-wrapper">
+                        <input type="text" class="log-input" id="log-input-log" placeholder="Type to add a new entry..." onkeydown="if(event.key==='Enter'){addLogEntry(this.value, true); this.value='';}">
+                    </div>
+                </div>
+
+                <div class="log-list" id="log-list">
+                    <div class="log-day-group">
+                        <div class="log-day-header">Thursday 1 Oct · 5 entries</div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">09:41</span>
+                            <span class="desc">Merged ACME-4821 retry fix</span>
+                            <span class="family-dot" style="--family-color: #22C98A;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">10:12</span>
+                            <span class="desc">Reviewed design doc v2</span>
+                            <span class="family-dot" style="--family-color: #5B93FF;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                        <div class="log-entry" data-type="plan">
+                            <span class="time">11:03</span>
+                            <span class="desc">Ship retry budget for capture path</span>
+                            <span class="family-dot" style="--family-color: #32D74B;"></span>
+                            <span class="type-badge">plan</span>
+                        </div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">11:45</span>
+                            <span class="desc">Investigated checkout flakiness</span>
+                            <span class="family-dot" style="--family-color: #FF8438;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                        <div class="log-entry" data-type="done">
+                            <span class="time">12:30</span>
+                            <span class="desc">Daily stand-up</span>
+                            <span class="family-dot" style="--family-color: #666470;"></span>
+                            <span class="type-badge">done</span>
+                        </div>
+                    </div>
+                    <div class="log-day-group">
+                        <div class="log-day-header">Wednesday 30 Sep · 3 entries</div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">09:05</span>
+                            <span class="desc">Merged ACME-4820 auth fix</span>
+                            <span class="family-dot" style="--family-color: #22C98A;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                        <div class="log-entry" data-type="plan">
+                            <span class="time">10:40</span>
+                            <span class="desc">Review ACME-482913</span>
+                            <span class="family-dot" style="--family-color: #32D74B;"></span>
+                            <span class="type-badge">plan</span>
+                        </div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">14:20</span>
+                            <span class="desc">Refactored metrics collector</span>
+                            <span class="family-dot" style="--family-color: #5B93FF;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                    </div>
+                    <div class="log-day-group">
+                        <div class="log-day-header">Tuesday 29 Sep · 2 entries</div>
+                        <div class="log-entry" data-type="found">
+                            <span class="time">09:30</span>
+                            <span class="desc">Synced calendar reminders</span>
+                            <span class="family-dot" style="--family-color: #5B93FF;"></span>
+                            <span class="type-badge">found</span>
+                        </div>
+                        <div class="log-entry" data-type="done">
+                            <span class="time">15:15</span>
+                            <span class="desc">Code review ACME-4819</span>
+                            <span class="family-dot" style="--family-color: #666470;"></span>
+                            <span class="type-badge">done</span>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- Plan vs Done -->
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-label">Your plan</span>
-                    </div>
-                    <h3 class="card-value">3 tasks</h3>
-                    <p class="card-detail">67% of plan complete</p>
-                    <div class="plan-items">
-                        <button class="plan-item">
-                            <input type="checkbox" class="plan-checkbox" checked>
-                            <span>Ship retry budget for capture path</span>
-                            <span class="pebble" style="background: var(--accent-secondary);"></span>
-                        </button>
-                        <button class="plan-item">
-                            <input type="checkbox" class="plan-checkbox">
-                            <span>Review ACME-482913</span>
-                            <span class="pebble"></span>
-                        </button>
-                        <button class="plan-item">
-                            <input type="checkbox" class="plan-checkbox">
-                            <span>Daily stand-up</span>
-                            <span class="pebble" style="background: #666470;"></span>
-                        </button>
-                    </div>
+            <!-- ===== INSIGHTS ===== -->
+            <section class="view" id="view-insights">
+                <div class="page-header">
+                    <h2>Insights</h2>
+                    <p class="page-subtitle">Patterns across your days</p>
                 </div>
-                <div class="card">
-                    <div class="card-header">
-                        <span class="card-label">Done</span>
-                    </div>
-                    <h3 class="card-value" style="color: var(--accent-secondary);">2</h3>
-                    <p class="card-detail">2 of 3 resolved</p>
-                </div>
-            </div>
+                <div class="divider"></div>
 
-            <!-- Metrics -->
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-label">Delivery</div>
-                    <div class="metric-value">3</div>
-                    <div class="metric-sentence">You have merged pull requests today</div>
+                <div class="chart-card">
+                    <div class="chart-title">Plan completion over time</div>
+                    <div class="chart-subtitle">Last 7 days · % of planned tasks resolved</div>
+                    <div class="bar-chart">
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 100%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 100%;"></div>
+                    </div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-label">Reviews</div>
-                    <div class="metric-value">2</div>
-                    <div class="metric-sentence">Code and document reviews today</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Day length</div>
-                    <div class="metric-value">7h</div>
-                    <div class="metric-sentence">First activity to now</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-label">Beyond the plan</div>
-                    <div class="metric-value">4</div>
-                    <div class="metric-sentence">Meetings, mentoring and incidents</div>
-                </div>
-            </div>
 
-            <!-- Found today -->
-            <section class="found-section">
-                <div class="section-header">
-                    <span class="section-label">Found today</span>
-                    <button class="see-all">See everything</button>
+                <div class="chart-card">
+                    <div class="chart-title">Day length</div>
+                    <div class="chart-subtitle">Last 14 days · first activity to last</div>
+                    <div class="line-chart">
+                        <div class="line-segment" style="flex: 1; height: 40%;"></div>
+                        <div class="line-segment done" style="flex: 1; height: 55%;"></div>
+                        <div class="line-segment" style="flex: 1; height: 70%;"></div>
+                        <div class="line-segment done" style="flex: 1; height: 65%;"></div>
+                        <div class="line-segment" style="flex: 1; height: 80%;"></div>
+                        <div class="line-segment done" style="flex: 1; height: 75%;"></div>
+                        <div class="line-segment" style="flex: 1; height: 90%;"></div>
+                        <div class="line-segment done" style="flex: 1; height: 85%;"></div>
+                    </div>
                 </div>
-                <div class="found-list">
-                    <div class="found-item">
-                        <div class="family-dot" style="--family-color: #22C98A;"></div>
-                        <span class="found-title">Merged ACME-4821 retry fix</span>
-                        <span class="found-origin">github</span>
+
+                <div class="chart-card">
+                    <div class="chart-title">By family</div>
+                    <div class="chart-subtitle">Distribution of logged items</div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="width:80px;font-size:12px;">Delivery</span>
+                            <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:20px;">
+                                <div style="width:70%;background:var(--accent-secondary);border-radius:4px;height:20px;"></div>
+                            </div>
+                            <span style="font-size:11px;color:var(--text-tertiary);width:40px;text-align:right;">70%</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="width:80px;font-size:12px;">Reviews</span>
+                            <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:20px;">
+                                <div style="width:45%;background:#5B93FF;border-radius:4px;height:20px;"></div>
+                            </div>
+                            <span style="font-size:11px;color:var(--text-tertiary);width:40px;text-align:right;">45%</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="width:80px;font-size:12px;">Meetings</span>
+                            <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:20px;">
+                                <div style="width:55%;background:#FF9F0A;border-radius:4px;height:20px;"></div>
+                            </div>
+                            <span style="font-size:11px;color:var(--text-tertiary);width:40px;text-align:right;">55%</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <span style="width:80px;font-size:12px;">Found</span>
+                            <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:20px;">
+                                <div style="width:60%;background:#22C98A;border-radius:4px;height:20px;"></div>
+                            </div>
+                            <span style="font-size:11px;color:var(--text-tertiary);width:40px;text-align:right;">60%</span>
+                        </div>
                     </div>
-                    <div class="found-item">
-                        <div class="family-dot" style="--family-color: #5B93FF;"></div>
-                        <span class="found-title">Reviewed design doc v2</span>
-                        <span class="found-origin">self</span>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-title">Streak</div>
+                    <div class="chart-subtitle">Consecutive days with at least one entry</div>
+                    <div style="display:flex; gap:4px; align-items:flex-end; height:60px;">
+                        <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:20%;"></div>
+                        <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:30%;"></div>
+                        <div style="flex:1;background:var(--surface-elevated);border-radius:4px;height:40%;"></div>
+                        <div style="flex:1;background:var(--accent-secondary);border-radius:4px;height:100%;"></div>
+                        <div style="flex:1;background:var(--accent-secondary);border-radius:4px;height:100%;"></div>
+                        <div style="flex:1;background:var(--accent-secondary);border-radius:4px;height:100%;"></div>
+                        <div style="flex:1;background:var(--accent-secondary);border-radius:4px;height:100%;"></div>
                     </div>
-                    <div class="found-item">
-                        <div class="family-dot" style="--family-color: #FF8438;"></div>
-                        <span class="found-title">Investigated checkout flakiness</span>
-                        <span class="found-origin">agent</span>
+                    <div class="chart-subtitle" style="margin:8px 0 0;">14-day streak 🔥</div>
+                </div>
+            </section>
+
+            <!-- ===== PROOF ===== -->
+            <section class="view" id="view-proof">
+                <div class="page-header">
+                    <h2>Proof</h2>
+                    <p class="page-subtitle">Cryptographic chain verification</p>
+                </div>
+                <div class="divider"></div>
+
+                <div class="proof-card">
+                    <div class="section-header" style="margin-bottom:12px;">
+                        <span class="section-label">Proof file</span>
+                        <button class="see-all" onclick="showToast('Export proof.json')">Export</button>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>Schema: cadence.proof/1</span>
+                        <span class="proof-hash" style="margin-left:auto;">sha256:3f2a1c...</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>Events: 28</span>
+                        <span class="proof-hash" style="margin-left:auto;">genesis: 7b9e01...</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>Chain hash verified</span>
+                        <span class="proof-hash" style="margin-left:auto;">latest: 9d4f22...</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>Last sealed day: 2026-10-01</span>
+                        <span class="proof-hash" style="margin-left:auto;">day hash: c1a8e3...</span>
+                    </div>
+                    <div class="proof-status">All checks passed ✓</div>
+                </div>
+
+                <div class="proof-card">
+                    <div class="section-label" style="margin-bottom:8px;">Chain (most recent first)</div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>LedgerEvent #27</span>
+                        <span class="proof-hash" style="margin-left:auto;">a3f2b1c9d4e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>LedgerEvent #26</span>
+                        <span class="proof-hash" style="margin-left:auto;">b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>LedgerEvent #25</span>
+                        <span class="proof-hash" style="margin-left:auto;">c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-check">✓</span>
+                        <span>LedgerEvent #24</span>
+                        <span class="proof-hash" style="margin-left:auto;">d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4</span>
+                    </div>
+                    <button class="see-all" onclick="showToast('Show all 28 events')">Show all</button>
+                </div>
+            </section>
+
+            <!-- ===== RECAP ===== -->
+            <section class="view" id="view-recap">
+                <div class="page-header">
+                    <h2>Recap</h2>
+                    <p class="page-subtitle">Your day, told as a story</p>
+                </div>
+                <div class="divider"></div>
+
+                <div class="recap-card">
+                    <div class="section-header" style="margin-bottom:12px;">
+                        <span class="section-label">Thursday 1 Oct</span>
+                        <button class="see-all" onclick="showToast('Select day')">Day</button>
+                    </div>
+                    <p class="recap-word">You started the day at 09:41 with a merge of the ACME-4821 retry fix. By 11:03 you had three tasks planned and you shipped one. The review of the design doc took you to midday, and the daily stand-up closed the morning. You logged a checkout investigation at 11:45 and finished with a code review at 12:30 — a full day, well balanced.</p>
+                    <p class="recap-stat">5 entries · 2 tasks resolved · 7h day length</p>
+                </div>
+
+                <div class="recap-card">
+                    <div class="section-label" style="margin-bottom:8px;">Words from your day</div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div class="recap-word" style="font-size:13px;">"Retry budget for capture path" — shipped, unblocks the flaky checkout</div>
+                        <div class="recap-word" style="font-size:13px;">"Reviewed design doc v2" — found two gaps in the metrics schema</div>
+                        <div class="recap-word" style="font-size:13px;">"Investigated checkout flakiness" — narrowed to a single race condition</div>
                     </div>
                 </div>
             </section>
 
-            <!-- Action buttons -->
-            <div class="action-buttons">
-                <button class="action-btn">Plan your day</button>
-                <button class="action-btn accent">Wrap up</button>
-                <button class="action-btn secondary">Not working today</button>
-            </div>
-
-            <!-- Log field -->
-            <section class="log-field">
-                <div class="log-label">Log something</div>
-                <p class="log-sentence">One line is enough.</p>
-                <div class="log-input-wrapper">
-                    <input type="text" class="log-input" placeholder="Merged ACME-4821 retry fix">
+            <!-- ===== INBOX ===== -->
+            <section class="view" id="view-inbox">
+                <div class="page-header">
+                    <h2>Inbox</h2>
+                    <p class="page-subtitle">Findings, alerts, and things to do</p>
                 </div>
-                <p class="log-hint">From anywhere: press Ctrl+Shift+C.</p>
+                <div class="divider"></div>
+
+                <div class="inbox-item unread">
+                    <div class="inbox-icon">⚠️</div>
+                    <div class="inbox-content">
+                        <div class="inbox-text">Missing logout: Thursday 1 Oct has activity but no day.sealed event</div>
+                        <div class="inbox-meta">missing_logout · warn · 2 min ago</div>
+                        <div class="inbox-actions">
+                            <button class="inbox-btn primary" onclick="showToast('Reopen day')">Reopen day</button>
+                            <button class="inbox-btn" onclick="dismissInbox(this)">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inbox-item unread">
+                    <div class="inbox-icon">📊</div>
+                    <div class="inbox-content">
+                        <div class="inbox-text">GenAI usage is 22% of your day, above your 15% baseline</div>
+                        <div class="inbox-meta">genai_mismatch · warn · 15 min ago</div>
+                        <div class="inbox-actions">
+                            <button class="inbox-btn" onclick="showToast('View insights')">View insights</button>
+                            <button class="inbox-btn" onclick="dismissInbox(this)">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inbox-item unread">
+                    <div class="inbox-icon">📋</div>
+                    <div class="inbox-content">
+                        <div class="inbox-text">Plan overflow: Wednesday 30 Sep had more plan items than task resolutions</div>
+                        <div class="inbox-meta">plan_overflow · info · 1 hour ago</div>
+                        <div class="inbox-actions">
+                            <button class="inbox-btn" onclick="showToast('View log')">View log</button>
+                            <button class="inbox-btn" onclick="dismissInbox(this)">Dismiss</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inbox-item">
+                    <div class="inbox-icon">🔔</div>
+                    <div class="inbox-content">
+                        <div class="inbox-text">Backup created automatically (daily)</div>
+                        <div class="inbox-meta">backup · info · yesterday</div>
+                    </div>
+                </div>
+
+                <div class="inbox-item">
+                    <div class="inbox-icon">ℹ️</div>
+                    <div class="inbox-content">
+                        <div class="inbox-text">Your Cadence data is stored locally in %LOCALAPPDATA%\Cadence\</div>
+                        <div class="inbox-meta">info · yesterday</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SETTINGS ===== -->
+            <section class="view" id="view-settings">
+                <div class="page-header">
+                    <h2>Settings</h2>
+                    <p class="page-subtitle">Data location, backup, and identity</p>
+                </div>
+                <div class="divider"></div>
+
+                <div class="settings-section">
+                    <div class="section-label" style="margin-bottom:12px;">Data</div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Data location</div>
+                            <div class="setting-desc">%LOCALAPPDATA%\Cadence\</div>
+                        </div>
+                        <button class="setting-control" onclick="showToast('Open folder')">Open folder</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Daily backups</div>
+                            <div class="setting-desc">Keep 14 days</div>
+                        </div>
+                        <button class="setting-control" onclick="showToast('Retention: 14 days')">14 days</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Weekly backups</div>
+                            <div class="setting-desc">Keep 8 weeks</div>
+                        </div>
+                        <button class="setting-control" onclick="showToast('Retention: 8 weeks')">8 weeks</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Manual backup</div>
+                            <div class="setting-desc">Create a backup now</div>
+                        </div>
+                        <button class="inbox-btn primary" onclick="showToast('Backup created')">Backup now</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Export proof</div>
+                            <div class="setting-desc">Generate proof.json for verification</div>
+                        </div>
+                        <button class="inbox-btn primary" onclick="showToast('proof.json exported')">Export</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-label" style="margin-bottom:12px;">Capture</div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Capture hotkey</div>
+                            <div class="setting-desc">Ctrl+Shift+C — log from anywhere</div>
+                        </div>
+                        <button class="setting-control" onclick="showToast('Hotkey: Ctrl+Shift+C')">Change</button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Start at login</div>
+                            <div class="setting-desc">Launch Cadence when you log in</div>
+                        </div>
+                        <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Notifications</div>
+                            <div class="setting-desc">Show day findings in the inbox</div>
+                        </div>
+                        <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="section-label" style="margin-bottom:12px;">About</div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Version</div>
+                            <div class="setting-desc">v1.0.0 (Windows port)</div>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <div class="setting-label">Parity</div>
+                            <div class="setting-desc">50 of 123 UI items done (41%)</div>
+                        </div>
+                    </div>
+                </div>
             </section>
         </main>
 
-        <!-- Panel preview -->
-        <aside class="panel-preview">
+        <!-- Panel preview (shown on Today) -->
+        <aside class="panel-preview" id="panel-preview">
             <div class="panel-header">
-                <div class="panel-mark"></div>
+                <div class="panel-mark">C</div>
                 <span class="panel-day">Thursday 1 Oct</span>
-                <button class="close-btn">✕</button>
+                <button class="close-btn" onclick="closePanel()">✕</button>
             </div>
             <div class="panel-divider"></div>
             <div class="panel-section-title">Today's plan</div>
-            <div class="panel-plan-item">
+            <div class="panel-plan-item done">
                 <input type="checkbox" checked>
                 <span>Ship retry budget</span>
             </div>
@@ -735,15 +1512,134 @@
                 <span class="time">09:41</span>
                 <span>Merged ACME-4821 retry fix</span>
             </div>
-            <div class="panel-footer">
-                <button class="panel-footer-btn">Open Cadence</button>
-                <button class="panel-footer-btn">Insights</button>
-                <button class="panel-footer-btn">Recap</button>
-                <span style="color: var(--text-tertiary);">|</span>
-                <button class="panel-footer-btn">Day off</button>
+            <div class="panel-entry-item">
+                <span class="time">11:45</span>
+                <span>Investigated checkout flakiness</span>
             </div>
-            <div class="panel-keyhint" style="margin-top: 8px;">Ctrl+Shift+C to log from anywhere</div>
+            <div class="panel-footer">
+                <button class="panel-footer-btn" onclick="showToast('Open Cadence')">Open Cadence</button>
+                <button class="panel-footer-btn" onclick="showToast('Insights')">Insights</button>
+                <button class="panel-footer-btn" onclick="showToast('Recap')">Recap</button>
+                <span style="color: var(--text-tertiary);">|</span>
+                <button class="panel-footer-btn" onclick="showToast('Day off')">Day off</button>
+            </div>
+            <div class="panel-keyhint">Ctrl+Shift+C to log from anywhere</div>
         </aside>
     </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Navigation
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + viewId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector('[data-view="' + viewId + '"]').classList.add('active');
+            // Panel only on Today
+            document.getElementById('panel-preview').style.display = viewId === 'today' ? 'block' : 'none';
+        }
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => showView(item.dataset.view));
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._timer);
+            toast._timer = setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // Plan item toggle
+        function togglePlanItem(btn) {
+            btn.classList.toggle('done');
+            const checkbox = btn.querySelector('.plan-checkbox');
+            checkbox.checked = !checkbox.checked;
+            updatePlanCounts();
+        }
+
+        function updatePlanCounts() {
+            const items = document.querySelectorAll('.plan-item');
+            const done = document.querySelectorAll('.plan-item.done');
+            const total = items.length;
+            const doneCount = done.length;
+            document.getElementById('done-count').textContent = doneCount;
+            document.getElementById('done-detail').textContent = doneCount + ' of ' + total + ' resolved';
+            const pct = Math.round(doneCount / total * 100);
+            document.getElementById('plan-detail').textContent = pct + '% of plan complete';
+        }
+
+        // Log filter
+        function setLogFilter(filter, btn) {
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            // Simple client-side filter: highlight matching entries
+            document.querySelectorAll('.log-entry').forEach(entry => {
+                if (filter === 'all') {
+                    entry.style.display = '';
+                } else if (entry.dataset.type === filter) {
+                    entry.style.display = '';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        }
+
+        // Add log entry
+        function addLogEntry(text, fromLogView) {
+            if (!text || !text.trim()) return;
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const entry = document.createElement('div');
+            entry.className = 'log-entry adding';
+            entry.dataset.type = 'found';
+            entry.innerHTML = `
+                <span class="time">${time}</span>
+                <span class="desc">${text}</span>
+                <span class="family-dot" style="--family-color: #5B93FF;"></span>
+                <span class="type-badge">found</span>
+            `;
+            const list = document.getElementById('log-list');
+            // Add to first day group or create new
+            let firstGroup = list.querySelector('.log-day-group');
+            if (firstGroup) {
+                firstGroup.appendChild(entry);
+            } else {
+                const group = document.createElement('div');
+                group.className = 'log-day-group';
+                group.innerHTML = '<div class="log-day-header">Today · 1 entry</div>';
+                group.appendChild(entry);
+                list.appendChild(group);
+            }
+            showToast('Logged: ' + text);
+            // Update Today view if visible
+            if (!fromLogView && document.getElementById('view-today').classList.contains('active')) {
+                // Update the log input hint
+            }
+        }
+
+        // Dismiss inbox item
+        function dismissInbox(btn) {
+            btn.closest('.inbox-item').style.opacity = '0.4';
+            showToast('Dismissed');
+        }
+
+        // Panel
+        function closePanel() {
+            document.getElementById('panel-preview').style.display = 'none';
+        }
+
+        // Ctrl+Shift+C shortcut (mock)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'C') {
+                e.preventDefault();
+                showToast('Log field focused (mock)');
+                const input = document.getElementById('log-input-today');
+                input.focus();
+            }
+        });
+    </script>
 </body>
 </html>
