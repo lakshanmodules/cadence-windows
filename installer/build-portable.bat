@@ -6,12 +6,20 @@ echo Cadence Portable Builder
 echo ========================================
 echo.
 
-echo Building .NET application...
+echo Publishing .NET application (self-contained)...
 cd ..
-dotnet build Cadence-Windows.sln -c Release
+dotnet publish src/Cadence.App/Cadence.App.csproj -c Release -r win-x64 --self-contained true -o installer/Publish/App
 if errorlevel 1 (
     echo.
     echo Build failed!
+    pause
+    exit /b 1
+)
+
+dotnet publish src/Cadence.Cli/Cadence.Cli.csproj -c Release -r win-x64 --self-contained true -o installer/Publish/Cli
+if errorlevel 1 (
+    echo.
+    echo CLI build failed!
     pause
     exit /b 1
 )
@@ -25,9 +33,16 @@ REM Create portable directory
 if exist "Portable" rmdir /s /q Portable
 mkdir Portable
 
-REM Copy application files
-xcopy /s /y /i "..\src\Cadence.App\bin\Release\net9.0-windows\*" "Portable\" >nul
-xcopy /y "..\src\Cadence.Cli\bin\Release\net9.0\cadence.exe" "Portable\" >nul
+REM Copy self-contained application files (includes .NET runtime)
+xcopy /s /y /i "Publish\App\*" "Portable\" >nul
+
+REM Copy CLI executable and dependencies
+xcopy /s /y /i "Publish\Cli\*" "Portable\Cli\" >nul
+
+REM Rename CLI executable for convenience
+if exist "Portable\Cli\cadence.exe" (
+    move /y "Portable\Cli\cadence.exe" "Portable\cadence.exe" >nul
+)
 
 REM Create zip file
 if not exist "Output" mkdir Output

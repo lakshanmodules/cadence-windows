@@ -24,9 +24,54 @@ See [`UI-PARITY.csv`](UI-PARITY.csv) for the complete item-by-item breakdown.
 
 ## Download
 
-### Option 1: Build Portable Version (Recommended)
+All packages are available at the [Releases page](https://github.com/lakshanmodules/cadence-windows/releases) (v1.0.0).
 
-Build the portable version from source:
+### Option 1: Self-Contained Portable (Recommended — works on any Windows PC)
+
+Download: `Cadence-Portable-1.0.0-SelfContained.zip` (108.8 MB)
+
+This includes the complete .NET 9 runtime — **no installation required**. Extract and run on any Windows 10/11 x64 system.
+
+```cmd
+# Extract the ZIP, then run:
+Cadence.exe          # Main WPF application
+cli\cadence.exe      # CLI tool (27 commands)
+```
+
+### Option 2: Framework-Dependent Portable (Smaller download)
+
+Download: `Cadence-Portable-1.0.0.zip` (14.8 MB)
+
+Requires .NET 9 runtime to be installed first:
+
+```cmd
+# Install .NET 9 runtime (one-time)
+winget install Microsoft.DotNet.Runtime.9
+
+# Extract the ZIP, then run:
+Cadence.exe          # Main WPF application
+cli\cadence.exe      # CLI tool (27 commands)
+```
+
+### Option 3: Windows Installer
+
+Download: `Cadence-Setup-1.0.0.exe` (4.0 MB)
+
+Standard Windows installer — installs to `C:\Program Files\Cadence` with Start Menu shortcut.
+
+Requires .NET 9 runtime:
+
+```cmd
+# Install .NET 9 runtime (one-time)
+winget install Microsoft.DotNet.Runtime.9
+
+# Run the installer
+Cadence-Setup-1.0.0.exe
+```
+
+### Build from Source
+
+Build everything yourself (requires .NET 9 SDK):
 
 ```cmd
 # Clone the repository
@@ -36,35 +81,11 @@ cd cadence-windows
 # Build portable package
 cd installer
 build-portable.bat
-```
 
-Output: `installer/Output/Cadence-Portable-1.0.0.zip` (15 MB)
-
-Extract and run:
-- `Cadence.exe` — Main WPF application
-- `cadence.exe` — CLI tool (27 commands)
-
-### Option 2: Build Windows Installer
-
-Build the installer with Inno Setup:
-
-```cmd
-# Install Inno Setup
+# Build installer (requires Inno Setup)
 winget install -e --id JRSoftware.InnoSetup
-
-# Build installer
-cd installer
 build-installer.bat
 ```
-
-Output: `installer/Output/Cadence-Setup-1.0.0.exe`
-
-### Option 3: GitHub Release (Coming Soon)
-
-Pre-built packages will be available at:
-**[Releases](https://github.com/lakshanmodules/cadence-windows/releases)**
-
-*Release v1.0.0 is being prepared. Check back soon for downloadable packages.*
 
 ---
 
@@ -177,23 +198,32 @@ See [`src/Cadence.Cli/`](src/Cadence.Cli/) for the full command list.
 
 ## Quick Start
 
-### Option 1: Build Portable Version (Recommended)
+### Option 1: Download Self-Contained Portable (Recommended)
 
-Build from source (requires .NET 9 SDK):
+Download `Cadence-Portable-1.0.0-SelfContained.zip` (108.8 MB) from [Releases](https://github.com/lakshanmodules/cadence-windows/releases). Extract and run:
 
 ```cmd
-git clone https://github.com/lakshanmodules/cadence-windows.git
-cd cadence-windows\installer
-build-portable.bat
+Cadence.exe          # Main WPF application
+cli\cadence.exe      # CLI tool (27 commands)
 ```
 
-Extract `installer/Output/Cadence-Portable-1.0.0.zip` and run:
-- `Cadence.exe` — Main WPF application
-- `cadence.exe` — CLI tool
+No .NET installation required — the runtime is included.
 
-No installation required after extraction.
+### Option 2: Download Framework-Dependent Portable
 
-### Option 2: Build from Source
+Download `Cadence-Portable-1.0.0.zip` (14.8 MB) from [Releases](https://github.com/lakshanmodules/cadence-windows/releases). Requires .NET 9 runtime:
+
+```cmd
+winget install Microsoft.DotNet.Runtime.9
+# Then extract and run:
+Cadence.exe
+```
+
+### Option 3: Download Windows Installer
+
+Download `Cadence-Setup-1.0.0.exe` (4.0 MB) from [Releases](https://github.com/lakshanmodules/cadence-windows/releases). Run the installer — it installs Cadence to `C:\Program Files\Cadence` with Start Menu shortcut.
+
+### Option 4: Build from Source
 
 **Prerequisites:**
 - Windows 10/11
@@ -219,19 +249,6 @@ dotnet run --project src/Cadence.App -c Release
 ```
 
 The app launches to **TodayView**.
-
-### Option 3: Build Windows Installer
-
-```cmd
-# Install Inno Setup
-winget install -e --id JRSoftware.InnoSetup
-
-# Build installer
-cd installer
-build-installer.bat
-```
-
-Output: `installer/Output/Cadence-Setup-1.0.0.exe`
 
 ### CI / GitHub Actions
 

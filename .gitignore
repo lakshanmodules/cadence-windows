@@ -42,5 +42,9 @@ config.json
 .vscode/
 *.code-workspace
 
+# Build artifacts (installer outputs)
+/installer/Output/
+/installer/Portable/
+
 # OS
 .DS_Store
