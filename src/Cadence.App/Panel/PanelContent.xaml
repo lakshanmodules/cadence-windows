@@ -1,0 +1,32 @@
+<UserControl x:Class="Cadence.App.Panel.PanelContent"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="300" d:DesignHeight="400"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <Border Background="{StaticResource ColorCard}"
+            CornerRadius="{StaticResource RadiusControl}">
+        <DockPanel>
+            <TextBlock Text="Panel"
+                       DockPanel.Dock="Top"
+                       Style="{StaticResource TypeLabel}"
+                       Foreground="{StaticResource ColorInk}"
+                       Margin="{StaticResource ThicknessS16}" />
+            <ItemsControl x:Name="TaskList"
+                          DockPanel.Dock="Bottom"
+                          Margin="{StaticResource ThicknessS16}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}"
+                                   Style="{StaticResource TypeComparison}"
+                                   Foreground="{StaticResource ColorInk2}"
+                                   Margin="{StaticResource ThicknessL0T0R0B4}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+    </Border>
+</UserControl>

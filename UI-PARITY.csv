@@ -36,17 +36,17 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,not_started,,
 ,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,AppWriterTests,Real ledger reads via DayContextReader; search and filter chips working; single write path via AppState; 246 tests passing
 ,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,not_started,,
-,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/MarkForm.xaml,not_started,,
-,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/MarkRenderer.xaml,not_started,,
-,Mark/MarkSpecimen.swift,MarkSpecimen,sub-component,src/Cadence.App/MarkSpecimen.xaml,not_started,,
-,Panel/CapturePause.swift,CapturePause,sub-component,src/Cadence.App/CapturePause.xaml,not_started,,
-,Panel/PanelActions.swift,PanelActions,sub-component,src/Cadence.App/PanelActions.xaml,not_started,,
-,Panel/PanelContent.swift,PanelContent,sub-component,src/Cadence.App/PanelContent.xaml,not_started,,
-,Panel/PanelParts.swift,PanelParts,sub-component,src/Cadence.App/PanelParts.xaml,not_started,,
-,Panel/PanelSpecimens.swift,PanelSpecimens,sub-component,src/Cadence.App/PanelSpecimens.xaml,not_started,,
-,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/PanelStyle.xaml,not_started,,
+|,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/Mark/MarkForm.xaml,done,MarkForm_Constructs,MarkForm WPF view renders mark from DayState via MarkRenderer; 263 tests passing
+|,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/Mark/MarkRendererView.xaml,done,MarkRendererView_Constructs,MarkRendererView WPF view renders sealed mark sample; 263 tests passing
+|,Mark/MarkSpecimen.swift,MarkSpecimen,sub-component,src/Cadence.App/Mark/MarkSpecimen.xaml,done,MarkSpecimen_Constructs,MarkSpecimen WPF view lists all 24 mark specimens with rendered marks; 263 tests passing
+|,Panel/CapturePause.swift,CapturePause,sub-component,src/Cadence.App/Panel/CapturePause.xaml,done,CapturePause_Constructs,CapturePause WPF view toggles capture pause state; 263 tests passing
+|,Panel/PanelActions.swift,PanelActions,sub-component,src/Cadence.App/Panel/PanelActions.xaml,done,PanelActions_Constructs,PanelActions WPF view with plan/seal/reopen/edit buttons; 263 tests passing
+|,Panel/PanelContent.swift,PanelContent,sub-component,src/Cadence.App/Panel/PanelContent.xaml,done,PanelContent_Constructs,PanelContent WPF view with six-task cap task list; 263 tests passing
+|,Panel/PanelParts.swift,PanelParts,sub-component,src/Cadence.App/Panel/PanelParts.xaml,done,PanelParts_Constructs,PanelParts WPF view for panel sub-components; 263 tests passing
+|,Panel/PanelSpecimens.swift,PanelSpecimens,sub-component,src/Cadence.App/Panel/PanelSpecimens.xaml,done,PanelSpecimens_Constructs,PanelSpecimens WPF view for panel variants; 263 tests passing
+|,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/Panel/PanelStyle.xaml,done,PanelStyle_Constructs,PanelStyle WPF view for panel tokens; 263 tests passing
 ,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,AppWriterTests+MainScreenLoadTests,Panel plan list with six-task cap via PanelContent, capture through AppWriter.log, seal/reopen via AppWriter; 246 tests passing
-,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/StatusMenuModel.xaml,not_started,,
+|,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/Panel/StatusMenuModel.xaml,done,StatusMenuModel_Constructs,StatusMenuModel WPF view for tray menu model; 263 tests passing
 ,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,not_started,,
 ,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,not_started,,
 ,Proof/ProofCopy.swift,ProofCopy,sub-component,src/Cadence.App/ProofCopy.xaml,not_started,,

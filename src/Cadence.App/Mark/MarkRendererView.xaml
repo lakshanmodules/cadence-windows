@@ -1,0 +1,29 @@
+<UserControl x:Class="Cadence.App.Mark.MarkRendererView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             xmlns:local="clr-namespace:Cadence.App.Mark"
+             xmlns:core="clr-namespace:Cadence.Core.Mark;assembly=Cadence.Core"
+             mc:Ignorable="d"
+             d:DesignWidth="200" d:DesignHeight="100"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <!-- Rendered mark at 18pt -->
+        <Image x:Name="RenderedMark"
+               Width="36" Height="36"
+               Margin="{StaticResource ThicknessL0T0R16B0}"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+        <StackPanel>
+            <TextBlock Text="MarkRenderer"
+                       Style="{StaticResource TypeLabel}"
+                       Foreground="{StaticResource ColorInk}"
+                       Margin="{StaticResource ThicknessL0T0R0B8}" />
+            <TextBlock Text="Renders MarkForm to RenderTargetBitmap at 18 pt."
+                       Style="{StaticResource TypeComparison}"
+                       Foreground="{StaticResource ColorInk2}"
+                       TextWrapping="Wrap" MaxWidth="200" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

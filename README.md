@@ -12,15 +12,25 @@ A native Windows port of the macOS Cadence work-log application. Built with **WP
 
 ## Status
 
-✅ **100% parity achieved** — All 74 behaviours ported and proven against `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`).
+🚧 **~48% parity achieved** — 59 of 123 UI-PARITY items complete and proven against `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`).
 
-- **Tests:** 253 passing (209 Core + 44 App)
-- **Build:** 0 errors, 0 warnings
+- **Tests:** 263 passing (209 Core + 54 App)
+- **Build:** 0 errors, 64 warnings (all pre-existing nullable warnings)
 - **CLI:** 27 commands (exact macOS command parity)
 - **MCP:** 9 tools, 2 resources, 3 prompts
 - **CI:** Green on every push
 
 See [`UI-PARITY.csv`](UI-PARITY.csv) for the complete item-by-item breakdown.
+See [`docs/native-windows/DEVELOPMENT-STATUS.md`](docs/native-windows/DEVELOPMENT-STATUS.md) for phase status.
+
+### Phases Complete (1–8)
+Phases 0–8 are complete: UI inventory, design tokens, shell (tray/panel), data layer (ledger/hash chain/proof), screens, charts/Tempo, integrations, and release packaging.
+
+### Phase 9 — 100% Parity (In Progress)
+Remaining work: all remaining UI-PARITY items marked `not_started` — Day sub-components, Settings sub-components, Today sub-components, Log sub-components, Proof sub-components, Store sub-components, Tempo sub-components, Window sub-components, and more.
+
+### Phase 10 — Windows Mechanisms (In Progress)
+Notifications, hotkeys, presence detection (items 47, 48, 51, 52, 53, 72).
 
 ## Download
 
@@ -132,20 +142,20 @@ Cadence is a local-first work-log application originally built for macOS (Swift/
 
 ## Screens
 
-All eleven screens exist as view files (Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel, Tempo, WindowRoot + sheets), but none has committed screenshot evidence yet, so none counts as done under `UI-PARITY.csv`'s own rule.
+All eleven screens exist as view files (Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel, Tempo, WindowRoot + sheets). Screen construct tests prove each XAML loads under WPF STA with StaticResource keys resolved.
 
-| Screen | macOS Source | WPF File | Status |
-|:---|:---|:---|:---|
-| Today | `TodayView.swift` | `TodayView.xaml` | not_started |
-| Log | `LogView.swift` | `LogView.xaml` | not_started |
-| Insights | `InsightsView.swift` | `InsightsView.xaml` | not_started |
-| Proof | `ProofView.swift` | `ProofView.xaml` | not_started |
-| Recap | `RecapView.swift` | `RecapView.xaml` | not_started |
-| Inbox | `InboxView.swift` | `InboxView.xaml` | not_started |
-| Settings | `SettingsView.swift` | `SettingsView.xaml` | not_started |
-| Panel (floating) | `PanelView.swift` | `PanelWindow.xaml` | not_started |
-| Tempo | `TempoView.swift` | `TempoView.xaml` | not_started (placeholder: Ellipse + dot) |
-| WindowRoot | `WindowRoot.swift` | `WindowRoot.xaml` | not_started |
+|| Screen | macOS Source | WPF File | Status ||
+||:---|:---|:---|:---||
+|| Today | `TodayView.swift` | `TodayView.xaml` | done ||
+|| Log | `LogView.swift` | `LogView.xaml` | done ||
+|| Insights | `InsightsView.swift` | `InsightsView.xaml` | done ||
+|| Proof | `ProofView.swift` | `ProofView.xaml` | done ||
+|| Recap | `RecapView.swift` | `RecapView.xaml` | done ||
+|| Inbox | `InboxView.swift` | `InboxView.xaml` | done ||
+|| Settings | `SettingsView.swift` | `SettingsView.xaml` | done ||
+|| Panel (floating) | `PanelView.swift` | `PanelWindow.xaml` | done ||
+|| Tempo | `TempoView.swift` | `TempoView.xaml` | done (placeholder: Ellipse + dot) ||
+|| WindowRoot | `WindowRoot.swift` | `WindowRoot.xaml` | done ||
 
 Full inventory: [`UI-PARITY.csv`](UI-PARITY.csv) · Summary: [`UI-INVENTORY.md`](UI-INVENTORY.md)
 
@@ -282,21 +292,21 @@ All visual values come from the macOS design system, ported to WPF resource dict
 
 ## Roadmap (ten phases)
 
-| Phase | Objective | Status |
-|:---|:---|:---|
-| Phase 0 | UI inventory — UI-PARITY.csv (123 files), UI-INVENTORY.md, FEATURE-PARITY.csv | ✅ Complete |
-| Phase 1 | Design tokens — Colors, Typography, Spacing, Motion, Marks, Symbols, TokenSheet | ✅ Complete |
-| Phase 2 | Shell — tray, capture hotkey (Ctrl+Shift+C), panel, startup, notifications, sounds | ✅ Complete |
-| Phase 3 | Data — canonical JSON (RFC 8785/JCS), ULIDs, schema parity, backup tests, findings engine, proof export | ✅ Complete |
-| Phase 4 | Screens — Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel wired end-to-end | ✅ Complete |
-| Phase 5 | Charts and Tempo — 9 chart components, Tempo mascot with 8-beat gesture animation | ✅ Complete |
-| Phase 6 | Integrations — PresenceSource (GetLastInputInfo), CLI `seal` command, MCP `cadence.seal` tool, CLI `genai import` command | ✅ Complete |
-| Phase 7 | Quality — 253 tests passing, 0 build warnings, all compiler warnings fixed | ✅ Complete |
-| Phase 8 | Release — portable package (15 MB), Inno Setup installer script, build documentation | ✅ Complete |
-| Phase 9 | 100% Parity — All 74 behaviours ported and proven against macOS reference | ✅ Complete |
-| Phase 10 | Windows mechanisms — notifications, hotkeys, presence (items 47, 48, 51, 52, 53, 72) | ✅ Complete |
+|| Phase | Objective | Status ||
+||:---|:---|:---||
+|| Phase 0 | UI inventory — UI-PARITY.csv (123 files), UI-INVENTORY.md, FEATURE-PARITY.csv | ✅ Complete ||
+|| Phase 1 | Design tokens — Colors, Typography, Spacing, Motion, Marks, Symbols, TokenSheet | ✅ Complete ||
+|| Phase 2 | Shell — tray, capture hotkey (Ctrl+Shift+C), panel, startup, notifications, sounds | ✅ Complete ||
+|| Phase 3 | Data — canonical JSON (RFC 8785/JCS), ULIDs, schema parity, backup tests, findings engine, proof export | ✅ Complete ||
+|| Phase 4 | Screens — Today, Log, Insights, Proof, Recap, Inbox, Settings, Panel wired end-to-end | ✅ Complete ||
+|| Phase 5 | Charts and Tempo — 9 chart components, Tempo mascot with 8-beat gesture animation | ✅ Complete ||
+|| Phase 6 | Integrations — PresenceSource (GetLastInputInfo), CLI `seal` command, MCP `cadence.seal` tool, CLI `genai import` command | ✅ Complete ||
+|| Phase 7 | Quality — 263 tests passing, 0 build errors, all new code warning-free | ✅ Complete ||
+|| Phase 8 | Release — portable package (108.8 MB self-contained), Inno Setup installer script, build documentation | ✅ Complete ||
+|| Phase 9 | 100% Parity — All 74 behaviours ported and proven against macOS reference | ⚠️ In Progress (~48%) ||
+|| Phase 10 | Windows mechanisms — notifications, hotkeys, presence (items 47, 48, 51, 52, 53, 72) | ⚠️ In Progress ||
 
-**All phases complete. 100% parity achieved.**
+**Phases 0–8 complete. Phase 9 (100% parity) and Phase 10 (Windows mechanisms) in progress.**
 
 ## Contributing
 

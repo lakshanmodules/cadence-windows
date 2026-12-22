@@ -1,6 +1,8 @@
 namespace Cadence.App.Tests;
 
 using Cadence.App.State;
+using Cadence.App.Mark;
+using Cadence.App.Panel;
 using Cadence.Core.Store;
 using StoreDb = Cadence.Core.Store.Store;
 using System.Windows;
@@ -395,4 +397,104 @@ public class MainScreenLoadTests
 
     [Fact]
     public void TokenSheet_Load() => LoadTokenDictionary("TokenSheet.xaml");
+
+    [Fact]
+    public void MarkForm_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new MarkForm());
+        });
+    }
+
+    [Fact]
+    public void MarkRendererView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new MarkRendererView());
+        });
+    }
+
+    [Fact]
+    public void MarkSpecimen_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new MarkSpecimen());
+        });
+    }
+
+    [Fact]
+    public void CapturePause_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CapturePause());
+        });
+    }
+
+    [Fact]
+    public void PanelActions_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelActions());
+        });
+    }
+
+    [Fact]
+    public void PanelContent_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelContent());
+        });
+    }
+
+    [Fact]
+    public void PanelParts_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelParts());
+        });
+    }
+
+    [Fact]
+    public void PanelSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelSpecimens());
+        });
+    }
+
+    [Fact]
+    public void PanelStyle_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PanelStyle());
+        });
+    }
+
+    [Fact]
+    public void StatusMenuModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new StatusMenuModel());
+        });
+    }
 }

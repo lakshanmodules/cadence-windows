@@ -62,7 +62,7 @@ public sealed class StatusItemController : IDisposable
         _trayIcon = new NotifyIcon
         {
             Text = "Cadence",
-            Icon = MarkRenderer.ToIcon(MarkRenderer.Render(MarkForm.FromState(DayState.NothingLogged))),
+            Icon = MarkRenderer.ToIcon(MarkRenderer.Render(Cadence.Core.Mark.MarkForm.FromState(DayState.NothingLogged))),
             Visible = true,
             ContextMenuStrip = _trayMenu,
         };

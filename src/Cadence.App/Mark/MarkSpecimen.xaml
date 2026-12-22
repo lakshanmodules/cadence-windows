@@ -1,0 +1,55 @@
+<UserControl x:Class="Cadence.App.Mark.MarkSpecimen"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+             xmlns:local="clr-namespace:Cadence.App.Mark"
+             xmlns:core="clr-namespace:Cadence.Core.Mark;assembly=Cadence.Core"
+             mc:Ignorable="d"
+             d:DesignWidth="400" d:DesignHeight="400"
+             Background="{StaticResource ColorCanvas}"
+             FontFamily="{StaticResource TypeFamilySystem}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Mark Specimens (24 states)"
+                   Grid.Row="0"
+                   Style="{StaticResource TypeLabel}"
+                   Foreground="{StaticResource ColorInk}"
+                   Margin="{StaticResource ThicknessL0T0R0B8}" />
+
+        <ItemsControl x:Name="SpecimenList"
+                      Grid.Row="1"
+                      Margin="{StaticResource ThicknessL0T8R0B0}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{StaticResource ColorCard}"
+                            CornerRadius="{StaticResource RadiusControl}"
+                            Padding="{StaticResource ThicknessS16}"
+                            Margin="{StaticResource ThicknessS4}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Name}"
+                                       Style="{StaticResource TypeLabel}"
+                                       Foreground="{StaticResource ColorInk}"
+                                       Margin="{StaticResource ThicknessL0T0R0B4}" />
+                            <Image Width="24" Height="24"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                            <TextBlock Text="{Binding ColourRole}"
+                                       Style="{StaticResource TypeComparison}"
+                                       Foreground="{StaticResource ColorInk2}"
+                                       Margin="{StaticResource ThicknessL0T4R0B0}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>
