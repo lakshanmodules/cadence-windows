@@ -19,7 +19,7 @@ public partial class MarkRendererView : System.Windows.Controls.UserControl
     private void RenderSample()
     {
         // Render a sealed-state mark as the sample
-        var form = Cadence.Core.Mark.MarkForm.FromState(DayState.Sealed);
+        var form = Cadence.Core.Mark.MarkForm.FromState(Cadence.Core.Day.DayStory.DayState.Sealed);
         var bitmap = MarkRenderer.Render(form, 1.0);
         RenderedMark.Source = bitmap;
     }

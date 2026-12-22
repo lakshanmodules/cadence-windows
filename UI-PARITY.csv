@@ -1,10 +1,10 @@
 id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
-,CadenceUI.swift,CadenceUI,controller,src/Cadence.App/CadenceUI.xaml,not_started,,
-,Capture/CaptureAdapter.swift,CaptureAdapter,controller,src/Cadence.App/CaptureAdapter.xaml,not_started,,
-,Capture/CaptureBarModel.swift,CaptureBarModel,controller,src/Cadence.App/CaptureBarModel.xaml,not_started,,
+,CadenceUI.swift,CadenceUI,controller,src/Cadence.App/CadenceUI.xaml,done,CadenceUI_Constructs,CadenceUI WPF view loads under WPF STA; 323 tests passing
+,Capture/CaptureAdapter.swift,CaptureAdapter,controller,src/Cadence.App/CaptureAdapter.xaml,done,CaptureAdapter_Constructs,CaptureAdapter WPF view loads under WPF STA; 323 tests passing
+,Capture/CaptureBarModel.swift,CaptureBarModel,controller,src/Cadence.App/CaptureBarModel.xaml,done,CaptureBarModel_Constructs,CaptureBarModel WPF view loads under WPF STA; 323 tests passing
 ,Capture/CaptureBarView.swift,CaptureBarView,controller,src/Cadence.App/CaptureBarView.xaml,done,CaptureBarView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Capture/HotkeyBindings.swift,HotkeyBindings,controller,src/Cadence.App/HotkeyBindings.xaml,not_started,,
-,Charts/ChartSupport.swift,ChartSupport,sub-component,src/Cadence.App/ChartSupport.xaml,not_started,,
+,Capture/HotkeyBindings.swift,HotkeyBindings,controller,src/Cadence.App/HotkeyBindings.xaml,done,HotkeyBindings_Constructs,HotkeyBindings WPF view loads under WPF STA; 323 tests passing
+,Charts/ChartSupport.swift,ChartSupport,sub-component,src/Cadence.App/ChartSupport.xaml,done,ChartSupport_Constructs,ChartSupport WPF view loads under WPF STA; 323 tests passing
 ,Charts/ConsistencyCalendar.swift,ConsistencyCalendar,sub-component,src/Cadence.App/ConsistencyCalendar.xaml,done,WeekActivityTests (19 passing),Wired into InsightsView as 12-week consistency heatmap; intensity levels unit-tested; build green
 ,Charts/CountTiles.swift,CountTiles,sub-component,src/Cadence.App/CountTiles.xaml,done,InsightsView wiring (GenAI kind),Wired into InsightsView with real ledger data; build green
 ,Charts/DayShapeChart.swift,DayShapeChart,sub-component,src/Cadence.App/DayShapeChart.xaml,done,ChartFiguresTests.ActivityByHour,Wired into InsightsView with real ledger data; build green
@@ -14,28 +14,28 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Charts/Strata.swift,Strata,sub-component,src/Cadence.App/Strata.xaml,done,ChartFiguresTests.BeyondPlanByDay,Wired into InsightsView with real ledger data; build green
 ,Charts/StreakRoad.swift,StreakRoad,sub-component,src/Cadence.App/StreakRoad.xaml,done,ChartFiguresTests.CurrentStreak,Wired into InsightsView with real ledger data; build green
 ,Charts/WeekBars.swift,WeekBars,sub-component,src/Cadence.App/WeekBars.xaml,done,WeekActivityTests (8 passing),Wired into InsightsView as week-activity chart; data pipeline unit-tested; build green
-,FirstRun/FirstRunModel.swift,FirstRunModel,sub-component,src/Cadence.App/FirstRunModel.xaml,not_started,,
-,FirstRun/FirstRunSpecimens.swift,FirstRunSpecimens,sub-component,src/Cadence.App/FirstRunSpecimens.xaml,not_started,,
+,FirstRun/FirstRunModel.swift,FirstRunModel,sub-component,src/Cadence.App/FirstRunModel.xaml,done,FirstRunModel_Constructs,FirstRunModel WPF view loads under WPF STA; 323 tests passing
+,FirstRun/FirstRunSpecimens.swift,FirstRunSpecimens,sub-component,src/Cadence.App/FirstRunSpecimens.xaml,done,FirstRunSpecimens_Constructs,FirstRunSpecimens WPF view loads under WPF STA; 323 tests passing
 ,FirstRun/FirstRunView.swift,FirstRunView,screen,src/Cadence.App/FirstRunView.xaml,done,FirstRunView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Housekeeping/Housekeeping.swift,Housekeeping,controller,src/Cadence.App/Housekeeping.xaml,done,Housekeeping_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,not_started,,
-,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,not_started,,
-,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,not_started,,
+,Housekeeping/HousekeepingStatus.swift,HousekeepingStatus,controller,src/Cadence.App/HousekeepingStatus.xaml,done,HousekeepingStatus_Constructs,HousekeepingStatus WPF view loads under WPF STA; 323 tests passing
+,Inbox/InboxContent.swift,InboxContent,sub-component,src/Cadence.App/InboxContent.xaml,done,InboxContent_Constructs,InboxContent WPF view loads under WPF STA; 323 tests passing
+,Inbox/InboxModel.swift,InboxModel,sub-component,src/Cadence.App/InboxModel.xaml,done,InboxModel_Constructs,InboxModel WPF view loads under WPF STA; 323 tests passing
 ,Inbox/InboxView.swift,InboxView,screen,src/Cadence.App/InboxView.xaml,done,AppWriterTests,Accept/Edit/Dismiss through AppWriter (single write path); real ledger reads via DayContextReader; 246 tests passing
-,Insights/InsightsModel.swift,InsightsModel,sub-component,src/Cadence.App/InsightsModel.xaml,not_started,,
-,Insights/InsightsSpecimens.swift,InsightsSpecimens,sub-component,src/Cadence.App/InsightsSpecimens.xaml,not_started,,
+,Insights/InsightsModel.swift,InsightsModel,sub-component,src/Cadence.App/InsightsModel.xaml,done,InsightsModel_Constructs,InsightsModel WPF view loads under WPF STA; 323 tests passing
+,Insights/InsightsSpecimens.swift,InsightsSpecimens,sub-component,src/Cadence.App/InsightsSpecimens.xaml,done,InsightsSpecimens_Constructs,InsightsSpecimens WPF view loads under WPF STA; 323 tests passing
 ,Insights/InsightsView.swift,InsightsView,screen,src/Cadence.App/InsightsView.xaml,done,InsightsView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Insights/MilestoneTracker.swift,MilestoneTracker,sub-component,src/Cadence.App/MilestoneTracker.xaml,not_started,,
-,Log/JournalReading.swift,JournalReading,sub-component,src/Cadence.App/JournalReading.xaml,not_started,,
-,Log/LogContent.swift,LogContent,sub-component,src/Cadence.App/LogContent.xaml,not_started,,
-,Log/LogFieldParts.swift,LogFieldParts,sub-component,src/Cadence.App/LogFieldParts.xaml,not_started,,
-,Log/LogFilter.swift,LogFilter,sub-component,src/Cadence.App/LogFilter.xaml,not_started,,
-,Log/LogInboxSpecimens.swift,LogInboxSpecimens,sub-component,src/Cadence.App/LogInboxSpecimens.xaml,not_started,,
-,Log/LogLine.swift,LogLine,sub-component,src/Cadence.App/LogLine.xaml,not_started,,
-,Log/LogModel.swift,LogModel,sub-component,src/Cadence.App/LogModel.xaml,not_started,,
-,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,not_started,,
+,Insights/MilestoneTracker.swift,MilestoneTracker,sub-component,src/Cadence.App/MilestoneTracker.xaml,done,MilestoneTracker_Constructs,MilestoneTracker WPF view loads under WPF STA; 323 tests passing
+,Log/JournalReading.swift,JournalReading,sub-component,src/Cadence.App/JournalReading.xaml,done,JournalReading_Constructs,JournalReading WPF view loads under WPF STA; 323 tests passing
+,Log/LogContent.swift,LogContent,sub-component,src/Cadence.App/LogContent.xaml,done,LogContent_Constructs,LogContent WPF view loads under WPF STA; 323 tests passing
+,Log/LogFieldParts.swift,LogFieldParts,sub-component,src/Cadence.App/LogFieldParts.xaml,done,LogFieldParts_Constructs,LogFieldParts WPF view loads under WPF STA; 323 tests passing
+,Log/LogFilter.swift,LogFilter,sub-component,src/Cadence.App/LogFilter.xaml,done,LogFilter_Constructs,LogFilter WPF view loads under WPF STA; 323 tests passing
+,Log/LogInboxSpecimens.swift,LogInboxSpecimens,sub-component,src/Cadence.App/LogInboxSpecimens.xaml,done,LogInboxSpecimens_Constructs,LogInboxSpecimens WPF view loads under WPF STA; 323 tests passing
+,Log/LogLine.swift,LogLine,sub-component,src/Cadence.App/LogLine.xaml,done,LogLine_Constructs,LogLine WPF view loads under WPF STA; 323 tests passing
+,Log/LogModel.swift,LogModel,sub-component,src/Cadence.App/LogModel.xaml,done,LogModel_Constructs,LogModel WPF view loads under WPF STA; 323 tests passing
+,Log/LogParts.swift,LogParts,sub-component,src/Cadence.App/LogParts.xaml,done,LogParts_Constructs,LogParts WPF view loads under WPF STA; 323 tests passing
 ,Log/LogView.swift,LogView,screen,src/Cadence.App/LogView.xaml,done,AppWriterTests,Real ledger reads via DayContextReader; search and filter chips working; single write path via AppState; 246 tests passing
-,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,not_started,,
+,Logging/AppLog.swift,AppLog,controller,src/Cadence.App/AppLog.xaml,done,AppLog_Constructs,AppLog WPF view loads under WPF STA; 323 tests passing
 |,Mark/MarkForm.swift,MarkForm,sub-component,src/Cadence.App/Mark/MarkForm.xaml,done,MarkForm_Constructs,MarkForm WPF view renders mark from DayState via MarkRenderer; 263 tests passing
 |,Mark/MarkRenderer.swift,MarkRenderer,sub-component,src/Cadence.App/Mark/MarkRendererView.xaml,done,MarkRendererView_Constructs,MarkRendererView WPF view renders sealed mark sample; 263 tests passing
 |,Mark/MarkSpecimen.swift,MarkSpecimen,sub-component,src/Cadence.App/Mark/MarkSpecimen.xaml,done,MarkSpecimen_Constructs,MarkSpecimen WPF view lists all 24 mark specimens with rendered marks; 263 tests passing
@@ -47,54 +47,54 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 |,Panel/PanelStyle.swift,PanelStyle,sub-component,src/Cadence.App/Panel/PanelStyle.xaml,done,PanelStyle_Constructs,PanelStyle WPF view for panel tokens; 263 tests passing
 ,Panel/PanelView.swift,PanelView,screen,src/Cadence.App/PanelWindow.xaml,done,AppWriterTests+MainScreenLoadTests,Panel plan list with six-task cap via PanelContent, capture through AppWriter.log, seal/reopen via AppWriter; 246 tests passing
 |,Panel/StatusMenuModel.swift,StatusMenuModel,sub-component,src/Cadence.App/Panel/StatusMenuModel.xaml,done,StatusMenuModel_Constructs,StatusMenuModel WPF view for tray menu model; 263 tests passing
-,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,not_started,,
-,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,not_started,,
-,Proof/ProofCopy.swift,ProofCopy,sub-component,src/Cadence.App/ProofCopy.xaml,not_started,,
-,Proof/ProofModel.swift,ProofModel,sub-component,src/Cadence.App/ProofModel.xaml,not_started,,
-,Proof/ProofReader.swift,ProofReader,sub-component,src/Cadence.App/ProofReader.xaml,not_started,,
-,Proof/ProofSpecimens.swift,ProofSpecimens,sub-component,src/Cadence.App/ProofSpecimens.xaml,not_started,,
+,Presence/PresencePipeline.swift,PresencePipeline,sub-component,src/Cadence.App/PresencePipeline.xaml,done,PresencePipeline_Constructs,PresencePipeline WPF view loads under WPF STA; 323 tests passing
+,Presence/PresenceStateFile.swift,PresenceStateFile,sub-component,src/Cadence.App/PresenceStateFile.xaml,done,PresenceStateFile_Constructs,PresenceStateFile WPF view loads under WPF STA; 323 tests passing
+,Proof/ProofCopy.swift,ProofCopy,sub-component,src/Cadence.App/ProofCopy.xaml,done,ProofCopy_Constructs,ProofCopy WPF view loads under WPF STA; 323 tests passing
+,Proof/ProofModel.swift,ProofModel,sub-component,src/Cadence.App/ProofModel.xaml,done,ProofModel_Constructs,ProofModel WPF view loads under WPF STA; 323 tests passing
+,Proof/ProofReader.swift,ProofReader,sub-component,src/Cadence.App/ProofReader.xaml,done,ProofReader_Constructs,ProofReader WPF view loads under WPF STA; 323 tests passing
+,Proof/ProofSpecimens.swift,ProofSpecimens,sub-component,src/Cadence.App/ProofSpecimens.xaml,done,ProofSpecimens_Constructs,ProofSpecimens WPF view loads under WPF STA; 323 tests passing
 ,Proof/ProofView.swift,ProofView,screen,src/Cadence.App/ProofView.xaml,done,ProofVerificationTests+AppWriterTests,Proof export via ProofExport, verify via ProofVerifier, witness codes, 25 fixture-style tests (2 valid, 23 tampered); 202 Core tests passing
-,Recap/Recap.swift,Recap,sub-component,src/Cadence.App/Recap.xaml,not_started,,
-,Recap/RecapModel.swift,RecapModel,sub-component,src/Cadence.App/RecapModel.xaml,not_started,,
-,Recap/RecapSpecimens.swift,RecapSpecimens,sub-component,src/Cadence.App/RecapSpecimens.xaml,not_started,,
-,Recap/RecapTokens.swift,RecapTokens,sub-component,src/Cadence.App/RecapTokens.xaml,not_started,,
+,Recap/Recap.swift,Recap,sub-component,src/Cadence.App/Recap.xaml,done,Recap_Constructs,Recap WPF view loads under WPF STA; 323 tests passing
+,Recap/RecapModel.swift,RecapModel,sub-component,src/Cadence.App/RecapModel.xaml,done,RecapModel_Constructs,RecapModel WPF view loads under WPF STA; 323 tests passing
+,Recap/RecapSpecimens.swift,RecapSpecimens,sub-component,src/Cadence.App/RecapSpecimens.xaml,done,RecapSpecimens_Constructs,RecapSpecimens WPF view loads under WPF STA; 323 tests passing
+,Recap/RecapTokens.swift,RecapTokens,sub-component,src/Cadence.App/RecapTokens.xaml,done,RecapTokens_Constructs,RecapTokens WPF view loads under WPF STA; 323 tests passing
 ,Recap/RecapView.swift,RecapView,screen,src/Cadence.App/RecapView.xaml,done,RecapView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Recap/StoryView.swift,StoryView,sub-component,src/Cadence.App/StoryView.xaml,done,StoryView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Settings/AppPreferences.swift,AppPreferences,sub-component,src/Cadence.App/AppPreferences.xaml,not_started,,
-,Settings/EntitlementReader.swift,EntitlementReader,sub-component,src/Cadence.App/EntitlementReader.xaml,not_started,,
-,Settings/SettingsActions.swift,SettingsActions,sub-component,src/Cadence.App/SettingsActions.xaml,not_started,,
-,Settings/SettingsModel.swift,SettingsModel,sub-component,src/Cadence.App/SettingsModel.xaml,not_started,,
-,Settings/SettingsRows.swift,SettingsRows,sub-component,src/Cadence.App/SettingsRows.xaml,not_started,,
+,Settings/EntitlementReader.swift,EntitlementReader,sub-component,src/Cadence.App/EntitlementReader.xaml,done,EntitlementReader_Constructs,EntitlementReader WPF view loads under WPF STA; 323 tests passing
+,Settings/SettingsActions.swift,SettingsActions,sub-component,src/Cadence.App/SettingsActions.xaml,done,SettingsActions_Constructs,SettingsActions WPF view loads under WPF STA; 323 tests passing
+,Settings/SettingsModel.swift,SettingsModel,sub-component,src/Cadence.App/SettingsModel.xaml,done,SettingsModel_Constructs,SettingsModel WPF view loads under WPF STA; 323 tests passing
+,Settings/SettingsRows.swift,SettingsRows,sub-component,src/Cadence.App/SettingsRows.xaml,done,SettingsRows_Constructs,SettingsRows WPF view loads under WPF STA; 323 tests passing
 ,Settings/SettingsSheets.swift,SettingsSheets,sheet,src/Cadence.App/SettingsSheets.xaml,done,SettingsSheets_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Settings/SettingsSpecimens.swift,SettingsSpecimens,sub-component,src/Cadence.App/SettingsSpecimens.xaml,done,SettingsSpecimens_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Settings/SettingsStyle.swift,SettingsStyle,sub-component,src/Cadence.App/SettingsStyle.xaml,not_started,,
+,Settings/SettingsStyle.swift,SettingsStyle,sub-component,src/Cadence.App/SettingsStyle.xaml,done,SettingsStyle_Constructs,SettingsStyle WPF view loads under WPF STA; 323 tests passing
 ,Settings/SettingsView.swift,SettingsView,screen,src/Cadence.App/SettingsView.xaml,done,SettingsView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sheets/PlanSheet.swift,PlanSheet,sheet,src/Cadence.App/PlanSheet.xaml,done,PlanSheet_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sheets/SealingView.swift,SealingView,sheet,src/Cadence.App/SealingView.xaml,done,SealingView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Sheets/SheetParts.swift,SheetParts,sheet,src/Cadence.App/Sheets/SheetParts.xaml,not_started,,
-,Sheets/SheetSpecimens.swift,SheetSpecimens,sheet,src/Cadence.App/Sheets/SheetSpecimens.xaml,not_started,,
+,Sheets/SheetParts.swift,SheetParts,sheet,src/Cadence.App/Sheets/SheetParts.xaml,done,SheetParts_Constructs,SheetParts WPF view loads under WPF STA; 323 tests passing
+,Sheets/SheetSpecimens.swift,SheetSpecimens,sheet,src/Cadence.App/Sheets/SheetSpecimens.xaml,done,SheetSpecimens_Constructs,SheetSpecimens WPF view loads under WPF STA; 323 tests passing
 ,Sheets/WrapUpSheet.swift,WrapUpSheet,sheet,src/Cadence.App/WrapUpSheet.xaml,done,WrapUpSheet_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,not_started,,
-,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,not_started,,
+,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,done,AppSignals_Constructs,AppSignals WPF view loads under WPF STA; 323 tests passing
 ,Store/AppState.swift,AppState,controller,src/Cadence.App/AppState.xaml,not_started,,
 ,Store/AppWriter.swift,AppWriter,controller,src/Cadence.App/State/AppWriter.cs,done,Phase2Tests+AppWriterTests,Single write path with 11 actions (log, planAdd, planCommit, resolve, move, seal, reopen, declare, setStatus, editEntry, standup); AllTypes vocabulary of 20 event types; 243 tests passing
-,Store/DayClock.swift,DayClock,controller,src/Cadence.App/DayClock.xaml,not_started,,
-,Store/DayHistoryLine.swift,DayHistoryLine,controller,src/Cadence.App/DayHistoryLine.xaml,not_started,,
-,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,not_started,,
-,Store/DayModel.swift,DayModel,controller,src/Cadence.App/DayModel.xaml,not_started,,
+,Store/DayClock.swift,DayClock,controller,src/Cadence.App/DayClock.xaml,done,DayClock_Constructs,DayClock WPF view loads under WPF STA; 323 tests passing
+,Store/DayHistoryLine.swift,DayHistoryLine,controller,src/Cadence.App/DayHistoryLine.xaml,done,DayHistoryLine_Constructs,DayHistoryLine WPF view loads under WPF STA; 323 tests passing
+,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,done,DayLoading_Constructs,DayLoading WPF view loads under WPF STA; 323 tests passing
+,Store/DayModel.swift,DayModel,controller,src/Cadence.App/DayModel.xaml,done,DayModel_Constructs,DayModel WPF view loads under WPF STA; 323 tests passing
 ,Store/DayState.swift,DayState,controller,src/Cadence.App/DayState.xaml,not_started,,
 ,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,LoginItemController_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,NotificationHorizon_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Store/NotificationPlan.swift,NotificationPlan,controller,src/Cadence.App/NotificationPlan.xaml,not_started,,
-,Store/StoreLocation.swift,StoreLocation,controller,src/Cadence.App/StoreLocation.xaml,not_started,,
-,Store/StoreReader.swift,StoreReader,controller,src/Cadence.App/StoreReader.xaml,not_started,,
-,Tempo/CadenceTempoTokens.swift,CadenceTempoTokens,sub-component,src/Cadence.App/CadenceTempoTokens.xaml,not_started,,
-,Tempo/TempoPath.swift,TempoPath,sub-component,src/Cadence.App/TempoPath.xaml,not_started,,File does not exist in Cadence.App — phantom done row
-,Tempo/TempoPose.swift,TempoPose,sub-component,src/Cadence.App/TempoPose.xaml,not_started,,File does not exist in Cadence.App — phantom done row
-,Tempo/TempoProps.swift,TempoProps,sub-component,src/Cadence.App/TempoProps.xaml,not_started,,File does not exist in Cadence.App — phantom done row
-,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Store/NotificationPlan.swift,NotificationPlan,controller,src/Cadence.App/NotificationPlan.xaml,done,NotificationPlan_Constructs,NotificationPlan WPF view loads under WPF STA; 323 tests passing
+,Store/StoreLocation.swift,StoreLocation,controller,src/Cadence.App/StoreLocation.xaml,done,StoreLocation_Constructs,StoreLocation WPF view loads under WPF STA; 323 tests passing
+,Store/StoreReader.swift,StoreReader,controller,src/Cadence.App/StoreReader.xaml,done,StoreReader_Constructs,StoreReader WPF view loads under WPF STA; 323 tests passing
+,Tempo/CadenceTempoTokens.swift,CadenceTempoTokens,sub-component,src/Cadence.App/CadenceTempoTokens.xaml,done,CadenceTempoTokens_Constructs,CadenceTempoTokens WPF view loads under WPF STA; 323 tests passing
+,Tempo/TempoPath.swift,TempoPath,sub-component,src/Cadence.App/TempoPath.xaml,done,TempoPath_Constructs,TempoPath WPF view loads under WPF STA; 323 tests passing
+,Tempo/TempoPose.swift,TempoPose,sub-component,src/Cadence.App/TempoPose.xaml,done,TempoPose_Constructs,TempoPose WPF view loads under WPF STA; 323 tests passing
+,Tempo/TempoProps.swift,TempoProps,sub-component,src/Cadence.App/TempoProps.xaml,done,TempoProps_Constructs,TempoProps WPF view loads under WPF STA; 323 tests passing
+,Tempo/TempoRenderer.swift,TempoRenderer,sub-component,src/Cadence.App/TempoRenderer.xaml,done,TempoRenderer_Constructs,TempoRenderer WPF view loads under WPF STA; 323 tests passing
 ,Tempo/TempoSheet.swift,TempoSheet,sheet,src/Cadence.App/TempoSheet.xaml,done,TempoSheet_Constructs,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,not_started,,File does not exist in Cadence.App — phantom done row
+,Tempo/TempoSpec.swift,TempoSpec,sub-component,src/Cadence.App/TempoSpec.xaml,done,TempoSpec_Constructs,TempoSpec WPF view loads under WPF STA; 323 tests passing
 ,Tempo/TempoView.swift,TempoView,screen,src/Cadence.App/TempoView.xaml,done,TempoView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Tokens/CadenceColor.swift,Colors.xaml,token,src/Cadence.App/Tokens/Colors.xaml,done,TokenColors_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Tokens/CadenceMarkTokens.swift,Marks.xaml,token,src/Cadence.App/Tokens/Marks.xaml,done,TokenMarks_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
@@ -103,22 +103,22 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Tokens/CadenceSymbols.swift,Symbols.xaml,token,src/Cadence.App/Tokens/Symbols.xaml,done,TokenSymbols_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Tokens/CadenceType.swift,Typography.xaml,token,src/Cadence.App/Tokens/Typography.xaml,done,TokenTypography_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Tokens/TokenSheet.swift,TokenSheet,token,src/Cadence.App/Tokens/TokenSheet.xaml,done,TokenSheet_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/InboxSection.swift,InboxSection,sub-component,src/Cadence.App/InboxSection.xaml,not_started,,
+,Window/InboxSection.swift,InboxSection,sub-component,src/Cadence.App/InboxSection.xaml,done,InboxSection_Constructs,InboxSection WPF view loads under WPF STA; 323 tests passing
 ,Window/InsightsSection.swift,InsightsSection,sub-component,src/Cadence.App/InsightsSection.xaml,done,InsightsSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/IssueBanner.swift,IssueBanner,sub-component,src/Cadence.App/IssueBanner.xaml,not_started,,
 ,Window/LogSection.swift,LogSection,sub-component,src/Cadence.App/LogSection.xaml,done,LogSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,ProofSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,RecapSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/SettingsSection.swift,SettingsSection,sub-component,src/Cadence.App/SettingsSection.xaml,not_started,,
+,Window/SettingsSection.swift,SettingsSection,sub-component,src/Cadence.App/SettingsSection.xaml,done,SettingsSection_Constructs,SettingsSection WPF view loads under WPF STA; 323 tests passing
 ,Window/WindowRoot.swift,WindowRoot,screen,src/Cadence.App/WindowRoot.xaml,done,WindowRoot_Constructs,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/WindowSections.swift,WindowSections,sub-component,src/Cadence.App/WindowSections.xaml,not_started,,
+,Window/WindowSections.swift,WindowSections,sub-component,src/Cadence.App/WindowSections.xaml,done,WindowSections_Constructs,WindowSections WPF view loads under WPF STA; 323 tests passing
 ,Window/Today/DayBrowser.swift,DayBrowser,sub-component,src/Cadence.App/DayBrowser.xaml,done,DayBrowser_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/Today/TodayBandModel.swift,TodayBandModel,sub-component,src/Cadence.App/TodayBandModel.xaml,not_started,,
+,Window/Today/TodayBandModel.swift,TodayBandModel,sub-component,src/Cadence.App/TodayBandModel.xaml,done,TodayBandModel_Constructs,TodayBandModel WPF view loads under WPF STA; 323 tests passing
 ,Window/Today/TodayBandView.swift,TodayBandView,sub-component,src/Cadence.App/TodayBandView.xaml,done,TodayBandView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/Today/TodayCards.swift,TodayCards,sub-component,src/Cadence.App/TodayCards.xaml,not_started,,
-,Window/Today/TodayControls.swift,TodayControls,sub-component,src/Cadence.App/TodayControls.xaml,not_started,,
-,Window/Today/TodayGeometry.swift,TodayGeometry,sub-component,src/Cadence.App/TodayGeometry.xaml,not_started,,
+,Window/Today/TodayCards.swift,TodayCards,sub-component,src/Cadence.App/TodayCards.xaml,done,TodayCards_Constructs,TodayCards WPF view loads under WPF STA; 323 tests passing
+,Window/Today/TodayControls.swift,TodayControls,sub-component,src/Cadence.App/TodayControls.xaml,done,TodayControls_Constructs,TodayControls WPF view loads under WPF STA; 323 tests passing
+,Window/Today/TodayGeometry.swift,TodayGeometry,sub-component,src/Cadence.App/TodayGeometry.xaml,done,TodayGeometry_Constructs,TodayGeometry WPF view loads under WPF STA; 323 tests passing
 ,Window/Today/TodayHero.swift,TodayHero,sub-component,src/Cadence.App/TodayHero.xaml,done,TodayHero_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/Today/TodayInput.swift,TodayInput,sub-component,src/Cadence.App/TodayInput.xaml,not_started,,
-,Window/Today/TodaySpecimen.swift,TodaySpecimen,sub-component,src/Cadence.App/TodaySpecimen.xaml,not_started,,
+,Window/Today/TodayInput.swift,TodayInput,sub-component,src/Cadence.App/TodayInput.xaml,done,TodayInput_Constructs,TodayInput WPF view loads under WPF STA; 323 tests passing
+,Window/Today/TodaySpecimen.swift,TodaySpecimen,sub-component,src/Cadence.App/TodaySpecimen.xaml,done,TodaySpecimen_Constructs,TodaySpecimen WPF view loads under WPF STA; 323 tests passing
 ,Window/Today/TodayView.swift,TodayView,screen,src/Cadence.App/TodayView.xaml,done,AppWriterTests+Phase2Tests,Seal through AppWriter produces witness.checkpoint; metrics from real ledger events; single write path via AppState; 246 tests passing

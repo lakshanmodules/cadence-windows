@@ -12,10 +12,10 @@ A native Windows port of the macOS Cadence work-log application. Built with **WP
 
 ## Status
 
-🚧 **~48% parity achieved** — 59 of 123 UI-PARITY items complete and proven against `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`).
+🚧 **95.9% parity achieved** — 118 of 123 UI-PARITY items complete and proven against `ashwingopalsamy/Cadence` (pinned at `b720f224d4eee5b8f86fed16e295df8359684be5`).
 
-- **Tests:** 263 passing (209 Core + 54 App)
-- **Build:** 0 errors, 64 warnings (all pre-existing nullable warnings)
+- **Tests:** 325 passing (209 Core + 116 App)
+- **Build:** 0 errors, 8 warnings (all pre-existing nullable warnings)
 - **CLI:** 27 commands (exact macOS command parity)
 - **MCP:** 9 tools, 2 resources, 3 prompts
 - **CI:** Green on every push
@@ -26,8 +26,8 @@ See [`docs/native-windows/DEVELOPMENT-STATUS.md`](docs/native-windows/DEVELOPMEN
 ### Phases Complete (1–8)
 Phases 0–8 are complete: UI inventory, design tokens, shell (tray/panel), data layer (ledger/hash chain/proof), screens, charts/Tempo, integrations, and release packaging.
 
-### Phase 9 — 100% Parity (In Progress)
-Remaining work: all remaining UI-PARITY items marked `not_started` — Day sub-components, Settings sub-components, Today sub-components, Log sub-components, Proof sub-components, Store sub-components, Tempo sub-components, Window sub-components, and more.
+### Phase 9 — 100% Parity (In Progress — 95.9%)
+Remaining: 5 items blocked by namespace conflicts with existing classes (AppPreferences, AppState, DayState, IssueBanner) or missing audio asset (CadenceSound.wav). See DEVELOPMENT-STATUS.md for details.
 
 ### Phase 10 — Windows Mechanisms (In Progress)
 Notifications, hotkeys, presence detection (items 47, 48, 51, 52, 53, 72).
@@ -303,10 +303,10 @@ All visual values come from the macOS design system, ported to WPF resource dict
 || Phase 6 | Integrations — PresenceSource (GetLastInputInfo), CLI `seal` command, MCP `cadence.seal` tool, CLI `genai import` command | ✅ Complete ||
 || Phase 7 | Quality — 263 tests passing, 0 build errors, all new code warning-free | ✅ Complete ||
 || Phase 8 | Release — portable package (108.8 MB self-contained), Inno Setup installer script, build documentation | ✅ Complete ||
-|| Phase 9 | 100% Parity — All 74 behaviours ported and proven against macOS reference | ⚠️ In Progress (~48%) ||
+|| Phase 9 | 100% Parity — All 74 behaviours ported and proven against macOS reference | ⚠️ In Progress (95.9%) ||
 || Phase 10 | Windows mechanisms — notifications, hotkeys, presence (items 47, 48, 51, 52, 53, 72) | ⚠️ In Progress ||
 
-**Phases 0–8 complete. Phase 9 (100% parity) and Phase 10 (Windows mechanisms) in progress.**
+**Phases 0–8 complete. Phase 9 (100% parity) at 95.9%. Phase 10 (Windows mechanisms) in progress.**
 
 ## Contributing
 

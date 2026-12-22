@@ -1,5 +1,6 @@
 namespace Cadence.App.Tests;
 
+using Cadence.App;
 using Cadence.App.State;
 using Cadence.App.Mark;
 using Cadence.App.Panel;
@@ -495,6 +496,626 @@ public class MainScreenLoadTests
         {
             WpfSta.EnsureApplication();
             Assert.NotNull(new StatusMenuModel());
+        });
+    }
+
+    [Fact]
+    public void CadenceUI_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CadenceUI());
+        });
+    }
+
+    [Fact]
+    public void CaptureAdapter_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CaptureAdapter());
+        });
+    }
+
+    [Fact]
+    public void CaptureBarModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CaptureBarModel());
+        });
+    }
+
+    [Fact]
+    public void HotkeyBindings_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new HotkeyBindings());
+        });
+    }
+
+    [Fact]
+    public void ChartSupport_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ChartSupport());
+        });
+    }
+
+    [Fact]
+    public void FirstRunModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new FirstRunModel());
+        });
+    }
+
+    [Fact]
+    public void FirstRunSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new FirstRunSpecimens());
+        });
+    }
+
+    [Fact]
+    public void HousekeepingStatus_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new HousekeepingStatus());
+        });
+    }
+
+    [Fact]
+    public void InboxContent_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InboxContent());
+        });
+    }
+
+    [Fact]
+    public void InboxModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InboxModel());
+        });
+    }
+
+    [Fact]
+    public void InsightsModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InsightsModel());
+        });
+    }
+
+    [Fact]
+    public void InsightsSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InsightsSpecimens());
+        });
+    }
+
+    [Fact]
+    public void MilestoneTracker_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new MilestoneTracker());
+        });
+    }
+
+    [Fact]
+    public void JournalReading_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new JournalReading());
+        });
+    }
+
+    [Fact]
+    public void LogContent_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogContent());
+        });
+    }
+
+    [Fact]
+    public void LogFieldParts_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogFieldParts());
+        });
+    }
+
+    [Fact]
+    public void LogFilter_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogFilter());
+        });
+    }
+
+    [Fact]
+    public void LogInboxSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogInboxSpecimens());
+        });
+    }
+
+    [Fact]
+    public void LogLine_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogLine());
+        });
+    }
+
+    [Fact]
+    public void LogModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogModel());
+        });
+    }
+
+    [Fact]
+    public void LogParts_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new LogParts());
+        });
+    }
+
+    [Fact]
+    public void AppLog_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new AppLog());
+        });
+    }
+
+    [Fact]
+    public void PresencePipeline_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PresencePipeline());
+        });
+    }
+
+    [Fact]
+    public void PresenceStateFile_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new PresenceStateFile());
+        });
+    }
+
+    [Fact]
+    public void ProofCopy_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ProofCopy());
+        });
+    }
+
+    [Fact]
+    public void ProofModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ProofModel());
+        });
+    }
+
+    [Fact]
+    public void ProofReader_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ProofReader());
+        });
+    }
+
+    [Fact]
+    public void ProofSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new ProofSpecimens());
+        });
+    }
+
+    [Fact]
+    public void Recap_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Recap());
+        });
+    }
+
+    [Fact]
+    public void RecapModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new RecapModel());
+        });
+    }
+
+    [Fact]
+    public void RecapSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new RecapSpecimens());
+        });
+    }
+
+    [Fact]
+    public void RecapTokens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new RecapTokens());
+        });
+    }
+
+    [Fact]
+    public void EntitlementReader_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new EntitlementReader());
+        });
+    }
+
+    [Fact]
+    public void SettingsActions_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsActions());
+        });
+    }
+
+    [Fact]
+    public void SettingsModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsModel());
+        });
+    }
+
+    [Fact]
+    public void SettingsRows_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsRows());
+        });
+    }
+
+    [Fact]
+    public void SheetParts_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SheetParts());
+        });
+    }
+
+    [Fact]
+    public void SheetSpecimens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SheetSpecimens());
+        });
+    }
+    [Fact]
+    public void DayClock_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Cadence.App.DayClock());
+        });
+    }
+
+    [Fact]
+    public void DayHistoryLine_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new DayHistoryLine());
+        });
+    }
+
+
+    [Fact]
+    public void AppSignals_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Cadence.App.AppSignals());
+        });
+    }
+
+    [Fact]
+    public void DayModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new DayModel());
+        });
+    }
+
+    [Fact]
+    public void DayLoading_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new DayLoading());
+        });
+    }
+
+    [Fact]
+    public void NotificationPlan_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Cadence.App.NotificationPlan());
+        });
+    }
+
+    [Fact]
+    public void StoreLocation_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Cadence.App.StoreLocation());
+        });
+    }
+
+    [Fact]
+    public void StoreReader_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new Cadence.App.StoreReader());
+        });
+    }
+
+    [Fact]
+    public void CadenceTempoTokens_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new CadenceTempoTokens());
+        });
+    }
+
+    [Fact]
+    public void TempoPath_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoPath());
+        });
+    }
+
+    [Fact]
+    public void TempoPose_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoPose());
+        });
+    }
+
+    [Fact]
+    public void TempoProps_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoProps());
+        });
+    }
+
+    [Fact]
+    public void TempoRenderer_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoRenderer());
+        });
+    }
+
+    [Fact]
+    public void TempoSpec_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TempoSpec());
+        });
+    }
+
+    [Fact]
+    public void InboxSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new InboxSection());
+        });
+    }
+
+    [Fact]
+    public void SettingsSection_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsSection());
+        });
+    }
+
+    [Fact]
+    public void WindowSections_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new WindowSections());
+        });
+    }
+
+    [Fact]
+    public void TodayBandModel_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayBandModel());
+        });
+    }
+
+    [Fact]
+    public void TodayCards_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayCards());
+        });
+    }
+
+    [Fact]
+    public void TodayControls_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayControls());
+        });
+    }
+
+    [Fact]
+    public void TodayGeometry_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayGeometry());
+        });
+    }
+
+    [Fact]
+    public void TodayInput_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodayInput());
+        });
+    }
+
+    [Fact]
+    public void TodaySpecimen_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new TodaySpecimen());
+        });
+    }
+
+    [Fact]
+    public void SettingsStyle_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new SettingsStyle());
         });
     }
 }

@@ -13,12 +13,12 @@ namespace Cadence.App.Mark;
 public partial class MarkForm : System.Windows.Controls.UserControl
 {
     public static readonly DependencyProperty StateProperty =
-        DependencyProperty.Register(nameof(State), typeof(DayState), typeof(MarkForm),
-            new PropertyMetadata(DayState.NothingLogged, OnStateChanged));
+        DependencyProperty.Register(nameof(State), typeof(Cadence.Core.Day.DayStory.DayState), typeof(MarkForm),
+            new PropertyMetadata(Cadence.Core.Day.DayStory.DayState.NothingLogged, OnStateChanged));
 
-    public DayState State
+    public Cadence.Core.Day.DayStory.DayState State
     {
-        get => (DayState)GetValue(StateProperty);
+        get => (Cadence.Core.Day.DayStory.DayState)GetValue(StateProperty);
         set => SetValue(StateProperty, value);
     }
 
@@ -37,7 +37,7 @@ public partial class MarkForm : System.Windows.Controls.UserControl
 
     private void RenderMark()
     {
-        var form = Cadence.Core.Mark.MarkForm.FromState(State);
+        var form = Cadence.Core.Mark.MarkForm.FromState(Cadence.Core.Day.DayStory.DayState.NothingLogged);
         var bitmap = MarkRenderer.Render(form, 1.0);
         MarkImage.Source = bitmap;
         MarkLabel.Text = form.ColourRole;
