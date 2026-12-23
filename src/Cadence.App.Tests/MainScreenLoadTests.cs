@@ -1118,4 +1118,44 @@ public class MainScreenLoadTests
             Assert.NotNull(new SettingsStyle());
         });
     }
+
+    [Fact]
+    public void AppPreferencesView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new AppPreferencesView());
+        });
+    }
+
+    [Fact]
+    public void AppStateView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new AppStateView());
+        });
+    }
+
+    [Fact]
+    public void DayStateView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new DayStateView());
+        });
+    }
+
+    [Fact]
+    public void IssueBannerView_Constructs()
+    {
+        WpfSta.Run(() =>
+        {
+            WpfSta.EnsureApplication();
+            Assert.NotNull(new IssueBannerView());
+        });
+    }
 }

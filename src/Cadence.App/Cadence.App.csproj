@@ -17,4 +17,8 @@
     <ProjectReference Include="..\Cadence.MCP\Cadence.MCP.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\CadenceSound.wav" />
+  </ItemGroup>
+
 </Project>
