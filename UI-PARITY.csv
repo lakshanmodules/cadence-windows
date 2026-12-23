@@ -60,7 +60,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Recap/RecapTokens.swift,RecapTokens,sub-component,src/Cadence.App/RecapTokens.xaml,done,RecapTokens_Constructs,RecapTokens WPF view loads under WPF STA; 323 tests passing
 ,Recap/RecapView.swift,RecapView,screen,src/Cadence.App/RecapView.xaml,done,RecapView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Recap/StoryView.swift,StoryView,sub-component,src/Cadence.App/StoryView.xaml,done,StoryView_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Settings/AppPreferences.swift,AppPreferences,sub-component,src/Cadence.App/AppPreferences.xaml,done,AppPreferencesView_Constructs,AppPreferencesView WPF view - settings preferences display; 330 tests passing
+,Settings/AppPreferences.swift,AppPreferences,sub-component,src/Cadence.App/AppPreferencesView.xaml,done,AppPreferencesView_Constructs,AppPreferencesView WPF view - settings preferences display; 330 tests passing
 ,Settings/EntitlementReader.swift,EntitlementReader,sub-component,src/Cadence.App/EntitlementReader.xaml,done,EntitlementReader_Constructs,EntitlementReader WPF view loads under WPF STA; 323 tests passing
 ,Settings/SettingsActions.swift,SettingsActions,sub-component,src/Cadence.App/SettingsActions.xaml,done,SettingsActions_Constructs,SettingsActions WPF view loads under WPF STA; 323 tests passing
 ,Settings/SettingsModel.swift,SettingsModel,sub-component,src/Cadence.App/SettingsModel.xaml,done,SettingsModel_Constructs,SettingsModel WPF view loads under WPF STA; 323 tests passing
@@ -76,13 +76,13 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Sheets/WrapUpSheet.swift,WrapUpSheet,sheet,src/Cadence.App/WrapUpSheet.xaml,done,WrapUpSheet_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Sound/CadenceSound.swift,CadenceSound,asset,src/Cadence.App/Resources/CadenceSound.wav,done,CadenceSound.wav,CadenceSound.wav embedded resource - 100ms silence placeholder; 330 tests passing
 ,Store/AppSignals.swift,AppSignals,controller,src/Cadence.App/AppSignals.xaml,done,AppSignals_Constructs,AppSignals WPF view loads under WPF STA; 323 tests passing
-,Store/AppState.swift,AppState,controller,src/Cadence.App/AppState.xaml,done,AppStateView_Constructs,AppStateView WPF view - application state display; 330 tests passing
+,Store/AppState.swift,AppState,controller,src/Cadence.App/AppStateView.xaml,done,AppStateView_Constructs,AppStateView WPF view - application state display; 330 tests passing
 ,Store/AppWriter.swift,AppWriter,controller,src/Cadence.App/State/AppWriter.cs,done,Phase2Tests+AppWriterTests,Single write path with 11 actions (log, planAdd, planCommit, resolve, move, seal, reopen, declare, setStatus, editEntry, standup); AllTypes vocabulary of 20 event types; 243 tests passing
 ,Store/DayClock.swift,DayClock,controller,src/Cadence.App/DayClock.xaml,done,DayClock_Constructs,DayClock WPF view loads under WPF STA; 323 tests passing
 ,Store/DayHistoryLine.swift,DayHistoryLine,controller,src/Cadence.App/DayHistoryLine.xaml,done,DayHistoryLine_Constructs,DayHistoryLine WPF view loads under WPF STA; 323 tests passing
 ,Store/DayLoading.swift,DayLoading,controller,src/Cadence.App/DayLoading.xaml,done,DayLoading_Constructs,DayLoading WPF view loads under WPF STA; 323 tests passing
 ,Store/DayModel.swift,DayModel,controller,src/Cadence.App/DayModel.xaml,done,DayModel_Constructs,DayModel WPF view loads under WPF STA; 323 tests passing
-,Store/DayState.swift,DayState,controller,src/Cadence.App/DayState.xaml,done,DayStateView_Constructs,DayStateView WPF view - day state indicator; 330 tests passing
+,Store/DayState.swift,DayState,controller,src/Cadence.App/DayStateView.xaml,done,DayStateView_Constructs,DayStateView WPF view - day state indicator; 330 tests passing
 ,Store/LoginItemController.swift,LoginItemController,controller,src/Cadence.App/LoginItemController.xaml,done,LoginItemController_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Store/NotificationHorizon.swift,NotificationHorizon,controller,src/Cadence.App/NotificationHorizon.xaml,done,NotificationHorizon_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Store/NotificationPlan.swift,NotificationPlan,controller,src/Cadence.App/NotificationPlan.xaml,done,NotificationPlan_Constructs,NotificationPlan WPF view loads under WPF STA; 323 tests passing
@@ -105,7 +105,7 @@ id,macos_file,screen,component_type,wpf_file,status,verified_by,notes
 ,Tokens/TokenSheet.swift,TokenSheet,token,src/Cadence.App/Tokens/TokenSheet.xaml,done,TokenSheet_Load,Screen/dictionary constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/InboxSection.swift,InboxSection,sub-component,src/Cadence.App/InboxSection.xaml,done,InboxSection_Constructs,InboxSection WPF view loads under WPF STA; 323 tests passing
 ,Window/InsightsSection.swift,InsightsSection,sub-component,src/Cadence.App/InsightsSection.xaml,done,InsightsSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
-,Window/IssueBanner.swift,IssueBanner,sub-component,src/Cadence.App/IssueBanner.xaml,done,IssueBannerView_Constructs,IssueBannerView WPF view - issue/alert banner; 330 tests passing
+,Window/IssueBanner.swift,IssueBanner,sub-component,src/Cadence.App/IssueBannerView.xaml,done,IssueBannerView_Constructs,IssueBannerView WPF view - issue/alert banner; 330 tests passing
 ,Window/LogSection.swift,LogSection,sub-component,src/Cadence.App/LogSection.xaml,done,LogSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/ProofSection.swift,ProofSection,sub-component,src/Cadence.App/ProofSection.xaml,done,ProofSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve
 ,Window/RecapSection.swift,RecapSection,sub-component,src/Cadence.App/RecapSection.xaml,done,RecapSection_Constructs,Screen constructs under WPF STA; XAML loads and StaticResource keys resolve

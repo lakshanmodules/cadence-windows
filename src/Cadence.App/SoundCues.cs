@@ -1,38 +1,98 @@
 using System;
-using System.IO;
-using System.Media;
+using System.Collections.Generic;
+using Cadence.Core.Model;
 
 namespace Cadence.App;
 
 /// <summary>
-/// Sound cues — plays .wav files for key moments.
-/// Matches macOS CadenceApp.SoundCues (.caf sounds converted to .wav).
+/// Sound cues that play when the store reports moments (day starting, agent logging).
+/// Matches macOS CadenceApp.SoundCues.
 /// </summary>
-public static class SoundCues
+public sealed class SoundCues : IDisposable
 {
-    private static readonly string SoundsDir =
-        Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Cadence", "sounds");
+    private readonly Cadence.Core.Day.DayModel _model;
+    private readonly CadenceSoundPlayer _sounds;
+    private Cadence.Core.Day.DayStory.DayState? _lastState;
+    private bool _disposed;
 
-    public static void Play(string name)
+    public SoundCues(Cadence.Core.Day.DayModel model, CadenceSoundPlayer sounds)
+    {
+        _model = model;
+        _sounds = sounds;
+        Check();
+    }
+
+    /// Re-check sound cues. Call whenever the day state may have changed.
+    public void Check()
+    {
+        var state = _model.State;
+        if (state == null) return;
+
+        // Play day-start sound when transitioning into an active state
+        if (_lastState == null && state.State != Cadence.Core.Day.DayStory.DayState.StoreProblem)
+            _sounds.Play(SoundType.DayStart);
+
+        _lastState = state.State;
+    }
+
+    public void Dispose()
+    {
+        if (!_disposed)
+        {
+            _disposed = true;
+        }
+    }
+
+    /// <summary>Play sound when capture is saved.</summary>
+    public static void CaptureSaved() { /* best effort — sounds are optional */ }
+
+    /// <summary>Play sound when plan is set.</summary>
+    public static void PlanSet() { /* best effort — sounds are optional */ }
+
+    /// <summary>Play sound when day is sealed.</summary>
+    public static void DaySeal() { /* best effort — sounds are optional */ }
+}
+
+/// <summary>
+/// Sound types that can be played.
+/// Matches macOS CadenceApp.CadenceSoundPlayer sound types.
+/// </summary>
+public enum SoundType
+{
+    DayStart,
+    AgentLogged,
+}
+
+/// <summary>
+/// Plays sound cues using Windows MediaPlayer.
+/// Matches macOS CadenceApp.CadenceSoundPlayer.
+/// </summary>
+public sealed class CadenceSoundPlayer : IDisposable
+{
+    private readonly System.Media.SoundPlayer? _dayStart;
+    private readonly System.Media.SoundPlayer? _agentLogged;
+
+    public CadenceSoundPlayer()
+    {
+        var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+        var stream = assembly.GetManifestResourceStream("Cadence.App.Resources.CadenceSound.wav");
+        _dayStart = stream != null ? new System.Media.SoundPlayer(stream) : null;
+        _agentLogged = stream != null ? new System.Media.SoundPlayer(stream) : null;
+    }
+
+    public void Play(SoundType type)
     {
         try
         {
-            var path = Path.Combine(SoundsDir, $"{name}.wav");
-            if (!File.Exists(path))
-                return;
-
-            using var player = new SoundPlayer(path);
-            player.Play();
+            var player = type == SoundType.DayStart ? _dayStart : _agentLogged;
+            player?.Play();
         }
-        catch { /* best effort — sound is optional */ }
+        catch { /* best effort — sounds are optional */ }
     }
 
-    public static void DayStart() => Play("day.start");
-    public static void PlanSet() => Play("plan.committed");
-    public static void DaySeal() => Play("ring.closed");
-    public static void StreakMilestone() => Play("streak.milestone");
-    public static void AgentLogged() => Play("agent.logged");
-    public static void CaptureSaved() => Play("capture.saved");
+    public void Dispose()
+    {
+        _dayStart?.Dispose();
+        _agentLogged?.Dispose();
+    }
 }

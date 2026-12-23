@@ -19,6 +19,14 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\CadenceSound.wav" />
+    <EmbeddedResource Include="Resources\agent.logged.caf" />
+    <EmbeddedResource Include="Resources\capture.saved.caf" />
+    <EmbeddedResource Include="Resources\day.start.caf" />
+    <EmbeddedResource Include="Resources\plan.committed.caf" />
+    <EmbeddedResource Include="Resources\ring.closed.caf" />
+    <EmbeddedResource Include="Resources\streak.milestone.caf" />
+    <EmbeddedResource Include="Resources\GeistMono-Medium.ttf" />
+    <EmbeddedResource Include="Resources\tempo-icon-square.svg" />
   </ItemGroup>
 
 </Project>
